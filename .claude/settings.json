@@ -1,0 +1,149 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git remote*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git branch*)",
+      "Bash(git checkout*)",
+      "Bash(git switch*)",
+      "Bash(git fetch*)",
+      "Bash(git pull*)",
+      "Bash(git stash*)",
+      "Bash(git tag*)",
+      "Bash(git worktree*)",
+
+      "Bash(npm install*)",
+      "Bash(npm ci*)",
+      "Bash(npm run *)",
+      "Bash(npm test*)",
+      "Bash(npm list*)",
+      "Bash(npm outdated*)",
+      "Bash(node *)",
+      "Bash(npx *)",
+
+      "Bash(gh auth status*)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr list*)",
+      "Bash(gh pr diff*)",
+      "Bash(gh pr checks*)",
+      "Bash(gh issue list*)",
+      "Bash(gh issue view*)",
+      "Bash(gh repo view*)",
+
+      "Bash(firebase --version*)",
+      "Bash(firebase projects:list*)",
+      "Bash(firebase projects:create*)",
+      "Bash(firebase use*)",
+      "Bash(firebase apps:list*)",
+      "Bash(firebase apps:create*)",
+      "Bash(firebase apps:sdkconfig*)",
+      "Bash(firebase functions:list*)",
+      "Bash(firebase functions:secrets:set*)",
+      "Bash(firebase firestore:databases:list*)",
+      "Bash(firebase mcp --help*)",
+
+      "Bash(gcloud --version*)",
+      "Bash(gcloud auth list*)",
+      "Bash(gcloud auth print-access-token*)",
+      "Bash(gcloud config *)",
+      "Bash(gcloud projects describe*)",
+      "Bash(gcloud firestore databases list*)",
+      "Bash(gcloud firestore databases create*)",
+      "Bash(gcloud billing accounts list*)",
+      "Bash(gcloud billing projects describe*)",
+      "Bash(gcloud billing budgets list*)",
+      "Bash(gcloud billing budgets create*)",
+      "Bash(gcloud services list*)",
+      "Bash(gcloud services enable*)",
+      "Bash(gcloud storage buckets describe*)",
+      "Bash(gcloud functions list*)",
+      "Bash(gcloud secrets describe*)",
+      "Bash(gcloud secrets versions list*)",
+      "Bash(gcloud iam workload-identity-pools describe*)",
+      "Bash(gcloud iam workload-identity-pools list*)",
+      "Bash(gcloud iam workload-identity-pools providers describe*)",
+
+      "Bash(docker --version*)",
+      "Bash(claude mcp list*)",
+      "Bash(claude mcp add*)",
+
+      "mcp__chrome-devtools",
+      "mcp__firebase__firestore_*",
+      "mcp__github",
+
+      "Bash(curl -s http://localhost:*)",
+
+      "Bash(which*)",
+      "Bash(readlink*)",
+      "Bash(ls*)",
+      "Bash(mkdir*)",
+      "Bash(cat*)",
+      "Bash(find*)",
+      "Bash(pwd*)",
+      "Bash(echo*)",
+      "Bash(grep*)",
+      "Bash(head*)",
+      "Bash(tail*)",
+      "Bash(wc*)",
+      "Bash(jq*)"
+    ],
+    "ask": [
+      "Bash(git push*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Bash(git branch -D*)",
+      "Bash(git branch -d*)",
+      "Bash(rm *)",
+      "Bash(rm -rf*)",
+
+      "Bash(gh pr create*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh pr edit*)",
+      "Bash(gh repo create*)",
+      "Bash(gh repo delete*)",
+
+      "Bash(firebase deploy*)",
+      "Bash(firebase projects:delete*)",
+
+      "Bash(npm publish*)",
+      "Bash(npm uninstall*)",
+
+      "Bash(gcloud projects delete*)",
+      "Bash(gcloud billing projects link*)",
+      "Bash(gcloud secrets delete*)",
+      "Bash(gcloud iam service-accounts keys create*)",
+      "Bash(gcloud iam service-accounts add-iam-policy-binding*)",
+      "Bash(gcloud secrets add-iam-policy-binding*)",
+      "Bash(gcloud iam workload-identity-pools create*)",
+      "Bash(gcloud iam workload-identity-pools providers create-oidc*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd=$(cat | jq -r '.tool_input.command // empty'); echo \"$cmd\" | grep -Eq '(^|[;&|])[[:space:]]*git[[:space:]]+push([[:space:]]|$)' || exit 0; test -f package.json || exit 0; npm run build > /tmp/claude-pre-push-build.log 2>&1; build_status=$?; if [ $build_status -ne 0 ]; then cat /tmp/claude-pre-push-build.log >&2; echo 'Build failed. Push blocked.' >&2; exit 2; fi",
+            "timeout": 180,
+            "statusMessage": "Running build check before push…"
+          }
+        ]
+      }
+    ]
+  }
+}
