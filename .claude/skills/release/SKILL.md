@@ -83,6 +83,12 @@ Deploy per `/deploy` from `main`. Do not update any release notes yet — `main`
 git checkout develop && git pull origin develop
 ```
 
-Now that the tree is clean and back on `develop` — where direct commits are normal — update every release note that just shipped: set `Merged to main` and `Deployed` to today's date in its "Release tracking" table. Commit and push this bookkeeping update straight to `develop` (docs-only, not feature code, no branch needed).
+Branch off for the bookkeeping, because nobody pushes directly to `develop`, not even docs-only changes:
+
+```bash
+git checkout --no-track -b chore/release-notes-YYYY-MM-DD origin/develop
+```
+
+Update every release note that just shipped: set `Merged to main` and `Deployed` to today's date in its "Release tracking" table. Commit it, naming the paths. Push the branch, then open a PR into `develop` and merge it immediately, as in `/finalise`.
 
 Tell the user: "Confirmed merged and deployed — switched back to develop, and updated the release notes to reflect it."
