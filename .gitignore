@@ -4,9 +4,13 @@ functions/node_modules/
 
 # Build output
 dist/
+dev-dist/
 .next/
 build/
 out/
+functions/lib/
+*.tsbuildinfo
+coverage/
 
 # Firebase
 .firebase/
@@ -14,11 +18,26 @@ firebase-debug.log
 firestore-debug.log
 database-debug.log
 ui-debug.log
+pubsub-debug.log
+storage-debug.log
+emulator-data/
+# Functions emulator secrets (e.g. GEMINI_API_KEY) and legacy runtime config
+.secret.local
+functions/.secret.local
+.runtimeconfig.json
 
 # Environment — never commit secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+*.log
+
+# Local audio from TTS experiments (cached audio lives in Firebase Storage, not the repo)
+*.wav
+*.pcm
 
 # IDE and OS
 .DS_Store
@@ -29,6 +48,10 @@ ui-debug.log
 # Agent working files — not committed
 *.info.md
 
-# Completed plan docs are local-only (release notes in Docs/release-notes/ stay tracked)
-Docs/features/complete/
+# Local-only docs (see PROJECT.md → Workflow overrides).
+# Feature plans, tool plans and the shared evergreen reference docs never reach the remote.
+# Release notes, bugfix plans and the project brief stay tracked.
+Docs/evergreen/
+Docs/features/
+Docs/tools/
 Docs/bugfixes/complete/

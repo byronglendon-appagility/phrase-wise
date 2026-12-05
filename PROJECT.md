@@ -1,69 +1,83 @@
-# PROJECT.md — [Project Name]
+# PROJECT.md — PhraseWise
 
-> **How to use this template**
-> Copy this file, rename it `PROJECT.md`, and fill in every section marked `[FILL IN]`.
-> Delete all `> guidance` lines once filled in.
-> Where a section is not applicable (e.g. no AI, no telemetry), write "Not used" rather than deleting the section — AGENTS.md expects every section to exist.
-> Where this file conflicts with AGENTS.md, **this file wins**.
+Read this alongside [AGENTS.md](AGENTS.md). AGENTS.md defines the universal workflow rules. This file defines what is specific to this project. Where this file conflicts with AGENTS.md, **this file wins**.
 
-Read this alongside [AGENTS.md](AGENTS.md). AGENTS.md defines the universal workflow rules. This file defines what is specific to this project.
+Items marked **[TBD]** are not decided yet. Fill them in as they are settled, and don't guess them.
 
 ---
 
 ## What this project is
 
-> One paragraph. What does this app do, who uses it, and why does it exist?
-> Keep it short — one paragraph is enough.
+PhraseWise is a phrasebook app for learning to *say* things in another language. The learner types or picks a phrase ("Where's the train station?") and a target language. The app returns the translation, a pronunciation guide, and natural-sounding audio they can replay at normal or slow speed. Saved phrases become flashcards and a listen-and-repeat practice drill. Gemini does the translation and pronunciation guide in one call. Gemini TTS voices do the speaking. Every generated phrase is cached, so a phrase that has been asked for once never costs anything again.
 
-[FILL IN]
+The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 
-**Users:** [FILL IN — who are the actual users of the app?]
+**Users:** people learning practical phrases in a new language, typically before or during travel. **[TBD]:** whether v1 is for us and a small test group, or open to the public. This affects how hard we lock down cost and abuse (see Domain rules).
 
-**User technical level:** The person giving instructions to the AI agents is non-technical. Explain all decisions in plain English. Never ask them to choose between technical approaches — make the call and explain what it means in plain terms.
+**User technical level:** The person giving instructions to the AI agents is technically informed. They understand architecture and design principles and will push back on decisions that don't make sense. Make the call and explain the reasoning concisely.
 
-> If the person IS technically informed, replace the above with:
-> "The person giving instructions to the AI agents is technically informed — they understand architecture and design principles and will push back on decisions that don't make sense. Make the call and explain the reasoning concisely."
+### Version 1 scope
+
+| In v1 | Later |
+|-------|-------|
+| One source language (**[TBD]**, assumed English) | More source languages |
+| 3–5 target languages (**[TBD]**, picked after the voice check) | More target languages |
+| Phrase screen: translation, pronunciation guide, play / slow / replay | Role-play (two voices in one clip) |
+| Saved screen: flashcards, tap to hear, hide text to self-test | Style/tone options ("polite and formal", "chatty") |
+| Practice screen: play, pause for the learner to repeat, play again | Visible accounts / Google sign-in (see Database and auth) |
+| Installable PWA that works well on phones | Native apps |
+
+### Before building v1
+
+Do a short voice spike first, and do it as the first `/feature`. It answers two questions. First, does Gemini TTS support the target languages, and does it sound right in them? Second, is a TTS-prompted slow read clearly better than playing the normal clip at about 0.7x speed in the browser? The second answer decides whether each phrase costs one clip or two.
 
 ---
 
 ## Tech stack
 
-> List every layer of the stack. Be specific — version numbers help.
-> The build agent will use this table to decide what to import and how to structure code.
-
 | Layer | Technology | Notes |
 |-------|-----------|-------|
-| Frontend | [FILL IN e.g. React 19 · TypeScript · Tailwind CSS · Vite] | |
-| Backend | [FILL IN e.g. Node.js · Express / Cloud Functions / none] | |
-| Database | [FILL IN e.g. Firebase Firestore / PostgreSQL / Supabase] | |
-| Auth | [FILL IN e.g. Firebase Auth / Clerk / Auth.js] | |
-| AI | [FILL IN e.g. Google Gemini / OpenAI / none] | |
-| Storage | [FILL IN e.g. Firebase Storage / S3 / none] | |
-| Hosting | [FILL IN e.g. Firebase Hosting / Vercel / Railway] | |
+| Frontend | React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 | Small app with three screens, so React + Vite rather than Angular. Installable PWA: manifest and service worker. Package choice is to be approved when scaffolding. |
+| Backend | Firebase Cloud Functions (2nd gen, Node 22, TypeScript) | One Express app mounted at `/api/**`. All Gemini calls live here. |
+| Database | Firebase Firestore (single database, Pattern A) | Shared phrase cache, plus each user's saved phrases. |
+| Auth | Firebase Auth, **anonymous sign-in** in v1 | The learner never sees a sign-in screen, but every request and Firestore rule still has a real `uid`. Later the anonymous user can be linked to Google sign-in without losing saved phrases. |
+| AI | Google Gemini API (`generativelanguage.googleapis.com`), via `@google/genai` | One text call returns translation and pronunciation as structured JSON. Gemini TTS produces the audio. Model names are kept in config, not hard-coded (see AI gateway). |
+| Storage | Firebase Storage | Cached audio clips, keyed by the phrase cache key. |
+| Hosting | Firebase Hosting | Serves the PWA. Rewrites `/api/**` to the `api` function. |
 
 ---
 
 ## Stack rules
 
-> Use this section to override or clarify any AGENTS.md rules for your specific stack.
-> Common overrides: auth client import path, database client import path, env var prefix, routing conventions.
+- **Gemini route:** Gemini API with a **service-account-bound API key**, not Cloud Text-to-Speech. Cloud TTS rejects these keys (see [Docs/evergreen/GEMINI_TTS_VOICES_GENERIC.md](Docs/evergreen/GEMINI_TTS_VOICES_GENERIC.md) §2). Send the key in the `x-goog-api-key` header, never as `?key=`.
+- **Audio format:** the Gemini API returns WAV or raw PCM, never MP3. A 2–4 second phrase is roughly 100–200 KB as WAV, which is fine for v1, so we store WAV as is. Revisit compression (MP3/Opus) only if storage or bandwidth becomes a real cost. That would need a new dependency, which needs approval.
+- **Raw PCM:** if a model returns `audio/L16` raw PCM, add a WAV header on the server. If it returns `audio/wav`, store it untouched; don't double-wrap it.
+- **Writes to the cache are server-only.** The `phrases` collection and the `audio/` Storage path are written only by Cloud Functions (Admin SDK). Clients can only read them.
+- Otherwise follow AGENTS.md as written, apart from the workflow overrides below.
 
-[FILL IN — or write "No overrides — follow AGENTS.md rules as written." if none apply]
+### Workflow overrides
+
+- **Feature plans are local-only.** `Docs/features/` (and so `Docs/features/complete/`) is gitignored, so implementation plans never reach the remote. Write and move them as AGENTS.md describes. Skip any `git add` of them, and ignore AGENTS.md's "unfinished docs stay tracked" line for feature plans. Release notes linking to a plan won't resolve on GitHub; that's expected.
+- **`Docs/tools/` and `Docs/evergreen/` are local-only.** `Docs/evergreen/` holds shared company reference docs (e.g. the Gemini TTS guide), copied into each project and not versioned here.
+- **Still tracked:** `Docs/release-notes/`, `Docs/bugfixes/` (open plans), and `Docs/project-brief.md`.
+- **Feature branches merge into `develop` automatically**, as AGENTS.md describes. The only review gate is the `develop` → `main` release PR.
+- **Never push directly to `develop` or `main`.** A git-guard hook on this machine blocks it, including docs-only bookkeeping commits. Use a short-lived `chore/...` branch and PR instead. This also covers `/release` step 7, which tells you to commit release-note updates directly to `develop`.
 
 ---
 
 ## Key file locations
 
-> List the files the build agent will need to find quickly.
-> At minimum include: the database/auth init file, the shared types file, the data model doc, and the AI endpoint (if any).
+These paths are planned and don't exist until the scaffold is done.
 
 | File | Purpose |
 |------|---------|
-| [FILL IN path] | Database and auth initialisation — import all clients from here |
-| [FILL IN path] | Shared TypeScript types — single source of truth for all data shapes |
-| [FILL IN path] | Data model documentation (see Data model section below) |
-| [FILL IN path] | AI gateway endpoint (see AI gateway section below) |
-| [FILL IN path] | Design token file (see Design system section below) |
+| `src/lib/firebase.ts` | Firebase app, `db`, `auth`, `storage` initialisation. Import all clients from here. |
+| `src/types/index.ts` | Shared TypeScript types for the client. `functions/src/types.ts` mirrors the request/response shapes. |
+| `Docs/data-model.md` | Data model documentation (see Data model below) |
+| `functions/src/phrase.ts` | AI gateway: `POST /api/phrase` |
+| `functions/src/config.ts` | Model names, voice names, supported languages, limits |
+| `src/index.css` | Design tokens (Tailwind v4 `@theme`) |
+| `firestore.rules` / `storage.rules` | Security rules |
 
 ---
 
@@ -71,152 +85,147 @@ Read this alongside [AGENTS.md](AGENTS.md). AGENTS.md defines the universal work
 
 | Setting | Value |
 |---------|-------|
-| Remote | [FILL IN e.g. `git@github.com:org/repo.git`] |
-| Main branch | `main` — stable, deployed. Only ever changes via a peer-reviewed release PR from the integration branch (see `/release`) |
-| Integration branch | `develop` — feature/bugfix/hotfix branches merge here automatically, no peer review at this stage |
-| Designated reviewer | [FILL IN — who reviews the develop → main release PR? Choose one: `byronglendon-appagility`, `stevemunford-appagility`, or `none`] |
-| Designated build agents | [FILL IN e.g. GitHub Copilot, Gemini Code Assist, Cursor] |
-| Env example file | [FILL IN e.g. `.env.example` — or write "None — see **Environment variables** below" if this project doesn't use `.env` files] |
-| Deploy | [FILL IN — how does this project deploy? e.g. "Automated: a GitHub Action runs on every push to `main` (i.e. every merged release PR)" — name the workflow file and any conditional logic (e.g. functions only redeploy when `functions/**` changed) — or "Manual: run `/deploy` when ready." Note any known-flaky steps and their workarounds here too.] |
+| Remote | `git@github.com:byronglendon-appagility/phrase-wise.git` |
+| Main branch | `main`: stable and deployed. Only ever changes via a peer-reviewed release PR from `develop` (see `/release`). |
+| Integration branch | `develop`: feature, bugfix and hotfix branches merge here automatically, with no peer review at this stage. |
+| Designated reviewer | **[TBD]**: `byronglendon-appagility`, `stevemunford-appagility`, or `none` |
+| Designated build agents | Claude Code |
+| Env example file | `.env.example` |
+| Deploy | **[TBD]**: manual `/deploy` until a GitHub Action is set up in SERVICE_SETUP.md |
 
 ---
 
 ## Design system
 
-> If the project has a design system with a token file, fill this in.
-> If not, write "Not used — no design system on this project."
+**Token file:** `src/index.css`, using Tailwind v4 `@theme` tokens.
 
-**Token file:** [FILL IN path e.g. `src/index.css`]
-
-> List the key colour tokens and what they are used for.
-> The build agent will use these instead of hard-coded hex values.
+**[TBD]:** the palette and fonts are chosen in the first UI feature. Readability matters most. Translations may be in non-Latin scripts, so the font stack must render them well (e.g. a Noto fallback).
 
 | Token class | Hex | Usage |
 |-------------|-----|-------|
-| [FILL IN] | [FILL IN] | Primary actions |
-| [FILL IN] | [FILL IN] | Page background |
-| [FILL IN] | [FILL IN] | Primary text |
-| [FILL IN] | [FILL IN] | Destructive actions / errors |
-| [FILL IN] | [FILL IN] | Success states |
+| [TBD] | [TBD] | Primary actions (play) |
+| [TBD] | [TBD] | Page background |
+| [TBD] | [TBD] | Primary text |
+| [TBD] | [TBD] | Destructive actions / errors |
+| [TBD] | [TBD] | Success states |
 
 ---
 
 ## Database and auth
 
-> Tell the build agent exactly how to access the database and auth — what to import and from where.
-> If the project uses multiple database instances (e.g. one per module), list each one.
-
-> **Firebase hint:** your database init file is typically `src/lib/firebase.ts`. Export named client instances (`db`, or named instances like `crmDb`, `pmDb`) from that single file. Never call `getFirestore()` or `getAuth()` directly in a component — always import from the init file. See ARCHITECTURE.md for the single-database vs multi-database pattern choice.
-
 **Auth:**
 
 | Action | What to use |
 |--------|------------|
-| Sign in | [FILL IN e.g. `googleSignIn()` from `src/lib/firebase.ts`] |
-| Auth state | [FILL IN e.g. `onAuthStateChanged` via `initAuth()` from `src/lib/firebase.ts`] |
-| Current user | [FILL IN e.g. `auth.currentUser` from `src/lib/firebase.ts`] |
-| Sign out | [FILL IN] |
+| Sign in | `ensureSignedIn()` from `src/lib/firebase.ts`. Signs in anonymously on first load if there is no user. |
+| Auth state | `onAuthStateChanged` via `initAuth()` from `src/lib/firebase.ts` |
+| Current user | `auth.currentUser` from `src/lib/firebase.ts` |
+| Sign out | Not offered in v1 (anonymous) |
 
-**Google Sign-In (this template's default and only required provider):**
+**Google Sign-In:**
 
 | Field | Value |
 |-------|-------|
-| OAuth support email | [FILL IN — shown on the Google sign-in consent screen; must be an email the project owner administers] |
-| Additional sign-in providers needed | [FILL IN — "Google only" unless the project needs e.g. email/password, Apple, Facebook, GitHub, phone, or SAML/OIDC] |
+| OAuth support email | Not needed in v1. Set it when Google sign-in is added. |
+| Additional sign-in providers needed | Anonymous only in v1. Google later, linked to the anonymous account so saved phrases carry over. |
 
-> Claude Code provisions Google Sign-In via the Firebase CLI (`firebase.json` → `auth.providers.googleSignIn`, then `firebase deploy --only auth`) — see SERVICE_SETUP.md → Section 1. Any provider beyond Google still requires manual console setup.
+Anonymous users lose their saved phrases if they clear browser data or switch device. That is acceptable for v1, and is the reason to add Google linking later.
 
 **Database:**
 
 | Purpose | Import | Notes |
 |---------|--------|-------|
-| [FILL IN e.g. Main database] | [FILL IN e.g. `import { db } from '../lib/firebase'`] | |
+| Main database | `import { db } from '../lib/firebase'` | Single default Firestore database |
+| Audio files | `import { storage } from '../lib/firebase'` | Read-only from the client |
 
-**Security rules / access control:**
+**Security rules / access control:** `firestore.rules` and `storage.rules`.
 
-[FILL IN — where do security rules live? e.g. `firestore.rules`, Supabase RLS, etc.]
+- `phrases/*` and `audio/**`: any signed-in user (anonymous included) can read. No client writes.
+- `users/{uid}/**`: only that `uid` can read and write.
 
 ---
 
 ## AI gateway
 
-> If the project has no AI features, write "Not used."
-> If it does, fill in the endpoint and key details so the build agent knows the pattern.
+**Endpoint:** `POST /api/phrase`. It requires a Firebase ID token (anonymous is fine) and, once set up, a Firebase App Check token.
 
-**Endpoint:** [FILL IN e.g. `POST /api/ai/generate`]
+**Request:** `{ text: string; targetLang: string }`
+**Response:** `{ cacheKey, translation, pronunciation, notes?, audio: { normal: url, slow?: url }, cached: boolean }`
 
-**Provider:** [FILL IN e.g. Google Gemini via `@google/genai`]
+**Flow:**
 
-**API key variable:** [FILL IN e.g. `GEMINI_API_KEY` — server-side only, never exposed to the client]
+1. Normalise the input (trim, collapse whitespace, case-fold for the key) and build `cacheKey = sha256(sourceLang | targetLang | normalisedText | promptVersion | voice)`.
+2. On a cache hit, return it straight away at no cost.
+3. On a miss: one Gemini text call returns `{ translation, pronunciation, notes }` as structured JSON. TTS is then called on the translation (normal speed, plus slow if the voice spike shows it's worth it). The clips go to Storage, the doc to `phrases/{cacheKey}`, and the response is returned.
 
-**Rule:** Client components must never call the AI provider SDK directly. All AI calls go through the endpoint above.
+**Provider:** Google Gemini API via `@google/genai`.
+- Text model: current Gemini Flash text model **[TBD in spike]**.
+- TTS model: `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts` **[TBD in spike]**. Prices for both double on 2027-01-01, so budget on the 2027 price.
+- Model and voice names live in `functions/src/config.ts`. List current models with `GET /v1beta/models` rather than trusting old docs.
+
+**API key variable:** `GEMINI_API_KEY`. Server-only Cloud Functions secret (`defineSecret`). It is a bound key in our own Google project, restricted to `generativelanguage.googleapis.com`.
+
+**Rule:** Client code never calls the Gemini SDK or API directly. All AI calls go through the endpoint above.
 
 ---
 
 ## Environment variables
 
-> List every environment variable the project uses.
-> Mark each one as client-visible (using the framework's public prefix) or server-only.
-> The prefix convention for client-visible variables depends on the framework — e.g. `VITE_` for Vite, `NEXT_PUBLIC_` for Next.js, `REACT_APP_` for CRA.
-
-**Client-visible prefix:** [FILL IN e.g. `VITE_` / `NEXT_PUBLIC_` / none]
+**Client-visible prefix:** `VITE_` (Firebase web config lives in `firebase-applet-config.json`, not env vars).
 
 | Variable | Client or server | Purpose |
 |----------|-----------------|---------|
-| [FILL IN] | [Client / Server] | [FILL IN] |
+| `GEMINI_API_KEY` | Server (Cloud Functions secret) | Bound Gemini API key for translation and TTS |
 
-**Any new Cloud Functions secret backed by `defineSecret` needs one extra provisioning step, at creation time, not discovered later via a failed deploy:** grant the CI service account access to it before the first deploy that uses it —
+**Any new Cloud Functions secret backed by `defineSecret` needs one extra provisioning step, at creation time, not discovered later via a failed deploy:** grant the CI service account access to it before the first deploy that uses it:
 
 ```bash
 gcloud secrets add-iam-policy-binding <SECRET_NAME> \
-  --project=[FILL IN e.g. your-project-id] \
-  --member="serviceAccount:firebase-adminsdk-fbsvc@[FILL IN e.g. your-project-id].iam.gserviceaccount.com" \
+  --project=[TBD firebase project id] \
+  --member="serviceAccount:firebase-adminsdk-fbsvc@[TBD firebase project id].iam.gserviceaccount.com" \
   --role="roles/secretmanager.admin"
 ```
 
-Without this, `deploy-functions` fails on its first run against the new secret with `403: Permission 'secretmanager.secrets.get' denied` — a known first-time-secret gap. The grant is secret-scoped, not project-wide, so it doesn't widen what the CI pipeline can read elsewhere.
+Without this, `deploy-functions` fails on its first run against the new secret with `403: Permission 'secretmanager.secrets.get' denied`. The grant is secret-scoped, not project-wide.
 
 ---
 
 ## Data model
 
-> Point to where the data model is documented for this project.
-> This is the file the build agent must update before writing any code that changes what the app reads or writes.
+**Data model file:** `Docs/data-model.md` (created with the first feature that writes data).
 
-**Data model file:** [FILL IN e.g. `firebase-blueprint.json` / `schema.prisma` / `docs/data-model.md`]
+Main entities:
 
-> Briefly describe the main entities / collections / tables so the build agent has context.
-
-[FILL IN — or point to the data model file and write "See that file for full details."]
+- **`phrases/{cacheKey}`**: shared, global cache, server-written. Fields: `sourceText`, `sourceLang`, `targetLang`, `translation`, `pronunciation`, `notes?`, `audioNormalPath`, `audioSlowPath?`, `textModel`, `ttsModel`, `voice`, `promptVersion`, `createdAt`.
+- **`users/{uid}/saved/{cacheKey}`**: a learner's saved phrases. It holds a reference to the cached phrase plus their own state: `savedAt`, `lastPractisedAt?`, `practiceCount`.
+- **Storage `audio/{cacheKey}/normal.wav`** (and `slow.wav` if used): cached clips.
 
 ---
 
 ## Telemetry
 
-> If the project has no telemetry / analytics, write "Not used."
-> If it does, list the collections or events so the build agent knows the pattern.
-
-[FILL IN — or "Not used."]
+Not used in v1. Cost is watched through Cloud Billing, with a budget alert on the project.
 
 ---
 
 ## Domain rules
 
-> List any rules specific to this project's domain that the build agent must follow.
-> These are the things that cannot be derived from the code — business logic, workflow constraints, things that must be confirmed with the product owner before changing.
-
-[FILL IN — e.g. "Never change the order of pipeline stages without confirming with the product owner."]
-
-> If there are no special domain rules, write "No domain-specific rules — follow standard AGENTS.md conventions."
+- **Never regenerate cached content silently.** A cached phrase is only regenerated if `promptVersion`, model or voice changes, and that is a deliberate change to the cache key.
+- **Supported languages are an allow-list** in `functions/src/config.ts`. Only add a language after someone has listened to it. The Gemini TTS language list is shorter than Translate's.
+- **Machine translation is labelled as such.** Idioms and slang can come out stiff or wrong. The UI should make clear the translation is machine-generated, and the prompt should flag idioms in `notes` rather than translate them literally.
+- **The pronunciation guide is for an English-speaking learner** (assuming English is the source language). It gives romanisation for non-Latin scripts (pinyin, romaji etc.) plus a simple sounds-like respelling, not IPA.
+- **Cost and abuse limits on `/api/phrase`:** input is capped at 200 characters (this is a phrasebook, not a document translator). Each user gets a daily cap on *uncached* generations (default 50, **[TBD]** depending on the audience). Cache hits are never capped.
 
 ---
 
 ## Running locally
 
-> How does a developer (or build agent) get the project running on their machine?
+Not scaffolded yet. Once it is:
 
 ```bash
-# [FILL IN — installation and startup commands]
+npm install
+npm run dev                   # Vite dev server for the PWA
+firebase emulators:start      # Functions, Firestore, Storage, Auth emulators
 ```
 
-[FILL IN — any additional setup steps, e.g. environment variables to add, accounts to create]
+`GEMINI_API_KEY` must be available to the Functions emulator (`functions/.secret.local`, gitignored).
