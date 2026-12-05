@@ -14,7 +14,7 @@ The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 
 **Users:** in v1, one person (the project owner) learning practical Russian and German phrases. Other learners may come later, but nothing in v1 should assume them.
 
-**Firebase project:** `phrase-wise` (display name PhraseWise). It's a dedicated project in the `appagility.ai` Google Cloud organisation, owned by `byron.glendon@` and `admin@appagility.ai`. Region: `australia-southeast1` (Sydney) for Firestore, Storage and Functions. Billing: the `012363…54CFCA` account (NZD), with a NZ$25/month budget alert scoped to this project only. The project also owns the Gemini API key, so Gemini spend shows up under `phrase-wise` in Billing → Reports.
+**Firebase project:** `phrase-wise` (display name PhraseWise). It's a dedicated project in the `appagility.ai` Google Cloud organisation, owned by `byron.glendon@` and `admin@appagility.ai`. Regions: Firestore and Functions are in `australia-southeast1` (Sydney). The Storage bucket `phrase-wise.firebasestorage.app` is in **`us-west1`** (Oregon), chosen for the free tier in phase 1 (5 GB stored, free operations). The bucket location is permanent. Downloads to NZ are probably still charged, at about NZ$0.35/GB, so cut them with caching (see Stack rules). Billing: the `012363…54CFCA` account (NZD), with a NZ$25/month budget alert scoped to this project only. The project also owns the Gemini API key, so Gemini spend shows up under `phrase-wise` in Billing → Reports.
 
 **User technical level:** The person giving instructions to the AI agents is technically informed. They understand architecture and design principles and will push back on decisions that don't make sense. Make the call and explain the reasoning concisely.
 
@@ -54,6 +54,7 @@ Do a short voice spike first, and do it as the first `/feature`. It answers two 
 - **Gemini route:** Gemini API with a **service-account-bound API key**, not Cloud Text-to-Speech. Cloud TTS rejects these keys (see [Docs/evergreen/GEMINI_TTS_VOICES_GENERIC.md](Docs/evergreen/GEMINI_TTS_VOICES_GENERIC.md) §2). Send the key in the `x-goog-api-key` header, never as `?key=`.
 - **Audio format:** the Gemini API returns WAV or raw PCM, never MP3. A 2–4 second phrase is roughly 100–200 KB as WAV, which is fine for v1, so we store WAV as is. Revisit compression (MP3/Opus) only if storage or bandwidth becomes a real cost. That would need a new dependency, which needs approval.
 - **Raw PCM:** if a model returns `audio/L16` raw PCM, add a WAV header on the server. If it returns `audio/wav`, store it untouched; don't double-wrap it.
+- **Audio caching:** clips never change once made, so upload them with `Cache-Control: public, max-age=31536000, immutable`, and have the PWA service worker cache them. Each clip should download about once per device. That keeps the paid downloads near zero, and hides the longer round trip from NZ to `us-west1`.
 - **Writes to the cache are server-only.** The `phrases` collection and the `audio/` Storage path are written only by Cloud Functions (Admin SDK). Clients can only read them.
 - Otherwise follow AGENTS.md as written, apart from the workflow overrides below.
 

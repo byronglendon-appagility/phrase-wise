@@ -13,7 +13,7 @@ PhraseWise is a single-user (in v1) phrasebook PWA for learning to say English p
 
 ## Firebase services in use
 
-Firebase project: `phrase-wise`. Region: `australia-southeast1`.
+Firebase project: `phrase-wise`. Firestore and Functions: `australia-southeast1` (Sydney). Storage bucket: `us-west1` (Oregon), chosen for the free tier. Each clip the function writes crosses the Pacific once, which costs fractions of a cent.
 
 | Service | Used? | How it is used in this project |
 |---------|-------|-------------------------------|
@@ -21,7 +21,7 @@ Firebase project: `phrase-wise`. Region: `australia-southeast1`.
 | Firestore | ☑ Yes | Single default database: the shared phrase cache (`phrases`) and each user's saved phrases (`users/{uid}/saved`) |
 | Firebase Auth | ☑ Yes | Google sign-in. Access to the paid endpoint is limited to the `ALLOWED_EMAILS` allow-list. |
 | Cloud Functions | ☑ Yes | One 2nd-gen Express app (`api`) holding all Gemini calls, cache writes and cost limits |
-| Firebase Storage | ☑ Yes | Cached audio clips at `audio/{cacheKey}/normal.wav` (and `slow.wav` if used). Server-written, client-read. |
+| Firebase Storage | ☑ Yes | Bucket `phrase-wise.firebasestorage.app` in `us-west1`. Cached audio clips at `audio/{cacheKey}/normal.wav` (and `slow.wav` if used). Server-written, client-read, cached as immutable. |
 | Firebase Extensions | ☐ No | |
 
 ---
