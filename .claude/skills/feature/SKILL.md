@@ -35,9 +35,9 @@ Work through this checklist silently — do not ask questions that reading the c
 
 Gather everything still unknown after Phase B, then send a single message structured as:
 
-- **What I found** — one short paragraph in plain English: what the existing app already does that is relevant to this feature. Give the user a chance to correct any misreading before questions are asked.
+- **What I found** — one short paragraph, in plain English or in concise technical language if PROJECT.md says the user is technically informed: what the existing app already does that is relevant to this feature. Give the user a chance to correct any misreading before questions are asked.
 - **Scope** — one sentence: is this a small change (1–2 files, no data model impact), a medium feature (one module, one service), or a large feature (data model changes, new API endpoint, multiple files)? This helps the user calibrate expectations before approving.
-- **Questions** — numbered list, plain English only. Omit anything the code already answered. If there are no genuine unknowns, say so.
+- **Questions** — numbered list, in plain English or concise technical language per PROJECT.md. Omit anything the code already answered. For a technically informed user, include every architectural decision the feature needs (see AGENTS.md Rule 1, Phase C), each with options, trade-offs and your recommendation. If there are no genuine unknowns, say so.
 - **Heads up** — flag any of these if they apply: a new dependency is needed (ask for approval), a security rule change is required, the feature changes who can access what, there is a meaningful risk of regression in adjacent functionality, or the scope is larger than the request implied. Omit this section if nothing applies.
 
 Wait for the user's answers before continuing.
