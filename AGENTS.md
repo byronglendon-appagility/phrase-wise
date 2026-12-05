@@ -476,8 +476,9 @@ Once implementation is complete:
 5. **Write the release note and close out the feature doc, before committing:**
    - Write the release note in `Docs/release-notes/`, named per Rule 15, for a non-technical audience (management/stakeholders): Summary, What changed for users, Why we did this, Risk/Testing, What's next, and a "Release tracking" table (implementation plan link, feature branch, Merged to `develop`, Merged to `main`, Deployed). "Merged to `develop`" will be true by the time this lands (step 7 below), so date it rather than marking it `Pending`. "Merged to `main`" and "Deployed" stay `Pending` until `/release` actually does them. Match the tone and structure of the most recent existing file in `Docs/release-notes/` — read one before writing.
    - Update the implementation doc's `**Status:**` to `Complete`, add `**Completed:** YYYY-MM-DD`, and add a `**Release note:**` line linking the file above.
-   - Move the implementation doc from `Docs/features/` into `Docs/features/complete/` with plain `mkdir -p Docs/features/complete && mv ...` (not `git mv`), then stage its removal from the old folder with `git add -u Docs/features/`. The `complete/` folders are gitignored, so the moved copy stays local. See "Completed docs are local-only" below.
-   - These docs land in the same commit as the code (next step) — they document what that commit does.
+   - Move the implementation doc from `Docs/features/` into `Docs/features/complete/` with plain `mkdir -p Docs/features/complete && mv ...` (not `git mv`). `Docs/features/` is gitignored as a whole, so there is nothing to stage for it. See "Local-only docs" below.
+   - For a bugfix/hotfix plan, move it from `Docs/bugfixes/` into `Docs/bugfixes/complete/` the same way, then stage its removal from the old folder with `git add -u Docs/bugfixes/`.
+   - The release note (and any bugfix-plan removal) lands in the same commit as the code (next step), because it documents what that commit does.
 6. **Commit with a clear message** once approved (see Rule 14 for message style).
 7. **Push the branch, open a pull request targeting the integration branch (defined in `PROJECT.md`), and merge it immediately** — never the main branch directly, and never wait for a reviewer at this stage. The PR exists to keep the diff and history visible on GitHub, not to gate the merge:
    ```bash
@@ -498,16 +499,23 @@ Once implementation is complete:
 
 Do not ask about a reviewer at this stage. Peer review is reserved entirely for the develop → main release PR — see "Promoting develop to main" below.
 
-### Completed docs are local-only
+### Local-only docs
 
-Finished plan docs are moved into `Docs/features/complete/` or `Docs/bugfixes/complete/`, and both folders are gitignored.
+These folders are gitignored, and nothing in them reaches the remote:
 
-- The `complete/` copy exists only on the machine that made the move. It never reaches the remote.
-- Never `git add -f` anything under `complete/`.
+- `Docs/features/` holds feature implementation plans, unfinished or complete, including `Docs/features/complete/`.
+- `Docs/bugfixes/complete/` holds finished bugfix/hotfix plans.
+- `Docs/tools/` holds tooling plans.
+- `Docs/evergreen/` holds shared reference docs copied in from elsewhere.
+
+Rules for them:
+
+- A plan exists only on the machine that wrote it. If several people or agents work on one feature, they share the plan some other way. They don't share it through git.
+- Never `git add -f` anything in these folders.
 - Release notes in `Docs/release-notes/` stay tracked. They are the permanent record.
-- Links into `complete/` are not expected to resolve on the remote. Do not fix or repair them.
-- Unfinished docs (Draft, In Progress, Activation Pending, etc.) stay in their normal folders and remain tracked.
-- The `complete/` folders are not tracked, so create them with `mkdir -p` before moving a doc in.
+- Unfinished bugfix/hotfix plans in `Docs/bugfixes/` stay tracked until they are moved to `complete/`.
+- Links into local-only folders (e.g. a release note's link to its implementation plan) are not expected to resolve on the remote. Do not fix or repair them.
+- The `complete/` folders may not exist yet, so create them with `mkdir -p` before moving a doc in.
 
 ### Promoting develop to main (`/release`)
 
@@ -519,7 +527,7 @@ Unlike the branch → develop merge above, this step never runs automatically �
 4. Ask the user: *"Would you like this release PR reviewed by the other director before merging?"* If yes, add the reviewer defined in `PROJECT.md`. If no, proceed without one — but lean toward recommending a reviewer here even if the user usually skips it on regular feature merges, since this is the only gate before production.
 5. Report the PR URL and wait for the user to confirm it's merged — verify with `gh pr view --json state --jq '.state'` before treating it as merged; never take the user's word alone.
 6. Once confirmed `MERGED`: check out `main` and pull, then deploy per Rule 2's Step 5 and confirm the deployment is live. `main` never receives direct commits, not even docs-only ones — leave the release notes untouched for now.
-7. Switch back to `develop` and pull. Now that the tree is back on `develop` — where direct commits are normal — update every shipped release note's `Merged to main` and `Deployed` fields to today's date and commit that bookkeeping straight to `develop`.
+7. Switch back to `develop` and pull. Then create a `chore/release-notes-YYYY-MM-DD` branch with `git checkout --no-track -b ... origin/develop`. On it, set every shipped release note's `Merged to main` and `Deployed` fields to today's date, commit, and open and merge a PR into `develop` as in Rule 2. Nobody pushes directly to `develop`, not even docs-only bookkeeping.
 
 ### Branch naming conventions
 

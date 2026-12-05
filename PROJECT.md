@@ -12,7 +12,9 @@ PhraseWise is a phrasebook app for learning to *say* things in another language.
 
 The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 
-**Users:** people learning practical phrases in a new language, typically before or during travel. **[TBD]:** whether v1 is for us and a small test group, or open to the public. This affects how hard we lock down cost and abuse (see Domain rules).
+**Users:** in v1, one person (the project owner) learning practical Russian and German phrases. Other learners may come later, but nothing in v1 should assume them.
+
+**Firebase project:** a new, dedicated Firebase/Google Cloud project, which also owns the Gemini API key and its billing. Project ID and region: **[TBD]**, confirmed during SERVICE_SETUP.md.
 
 **User technical level:** The person giving instructions to the AI agents is technically informed. They understand architecture and design principles and will push back on decisions that don't make sense. Make the call and explain the reasoning concisely.
 
@@ -20,11 +22,11 @@ The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 
 | In v1 | Later |
 |-------|-------|
-| One source language (**[TBD]**, assumed English) | More source languages |
-| 3–5 target languages (**[TBD]**, picked after the voice check) | More target languages |
+| Source language: English | More source languages |
+| Target languages: Russian (`ru-RU`) and German (`de-DE`) | More target languages |
 | Phrase screen: translation, pronunciation guide, play / slow / replay | Role-play (two voices in one clip) |
 | Saved screen: flashcards, tap to hear, hide text to self-test | Style/tone options ("polite and formal", "chatty") |
-| Practice screen: play, pause for the learner to repeat, play again | Visible accounts / Google sign-in (see Database and auth) |
+| Practice screen: play, pause for the learner to repeat, play again | Opening sign-in to other learners (see Database and auth) |
 | Installable PWA that works well on phones | Native apps |
 
 ### Before building v1
@@ -40,7 +42,7 @@ Do a short voice spike first, and do it as the first `/feature`. It answers two 
 | Frontend | React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 | Small app with three screens, so React + Vite rather than Angular. Installable PWA: manifest and service worker. Package choice is to be approved when scaffolding. |
 | Backend | Firebase Cloud Functions (2nd gen, Node 22, TypeScript) | One Express app mounted at `/api/**`. All Gemini calls live here. |
 | Database | Firebase Firestore (single database, Pattern A) | Shared phrase cache, plus each user's saved phrases. |
-| Auth | Firebase Auth, **anonymous sign-in** in v1 | The learner never sees a sign-in screen, but every request and Firestore rule still has a real `uid`. Later the anonymous user can be linked to Google sign-in without losing saved phrases. |
+| Auth | Firebase Auth, **Google sign-in, restricted to an allow-list** | v1 has one user and the repo is public, so the paid endpoint must not be open to anyone who finds the URL. Saved phrases follow the user across devices. |
 | AI | Google Gemini API (`generativelanguage.googleapis.com`), via `@google/genai` | One text call returns translation and pronunciation as structured JSON. Gemini TTS produces the audio. Model names are kept in config, not hard-coded (see AI gateway). |
 | Storage | Firebase Storage | Cached audio clips, keyed by the phrase cache key. |
 | Hosting | Firebase Hosting | Serves the PWA. Rewrites `/api/**` to the `api` function. |
@@ -57,11 +59,9 @@ Do a short voice spike first, and do it as the first `/feature`. It answers two 
 
 ### Workflow overrides
 
-- **Feature plans are local-only.** `Docs/features/` (and so `Docs/features/complete/`) is gitignored, so implementation plans never reach the remote. Write and move them as AGENTS.md describes. Skip any `git add` of them, and ignore AGENTS.md's "unfinished docs stay tracked" line for feature plans. Release notes linking to a plan won't resolve on GitHub; that's expected.
-- **`Docs/tools/` and `Docs/evergreen/` are local-only.** `Docs/evergreen/` holds shared company reference docs (e.g. the Gemini TTS guide), copied into each project and not versioned here.
-- **Still tracked:** `Docs/release-notes/`, `Docs/bugfixes/` (open plans), and `Docs/project-brief.md`.
+- **Local-only docs** (`Docs/features/`, `Docs/tools/`, `Docs/evergreen/`) are defined in AGENTS.md → Local-only docs. `Docs/evergreen/` holds shared company reference docs, e.g. the Gemini TTS guide.
 - **Feature branches merge into `develop` automatically**, as AGENTS.md describes. The only review gate is the `develop` → `main` release PR.
-- **Never push directly to `develop` or `main`.** A git-guard hook on this machine blocks it, including docs-only bookkeeping commits. Use a short-lived `chore/...` branch and PR instead. This also covers `/release` step 7, which tells you to commit release-note updates directly to `develop`.
+- **Never push directly to `develop` or `main`** (AGENTS.md Rule 2). Byron's machine also runs a git-guard hook that enforces this. The same hook requires `--no-track` when branching from a long-lived branch, and requires commits to name their paths.
 
 ---
 
@@ -86,9 +86,9 @@ These paths are planned and don't exist until the scaffold is done.
 | Setting | Value |
 |---------|-------|
 | Remote | `git@github.com:byronglendon-appagility/phrase-wise.git` |
-| Main branch | `main`: stable and deployed. Only ever changes via a peer-reviewed release PR from `develop` (see `/release`). |
+| Main branch | `main`: stable and deployed. Only ever changes via a release PR from `develop` (see `/release`), which the owner merges by hand. |
 | Integration branch | `develop`: feature, bugfix and hotfix branches merge here automatically, with no peer review at this stage. |
-| Designated reviewer | **[TBD]**: `byronglendon-appagility`, `stevemunford-appagility`, or `none` |
+| Designated reviewer | `none`. Don't add a reviewer to release PRs. Byron reads and merges them by hand, and that manual merge is the gate. |
 | Designated build agents | Claude Code |
 | Env example file | `.env.example` |
 | Deploy | **[TBD]**: manual `/deploy` until a GitHub Action is set up in SERVICE_SETUP.md |
@@ -117,19 +117,19 @@ These paths are planned and don't exist until the scaffold is done.
 
 | Action | What to use |
 |--------|------------|
-| Sign in | `ensureSignedIn()` from `src/lib/firebase.ts`. Signs in anonymously on first load if there is no user. |
+| Sign in | `signInWithGoogle()` from `src/lib/firebase.ts` (popup) |
 | Auth state | `onAuthStateChanged` via `initAuth()` from `src/lib/firebase.ts` |
 | Current user | `auth.currentUser` from `src/lib/firebase.ts` |
-| Sign out | Not offered in v1 (anonymous) |
+| Sign out | `signOutUser()` from `src/lib/firebase.ts` |
 
 **Google Sign-In:**
 
 | Field | Value |
 |-------|-------|
-| OAuth support email | Not needed in v1. Set it when Google sign-in is added. |
-| Additional sign-in providers needed | Anonymous only in v1. Google later, linked to the anonymous account so saved phrases carry over. |
+| OAuth support email | Not recorded here, because the repo is public. Set it once when enabling the Google provider, and keep it out of `firebase.json`. |
+| Additional sign-in providers needed | Google only |
 
-Anonymous users lose their saved phrases if they clear browser data or switch device. That is acceptable for v1, and is the reason to add Google linking later.
+**Allow-list:** the emails allowed to use the app are in `ALLOWED_EMAILS`. This is a `defineString` param in the gitignored `functions/.env.<project-id>`, and it is never committed. `/api/phrase` rejects any signed-in user not on the list. Anyone else can sign in with Google, but can't generate anything, so they can't cost money.
 
 **Database:**
 
@@ -140,14 +140,14 @@ Anonymous users lose their saved phrases if they clear browser data or switch de
 
 **Security rules / access control:** `firestore.rules` and `storage.rules`.
 
-- `phrases/*` and `audio/**`: any signed-in user (anonymous included) can read. No client writes.
+- `phrases/*` and `audio/**`: any signed-in user can read. No client writes. Cached translations aren't sensitive, and only the server can add to them.
 - `users/{uid}/**`: only that `uid` can read and write.
 
 ---
 
 ## AI gateway
 
-**Endpoint:** `POST /api/phrase`. It requires a Firebase ID token (anonymous is fine) and, once set up, a Firebase App Check token.
+**Endpoint:** `POST /api/phrase`. It requires a Firebase ID token whose verified email is in `ALLOWED_EMAILS`.
 
 **Request:** `{ text: string; targetLang: string }`
 **Response:** `{ cacheKey, translation, pronunciation, notes?, audio: { normal: url, slow?: url }, cached: boolean }`
@@ -176,6 +176,7 @@ Anonymous users lose their saved phrases if they clear browser data or switch de
 | Variable | Client or server | Purpose |
 |----------|-----------------|---------|
 | `GEMINI_API_KEY` | Server (Cloud Functions secret) | Bound Gemini API key for translation and TTS |
+| `ALLOWED_EMAILS` | Server (`defineString` param, `functions/.env.<project-id>`, gitignored) | Comma-separated Google accounts allowed to call `/api/phrase`. For CI it goes in a GitHub Actions repo variable (SERVICE_SETUP.md §5). |
 
 **Any new Cloud Functions secret backed by `defineSecret` needs one extra provisioning step, at creation time, not discovered later via a failed deploy:** grant the CI service account access to it before the first deploy that uses it:
 
@@ -213,8 +214,8 @@ Not used in v1. Cost is watched through Cloud Billing, with a budget alert on th
 - **Never regenerate cached content silently.** A cached phrase is only regenerated if `promptVersion`, model or voice changes, and that is a deliberate change to the cache key.
 - **Supported languages are an allow-list** in `functions/src/config.ts`. Only add a language after someone has listened to it. The Gemini TTS language list is shorter than Translate's.
 - **Machine translation is labelled as such.** Idioms and slang can come out stiff or wrong. The UI should make clear the translation is machine-generated, and the prompt should flag idioms in `notes` rather than translate them literally.
-- **The pronunciation guide is for an English-speaking learner** (assuming English is the source language). It gives romanisation for non-Latin scripts (pinyin, romaji etc.) plus a simple sounds-like respelling, not IPA.
-- **Cost and abuse limits on `/api/phrase`:** input is capped at 200 characters (this is a phrasebook, not a document translator). Each user gets a daily cap on *uncached* generations (default 50, **[TBD]** depending on the audience). Cache hits are never capped.
+- **The pronunciation guide is for an English speaker**, using a simple sounds-like respelling, not IPA. For **Russian**, show the Cyrillic, a Latin transliteration, and the respelling with the **stressed syllable marked**. Russian stress is unpredictable and not written, so it matters most. For **German**, show the respelling and flag sounds English lacks (ü, ö, ch).
+- **Cost limits on `/api/phrase`:** input is capped at 200 characters (this is a phrasebook, not a document translator). There is also a daily cap of 100 *uncached* generations per user. With one user this isn't about abuse; it stops a bug or a retry loop from running up the bill. Cache hits are never capped.
 
 ---
 
