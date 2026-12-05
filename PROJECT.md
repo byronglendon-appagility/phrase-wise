@@ -14,7 +14,7 @@ The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 
 **Users:** in v1, one person (the project owner) learning practical Russian and German phrases. Other learners may come later, but nothing in v1 should assume them.
 
-**Firebase project:** a new, dedicated Firebase/Google Cloud project, which also owns the Gemini API key and its billing. Project ID and region: **[TBD]**, confirmed during SERVICE_SETUP.md.
+**Firebase project:** `phrase-wise` (display name PhraseWise). It's a dedicated project in the `appagility.ai` Google Cloud organisation, owned by `byron.glendon@` and `admin@appagility.ai`. Region: `australia-southeast1` (Sydney) for Firestore, Storage and Functions. Billing: the `012363…54CFCA` account (NZD), with a NZ$25/month budget alert scoped to this project only. The project also owns the Gemini API key, so Gemini spend shows up under `phrase-wise` in Billing → Reports.
 
 **User technical level:** The person giving instructions to the AI agents is technically informed. They understand architecture and design principles and will push back on decisions that don't make sense. Make the call and explain the reasoning concisely.
 
@@ -91,7 +91,7 @@ These paths are planned and don't exist until the scaffold is done.
 | Designated reviewer | `none`. Don't add a reviewer to release PRs. Byron reads and merges them by hand, and that manual merge is the gate. |
 | Designated build agents | Claude Code |
 | Env example file | `.env.example` |
-| Deploy | **[TBD]**: manual `/deploy` until a GitHub Action is set up in SERVICE_SETUP.md |
+| Deploy | Manual `/deploy` for now. A GitHub Action on merges to `main` comes later (SERVICE_SETUP.md §10) once there's code to deploy. |
 
 ---
 
@@ -163,7 +163,7 @@ These paths are planned and don't exist until the scaffold is done.
 - TTS model: `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts` **[TBD in spike]**. Prices for both double on 2027-01-01, so budget on the 2027 price.
 - Model and voice names live in `functions/src/config.ts`. List current models with `GET /v1beta/models` rather than trusting old docs.
 
-**API key variable:** `GEMINI_API_KEY`. Server-only Cloud Functions secret (`defineSecret`). It is a bound key in our own Google project, restricted to `generativelanguage.googleapis.com`.
+**API key variable:** `GEMINI_API_KEY`. Server-only Cloud Functions secret (`defineSecret`), stored in Secret Manager in `phrase-wise`. It's a key bound to the service account `gemini-api-key@phrase-wise.iam.gserviceaccount.com` (which has no roles) and restricted to `generativelanguage.googleapis.com`. The `appagility.ai` organisation policy allows only this kind of key. To rotate it, create a new bound key (Docs/evergreen/GEMINI_TTS_VOICES_GENERIC.md §3), add it as a new secret version, then delete the old key.
 
 **Rule:** Client code never calls the Gemini SDK or API directly. All AI calls go through the endpoint above.
 
@@ -178,16 +178,16 @@ These paths are planned and don't exist until the scaffold is done.
 | `GEMINI_API_KEY` | Server (Cloud Functions secret) | Bound Gemini API key for translation and TTS |
 | `ALLOWED_EMAILS` | Server (`defineString` param, `functions/.env.<project-id>`, gitignored) | Comma-separated Google accounts allowed to call `/api/phrase`. For CI it goes in a GitHub Actions repo variable (SERVICE_SETUP.md §5). |
 
-**Any new Cloud Functions secret backed by `defineSecret` needs one extra provisioning step, at creation time, not discovered later via a failed deploy:** grant the CI service account access to it before the first deploy that uses it:
+**Any new Cloud Functions secret backed by `defineSecret` needs one extra provisioning step, at creation time, not discovered later via a failed deploy:** grant the deploy service account both roles on it (already done for `GEMINI_API_KEY`):
 
 ```bash
-gcloud secrets add-iam-policy-binding <SECRET_NAME> \
-  --project=[TBD firebase project id] \
-  --member="serviceAccount:firebase-adminsdk-fbsvc@[TBD firebase project id].iam.gserviceaccount.com" \
-  --role="roles/secretmanager.admin"
+for r in roles/secretmanager.secretAccessor roles/secretmanager.viewer; do
+  gcloud secrets add-iam-policy-binding <SECRET_NAME> --project=phrase-wise \
+    --member="serviceAccount:firebase-adminsdk-fbsvc@phrase-wise.iam.gserviceaccount.com" --role=$r
+done
 ```
 
-Without this, `deploy-functions` fails on its first run against the new secret with `403: Permission 'secretmanager.secrets.get' denied`. The grant is secret-scoped, not project-wide.
+`secretAccessor` reads the value, and `viewer` reads the metadata that Firebase's predeploy check looks at. Missing either one fails the deploy with a 403. Both grants apply to that one secret only, not the whole project.
 
 ---
 

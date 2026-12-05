@@ -1,87 +1,74 @@
-# Architecture — [Project Name]
+# Architecture — PhraseWise
 
-> Fill in every [FILL IN] section. Delete guidance lines (starting with >) once filled in.
-> This file is read by your AI build agent at the start of every feature. Keep it current.
-> Last updated: [date]
+> This file is read by the AI build agent at the start of every feature. Keep it current.
+> Last updated: 2026-12-05
 
 ---
 
 ## Overview
 
-> One paragraph: what the app does, who uses it, and how it is structured at a high level.
-
-[FILL IN]
+PhraseWise is a single-user (in v1) phrasebook PWA for learning to say English phrases in Russian and German. A React + Vite frontend on Firebase Hosting signs the user in with Google and calls one server endpoint, `POST /api/phrase`. The endpoint runs in Cloud Functions and does three things in one call. Gemini translates the phrase and writes a pronunciation guide. Gemini TTS speaks the translation. The result is cached in Firestore (text) and Storage (audio), so a repeated phrase never costs anything. The client reads cached phrases and the user's saved phrases directly from Firestore and Storage, read-only for the cache.
 
 ---
 
 ## Firebase services in use
 
-> Tick every service this project uses and add one line describing how it is used.
+Firebase project: `phrase-wise`. Region: `australia-southeast1`.
 
 | Service | Used? | How it is used in this project |
 |---------|-------|-------------------------------|
-| Firebase Hosting | ☐ Yes / ☐ No | [FILL IN e.g. serves the React SPA, all /api/** routed to Cloud Functions] |
-| Firestore | ☐ Yes / ☐ No | [FILL IN e.g. primary database — single instance / multiple named databases] |
-| Firebase Auth | ☐ Yes / ☐ No | [FILL IN e.g. Google OAuth, restricted to @yourdomain.com accounts] |
-| Cloud Functions | ☐ Yes / ☐ No | [FILL IN e.g. server-side API routes, AI calls, third-party integrations] |
-| Firebase Storage | ☐ Yes / ☐ No | [FILL IN e.g. user file uploads] |
-| Firebase Extensions | ☐ Yes / ☐ No | [FILL IN or remove row] |
+| Firebase Hosting | ☑ Yes | Serves the React PWA. `/api/**` is rewritten to the `api` Cloud Function. |
+| Firestore | ☑ Yes | Single default database: the shared phrase cache (`phrases`) and each user's saved phrases (`users/{uid}/saved`) |
+| Firebase Auth | ☑ Yes | Google sign-in. Access to the paid endpoint is limited to the `ALLOWED_EMAILS` allow-list. |
+| Cloud Functions | ☑ Yes | One 2nd-gen Express app (`api`) holding all Gemini calls, cache writes and cost limits |
+| Firebase Storage | ☑ Yes | Cached audio clips at `audio/{cacheKey}/normal.wav` (and `slow.wav` if used). Server-written, client-read. |
+| Firebase Extensions | ☐ No | |
 
 ---
 
 ## Database architecture
 
-> Choose one pattern and delete the other. If unsure, use Pattern A — it is right for most projects.
-
-### Pattern A — Single Firestore database ✓ (default)
+### Pattern A — Single Firestore database ✓
 
 One `db` export from the Firebase init file. All collections live in one database.
 
 ```ts
 // src/lib/firebase.ts
-export const db   = getFirestore(app);
-export const auth = getAuth(app);
+export const db      = getFirestore(app);
+export const auth    = getAuth(app);
+export const storage = getStorage(app);
 ```
 
-Use this when: the app is a single domain, all users access the same data, or the project is small-to-medium in scope.
-
----
-
-### Pattern B — Multiple named Firestore databases
-
-Separate database instances per logical module. Each module's service layer imports only its own database — cross-module writes are structurally prevented.
-
-```ts
-// src/lib/firebase.ts
-export const [module1]Db = getFirestore(app, '[project-id]-[module1]');
-export const [module2]Db = getFirestore(app, '[project-id]-[module2]');
-export const auth        = getAuth(app);
-```
-
-Use this when: the app has clearly distinct modules with separate access patterns, different security boundaries, or teams that should never write to each other's data.
-
-**Which pattern this project uses:** [Pattern A / Pattern B — and one sentence why]
+**Which pattern this project uses:** Pattern A. It's one small domain with one user, so there are no modules that need separate access boundaries.
 
 ---
 
 ## Source code structure
 
-> Fill in the frontend structure. Cloud Functions and Firebase config files are standard across all Firebase projects.
+Planned. Confirm when the app is scaffolded.
 
 ```
-[project-root]/
-├── src/                        ← [FILL IN — describe the frontend structure]
-│   ├── [your modules]/
-│   └── [shared utilities]/
+phrase-wise/
+├── src/
+│   ├── lib/firebase.ts         ← Firebase init: app, db, auth, storage, sign-in helpers
+│   ├── types/index.ts          ← shared client types
+│   ├── screens/                ← Phrase, Saved, Practice
+│   ├── components/             ← audio player, phrase card, etc.
+│   └── index.css               ← Tailwind v4 @theme design tokens
 │
-├── functions/                  ← Cloud Functions (if used)
+├── functions/
 │   └── src/
-│       └── index.ts            ← exports all API route handlers
+│       ├── index.ts            ← exports the `api` Express app
+│       ├── phrase.ts           ← POST /api/phrase
+│       ├── config.ts           ← models, voices, languages, limits
+│       └── types.ts            ← request/response shapes (mirrors src/types)
 │
 ├── firebase.json               ← Hosting rewrites + Functions config
-├── firestore.rules             ← Security rules for all databases
+├── firestore.rules
+├── storage.rules
 ├── firebase-applet-config.json ← Firebase SDK config (safe to commit)
-└── [framework config]          ← vite.config.ts / angular.json / next.config.js / etc.
+├── .firebaserc                 ← default project: phrase-wise
+└── vite.config.ts
 ```
 
 ---
@@ -98,35 +85,34 @@ All server-side logic lives in Cloud Functions, exposed as a single Express app 
 **Adding a new endpoint:**
 1. Create a new route file in `functions/src/`
 2. Export the route handler and mount it in `functions/src/index.ts`
-3. The client calls it via `fetch('/api/your-route')` — never imports Cloud Functions SDK directly
-
-[FILL IN — list the API routes this project uses, or write "No Cloud Functions — client SDK only."]
+3. The client calls it via `fetch('/api/your-route')` and never imports the Cloud Functions SDK directly
 
 | Method | Path | Purpose |
 |--------|------|---------|
-| [FILL IN] | [FILL IN] | [FILL IN] |
+| POST | `/api/phrase` | Translate, write the pronunciation guide and speak a phrase. Returns the cached result if one exists. Requires a Google ID token from an allow-listed email. |
 
 ---
 
 ## Authentication flow
 
 ```
-User clicks Sign In
+User clicks Sign in with Google
         │
         ▼
-Firebase Auth (Google OAuth popup / Email / other provider)
+Firebase Auth (Google popup)
         │
         ├── Returns: Firebase User (uid, email, displayName)
         └── Returns: ID token (JWT)
                  │
                  ├── Stored by Firebase SDK (automatic)
-                 ├── Validated by Firestore security rules on every read/write
-                 └── Sent to Cloud Functions as Bearer token for server-side auth
+                 ├── Validated by Firestore/Storage security rules on every read/write
+                 └── Sent to /api/phrase as a Bearer token. The function verifies it and
+                     checks the email against ALLOWED_EMAILS.
 ```
 
-**Auth provider(s) used:** [FILL IN e.g. Google OAuth restricted to @yourdomain.com]
+**Auth provider(s) used:** Google only.
 
-**Domain restriction (if any):** [FILL IN e.g. Firestore rules reject users whose email does not end in @yourdomain.com]
+**Domain restriction (if any):** none by domain. There's an email allow-list instead (`ALLOWED_EMAILS`, kept out of the public repo). The function enforces it before any Gemini call. Firestore/Storage rules require sign-in but don't check the allow-list. That's acceptable because a non-listed user can only read the cache and their own empty `users/{uid}` data.
 
 ---
 
@@ -135,19 +121,23 @@ Firebase Auth (Google OAuth popup / Email / other provider)
 | Principle | Implementation in this project |
 |-----------|-------------------------------|
 | All Firestore reads/writes require auth | Security rules enforce `request.auth != null` on every collection |
-| AI API keys never reach the browser | Stored in Cloud Functions environment — called server-side only |
+| AI API keys never reach the browser | `GEMINI_API_KEY` is a Secret Manager secret, read only by Cloud Functions |
+| Gemini key can't be misused elsewhere | Bound to a no-role service account and restricted to `generativelanguage.googleapis.com`. The org policy allows only this key type. |
+| Firebase browser key can't call Gemini | The auto-created browser key's API restrictions exclude `generativelanguage.googleapis.com`. Keep it that way. |
 | Firebase config is safe to expose | `firebase-applet-config.json` contains only public identifiers |
-| No cross-module database writes (Pattern B only) | Each service imports only its own db instance |
+| Paid endpoint can't be run up | Email allow-list, 200-character input cap, 100 uncached generations per user per day, and the project budget alert |
 
 **Firestore rules file:** `firestore.rules`
 
-[FILL IN — note any collections with special access rules, e.g. public read, admin-only write]
+- `phrases/{cacheKey}`: read by any signed-in user. No client writes (Admin SDK only).
+- `users/{uid}/saved/{cacheKey}`: read and write only by that `uid`.
+- Storage `audio/**`: read by any signed-in user. No client writes.
 
 ---
 
 ## Deployment
 
-Standard Firebase CLI commands — identical across all Firebase projects:
+Standard Firebase CLI commands:
 
 | Step | Command |
 |------|---------|
@@ -155,11 +145,11 @@ Standard Firebase CLI commands — identical across all Firebase projects:
 | Deploy everything | `firebase deploy` |
 | Deploy hosting only | `firebase deploy --only hosting` |
 | Deploy functions only | `firebase deploy --only functions` |
-| Deploy rules only | `firebase deploy --only firestore:rules` |
+| Deploy rules only | `firebase deploy --only firestore:rules,storage` |
 
-**Production URL:** [FILL IN e.g. https://your-project.web.app]
+**Production URL:** https://phrase-wise.web.app (not deployed yet)
 
-After first deployment: add the hosting URL to **Firebase Console → Authentication → Settings → Authorised domains**.
+After the first deployment, `phrase-wise.web.app` and `phrase-wise.firebaseapp.com` are already authorised for sign-in by default. Only a custom domain would need adding.
 
 ---
 
@@ -167,9 +157,9 @@ After first deployment: add the hosting URL to **Firebase Console → Authentica
 
 | Variable | Client or server | Purpose |
 |----------|-----------------|---------|
-| Firebase config values | Client (via `firebase-applet-config.json`) | SDK initialisation — safe to commit |
-| [FILL IN] | Server (Cloud Functions env) | [FILL IN e.g. AI provider API key] |
+| Firebase config values | Client (via `firebase-applet-config.json`) | SDK initialisation, safe to commit |
+| `GEMINI_API_KEY` | Server (Secret Manager, `defineSecret`) | Bound Gemini API key |
+| `ALLOWED_EMAILS` | Server (`defineString`, `functions/.env.phrase-wise`, gitignored) | Emails allowed to call `/api/phrase` |
 
-> Client-visible variables use the framework prefix defined in PROJECT.md (e.g. `VITE_`).
-> Server-only variables are set via `firebase functions:secrets:set VAR_NAME` or the Firebase console.
+> Client-visible variables use the `VITE_` prefix.
 > Never put secret keys in client-visible variables.
