@@ -16,7 +16,7 @@ The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 
 **Firebase project:** `phrase-wise` (display name PhraseWise). It's a dedicated project in the `appagility.ai` Google Cloud organisation, owned by `byron.glendon@` and `admin@appagility.ai`. Regions: Firestore and Functions are in `australia-southeast1` (Sydney). The Storage bucket `phrase-wise.firebasestorage.app` is in **`us-west1`** (Oregon), chosen for the free tier in phase 1 (5 GB stored, free operations). The bucket location is permanent. Downloads to NZ are probably still charged, at about NZ$0.35/GB, so cut them with caching (see Stack rules). Billing: the `012363…54CFCA` account (NZD), with a NZ$25/month budget alert scoped to this project only. The project also owns the Gemini API key, so Gemini spend shows up under `phrase-wise` in Billing → Reports.
 
-**User technical level:** The person giving instructions to the AI agents is technically informed. They understand architecture and design principles and will push back on decisions that don't make sense. Make the call and explain the reasoning concisely.
+**User technical level:** The person giving instructions to the AI agents is technically informed. They understand architecture and design principles and will push back on decisions that don't make sense. **They take part in every architectural decision.** Bring each one to them with options, trade-offs and a recommendation, and wait for them to confirm (AGENTS.md Rule 1, Phase C). Implementation details inside an agreed architecture are yours: make the call and explain it concisely.
 
 ### Version 1 scope
 
