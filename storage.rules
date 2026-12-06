@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Clients never write to Storage. Only the server (Admin SDK) adds clips.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /audio/shared/{file} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /audio/{uid}/{file} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -12,9 +12,9 @@ PhraseWise is a phrasebook app for learning to *say* things in another language.
 
 The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 
-**Users:** in v1, one person (the project owner) learning practical Russian and German phrases. Other learners may come later, but nothing in v1 should assume them.
+**Users:** v1 is for allow-listed users only: the project owner, one family member, and anyone with an `appagility.ai` Google account. Any other Google account can sign in but cannot generate phrases. The owner is learning practical Russian and German.
 
-**Firebase project:** `phrase-wise` (display name PhraseWise). It's a dedicated project in the `appagility.ai` Google Cloud organisation, owned by `byron.glendon@` and `admin@appagility.ai`. Regions: Firestore and Functions are in `australia-southeast1` (Sydney). The Storage bucket `phrase-wise.firebasestorage.app` is in **`us-west1`** (Oregon), chosen for the free tier in phase 1 (5 GB stored, free operations). The bucket location is permanent. Downloads to NZ are probably still charged, at about NZ$0.35/GB, so cut them with caching (see Stack rules). Billing: the `012363…54CFCA` account (NZD), with a NZ$25/month budget alert scoped to this project only. The project also owns the Gemini API key, so Gemini spend shows up under `phrase-wise` in Billing → Reports.
+**Firebase project:** `phrase-wise` (display name PhraseWise). It's a dedicated project in the `appagility.ai` Google Cloud organisation, owned by `byron.glendon@` and `admin@appagility.ai`. Regions: Firestore and Functions are in `australia-southeast1` (Sydney). The Storage bucket `phrase-wise.firebasestorage.app` is in **`us-west1`** (Oregon), chosen for the free tier in phase 1 (5 GB stored, free operations). The bucket location is permanent. Downloads to NZ are probably still charged, at about NZ$0.35/GB, so cut them with caching (see Stack rules). Billing: the `012363…54CFCA` account (NZD), with a NZ$25/month budget alert scoped to this project only. Vertex AI and Cloud Text-to-Speech spend is billed to this project and shows under `phrase-wise` in Billing → Reports. Scripts run from a laptop must run as the `phrase-api` service account (see Stack rules), because the owner's main credentials default to another project on another billing account.
 
 **User technical level:** The person giving instructions to the AI agents is technically informed. They understand architecture and design principles and will push back on decisions that don't make sense. **They take part in every architectural decision.** Bring each one to them with options, trade-offs and a recommendation, and wait for them to confirm (AGENTS.md Rule 1, Phase C). Implementation details inside an agreed architecture are yours: make the call and explain it concisely.
 
@@ -22,16 +22,16 @@ The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 
 | In v1 | Later |
 |-------|-------|
-| Source language: English | More source languages |
+| Source language: English (typed, or dictated with the phone keyboard) | More source languages; the reverse direction (speak Russian or German, get English) |
 | Target languages: Russian (`ru-RU`) and German (`de-DE`) | More target languages |
-| Phrase screen: translation, pronunciation guide, play / slow / replay | Role-play (two voices in one clip) |
-| Saved screen: flashcards, tap to hear, hide text to self-test | Style/tone options ("polite and formal", "chatty") |
-| Practice screen: play, pause for the learner to repeat, play again | Opening sign-in to other learners (see Database and auth) |
-| Installable PWA that works well on phones | Native apps |
+| Phrase screen: translation with stress marked, transliteration, respelling, register flag, play / slow / replay | Role-play (two voices in one clip) |
+| Starter list of 85 phrases (84 shared and pre-generated), library with a status (Practising, Learned, Parked), notes | Style/tone options ("polite and formal", "chatty") |
+| Flashcards and practice mode (play, pause for the learner to repeat, play again), "Got it / Not yet" history | Spaced repetition, record-yourself, Cyrillic reading drill, generated memory aids, a user-facing regenerate |
+| Installable PWA with offline playback of saved phrases | Opening sign-in beyond the allow-list; native apps |
 
-### Before building v1
+### Voice spike (done 2026-12-06)
 
-Do a short voice spike first, and do it as the first `/feature`. It answers two questions. First, does Gemini TTS support the target languages, and does it sound right in them? Second, is a TTS-prompted slow read clearly better than playing the normal clip at about 0.7x speed in the browser? The second answer decides whether each phrase costs one clip or two.
+The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natural in Russian and German. Slow playback is playback rate only (default about 0.8x, adjustable), so one clip per phrase. MP3 comes straight from Cloud TTS. Vertex Gemini text works with thinking off. Cost per new phrase per language is about NZ$0.0026. The results and decisions live in the local feature request and implementation plan.
 
 ---
 
@@ -39,23 +39,26 @@ Do a short voice spike first, and do it as the first `/feature`. It answers two 
 
 | Layer | Technology | Notes |
 |-------|-----------|-------|
-| Frontend | React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 | Small app with three screens, so React + Vite rather than Angular. Installable PWA: manifest and service worker. Package choice is to be approved when scaffolding. |
-| Backend | Firebase Cloud Functions (2nd gen, Node 22, TypeScript) | One Express app mounted at `/api/**`. All Gemini calls live here. |
-| Database | Firebase Firestore (single database, Pattern A) | Shared phrase cache, plus each user's saved phrases. |
-| Auth | Firebase Auth, **Google sign-in, restricted to an allow-list** | v1 has one user and the repo is public, so the paid endpoint must not be open to anyone who finds the URL. Saved phrases follow the user across devices. |
-| AI | Google Gemini API (`generativelanguage.googleapis.com`), via `@google/genai` | One text call returns translation and pronunciation as structured JSON. Gemini TTS produces the audio. Model names are kept in config, not hard-coded (see AI gateway). |
-| Storage | Firebase Storage | Cached audio clips, keyed by the phrase cache key. |
+| Frontend | React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 | Small app, so React + Vite rather than Angular. Installable PWA through `vite-plugin-pwa` (approved 2026-12-06). No router, no state library, no UI kit. |
+| Backend | Firebase Cloud Functions (2nd gen, Node 22, TypeScript) | One Express app mounted at `/api/**`, running as the service account `phrase-api@phrase-wise.iam.gserviceaccount.com`. All AI calls live here. |
+| Database | Firebase Firestore (single database, Pattern A) | Shared starter phrases, each user's private phrases, library, reviews and settings. |
+| Auth | Firebase Auth, **Google sign-in** | Anyone with a Google account can sign in. Generating phrases is limited to an allow-list, checked in the function. |
+| AI | Vertex AI Gemini text (`gemini-3.8-flash`, location global, thinking off) through `@google/genai`; Cloud Text-to-Speech (`gemini-2.5-flash-tts`, voice Kore) through REST | Cloud Billing, no API key. Model names are kept in config, not hard-coded. |
+| Storage | Firebase Storage | MP3 clips, keyed by the phrase cache key. |
 | Hosting | Firebase Hosting | Serves the PWA. Rewrites `/api/**` to the `api` function. |
 
 ---
 
 ## Stack rules
 
-- **Gemini route:** Gemini API with a **service-account-bound API key**, not Cloud Text-to-Speech. Cloud TTS rejects these keys (see [Docs/evergreen/GEMINI_TTS_VOICES_GENERIC.md](Docs/evergreen/GEMINI_TTS_VOICES_GENERIC.md) §2). Send the key in the `x-goog-api-key` header, never as `?key=`.
-- **Audio format:** the Gemini API returns WAV or raw PCM, never MP3. A 2–4 second phrase is roughly 100–200 KB as WAV, which is fine for v1, so we store WAV as is. Revisit compression (MP3/Opus) only if storage or bandwidth becomes a real cost. That would need a new dependency, which needs approval.
-- **Raw PCM:** if a model returns `audio/L16` raw PCM, add a WAV header on the server. If it returns `audio/wav`, store it untouched; don't double-wrap it.
-- **Audio caching:** clips never change once made, so upload them with `Cache-Control: public, max-age=31536000, immutable`, and have the PWA service worker cache them. Each clip should download about once per device. That keeps the paid downloads near zero, and hides the longer round trip from NZ to `us-west1`.
-- **Writes to the cache are server-only.** The `phrases` collection and the `audio/` Storage path are written only by Cloud Functions (Admin SDK). Clients can only read them.
+- **AI route:** Vertex AI for text and Cloud Text-to-Speech for speech, both authenticated by the function's service account. There is **no API key anywhere**. Do not add one.
+- **Models and the cache key:** the key includes the text model, the TTS model, the voice, the prompt version and the audio format, so changing any of them makes new keys and old and new output can never mix.
+- **Thinking is off** for the text call (`thinkingBudget: 0`). A unit test asserts it, because leaving it on roughly triples the text cost.
+- **Audio format:** MP3 straight from Cloud TTS (`audioEncoding: MP3`), stored as is. No conversion library.
+- **Plain Cyrillic to TTS:** Russian stress is shown with a combining acute accent (U+0301). The accent-free text is stored too and is what goes to TTS, copy and search.
+- **Audio caching:** clips never change once made, so upload them with `Cache-Control: public, max-age=31536000, immutable`. Saved clips are also stored in the browser's Cache Storage so they play offline. The Storage bucket needs a CORS setting for this (`storage-cors.json`).
+- **Writes to the cache are server-only.** `phrases`, `users/{uid}/phrases`, both usage paths and all Storage writes happen only in Cloud Functions or the build script (Admin SDK). Clients can only read.
+- **Scripts run from the laptop run as `phrase-api`** by impersonation, in an isolated gcloud config folder (`CLOUDSDK_CONFIG=$HOME/.config/gcloud-phrase-wise`). Never run them on the owner's main credentials, whose default quota project is another project on another billing account. Never change the global gcloud project, which belongs to other work. Pass `--project=phrase-wise` on every gcloud command.
 - Otherwise follow AGENTS.md as written, apart from the workflow overrides below.
 
 ### Workflow overrides
@@ -68,17 +71,20 @@ Do a short voice spike first, and do it as the first `/feature`. It answers two 
 
 ## Key file locations
 
-These paths are planned and don't exist until the scaffold is done.
-
 | File | Purpose |
 |------|---------|
 | `src/lib/firebase.ts` | Firebase app, `db`, `auth`, `storage` initialisation. Import all clients from here. |
-| `src/types/index.ts` | Shared TypeScript types for the client. `functions/src/types.ts` mirrors the request/response shapes. |
+| `src/types/index.ts` | Shared client types. `functions/src/types.ts` mirrors the request and response shapes. |
 | `Docs/data-model.md` | Data model documentation (see Data model below) |
-| `functions/src/phrase.ts` | AI gateway: `POST /api/phrase` |
-| `functions/src/config.ts` | Model names, voice names, supported languages, limits |
+| `functions/src/phrase.ts` | AI gateway route: `POST /api/phrase` |
+| `functions/src/config.ts` | Model names, voice, languages, limits |
+| `functions/src/normalise.ts` | Normalising, cache key, stress and German-sound helpers |
+| `functions/src/scripts/pregenerate-starter.ts` | Builds the shared starter phrases and runs the round-trip check |
+| `functions/starter/starter-phrases.csv` | The starter list source (English only) |
+| `src/data/starter-phrases.json` | Generated from the CSV by the script |
 | `src/index.css` | Design tokens (Tailwind v4 `@theme`) |
 | `firestore.rules` / `storage.rules` | Security rules |
+| `storage-cors.json` | CORS setting for the Storage bucket |
 
 ---
 
@@ -130,7 +136,7 @@ These paths are planned and don't exist until the scaffold is done.
 | OAuth support email | Not recorded here, because the repo is public. Set it once when enabling the Google provider, and keep it out of `firebase.json`. |
 | Additional sign-in providers needed | Google only |
 
-**Allow-list:** the emails allowed to use the app are in `ALLOWED_EMAILS`. This is a `defineString` param in the gitignored `functions/.env.<project-id>`, and it is never committed. `/api/phrase` rejects any signed-in user not on the list. Anyone else can sign in with Google, but can't generate anything, so they can't cost money.
+**Allow-list:** `ALLOWED_EMAILS` (comma-separated Google accounts) and `ALLOWED_DOMAINS` (comma-separated domains, for example `appagility.ai`) are `defineString` params in the gitignored `functions/.env.phrase-wise`. They are never committed or logged. `/api/phrase` serves cached phrases to any signed-in user, and refuses to generate a new phrase unless the verified email is on the list or in a listed domain. Anyone else can sign in, browse and play the shared starter list, but cannot generate anything, so they cannot cost money.
 
 **Database:**
 
@@ -139,68 +145,53 @@ These paths are planned and don't exist until the scaffold is done.
 | Main database | `import { db } from '../lib/firebase'` | Single default Firestore database |
 | Audio files | `import { storage } from '../lib/firebase'` | Read-only from the client |
 
-**Security rules / access control:** `firestore.rules` and `storage.rules`.
+**Security rules / access control:** `firestore.rules` and `storage.rules`. The full table is in `Docs/data-model.md`.
 
-- `phrases/*` and `audio/**`: any signed-in user can read. No client writes. Cached translations aren't sensitive, and only the server can add to them.
-- `users/{uid}/**`: only that `uid` can read and write.
+- Storage has no client writes anywhere. Signed-in users read `audio/shared/**` and only their own `audio/{uid}/**`.
+- `phrases/**`, `users/{uid}/phrases/**` and both usage paths are server-written only.
+- A user reads and writes only their own `saved`, `reviews` and profile documents, with field lists and size limits. Reviews are create-only.
+- The rules check "signed in", not the allow-list. A stray account can only write inside its own small documents and cannot trigger a generation.
 
 ---
 
 ## AI gateway
 
-**Endpoint:** `POST /api/phrase`. It requires a Firebase ID token whose verified email is in `ALLOWED_EMAILS`.
+**Endpoint:** `POST /api/phrase`. It requires a Firebase ID token (`Authorization: Bearer`). Cached phrases are returned to any signed-in user. Generating a new phrase needs an allow-listed email.
 
-**Request:** `{ text: string; targetLang: string }`
-**Response:** `{ cacheKey, translation, pronunciation, notes?, audio: { normal: url, slow?: url }, cached: boolean }`
+**Request:** `{ text: string; targetLang: 'ru' | 'de'; register: 'formal' | 'informal' }`
+**Response:** `{ cacheKey, scope, cached, phrase }` where `phrase` has the fields in `Docs/data-model.md`.
+**Errors:** 400 `invalid`, 401 `unauthenticated`, 403 `not_allowed`, 429 `cap` (with `capScope` and `day`), 502 `generation_failed`, 500 `server`.
 
 **Flow:**
 
-1. Normalise the input (trim, collapse whitespace, case-fold for the key) and build `cacheKey = sha256(sourceLang | targetLang | normalisedText | promptVersion | voice)`.
-2. On a cache hit, return it straight away at no cost.
-3. On a miss: one Gemini text call returns `{ translation, pronunciation, notes }` as structured JSON. TTS is then called on the translation (normal speed, plus slow if the voice spike shows it's worth it). The clips go to Storage, the doc to `phrases/{cacheKey}`, and the response is returned.
+1. Validate (1 to 200 characters), normalise, and build the nine-part cache key.
+2. Look in the user's private phrases, then in the shared phrases. A hit is returned at no cost and is never counted.
+3. On a miss: check the allow-list, then the daily caps (one generation is one phrase in one language in one register; 40 per user and 100 overall per Pacific/Auckland day).
+4. One Vertex text call returns the translation, transliteration, respelling, register flag and note as JSON. Cloud TTS speaks the plain translation as MP3. The clip goes to Storage and the document to `users/{uid}/phrases/{key}`.
+5. Only after both writes succeed is the generation counted. Empty or failed results are never cached or counted.
 
-**Provider:** Google Gemini API via `@google/genai`.
-- Text model: current Gemini Flash text model **[TBD in spike]**.
-- TTS model: `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts` **[TBD in spike]**. Prices for both double on 2027-01-01, so budget on the 2027 price.
-- Model and voice names live in `functions/src/config.ts`. List current models with `GET /v1beta/models` rather than trusting old docs.
+**Provider:** Vertex AI through `@google/genai` for text (`gemini-3.8-flash`, location `global`, `thinkingBudget: 0`), and Cloud Text-to-Speech over REST for speech (`gemini-2.5-flash-tts`, voice `Kore`). Both authenticate as the function's service account.
 
-**API key variable:** `GEMINI_API_KEY`. Server-only Cloud Functions secret (`defineSecret`), stored in Secret Manager in `phrase-wise`. It's a key bound to the service account `gemini-api-key@phrase-wise.iam.gserviceaccount.com` (which has no roles) and restricted to `generativelanguage.googleapis.com`. The `appagility.ai` organisation policy allows only this kind of key. To rotate it, create a new bound key (Docs/evergreen/GEMINI_TTS_VOICES_GENERIC.md §3), add it as a new secret version, then delete the old key.
-
-**Rule:** Client code never calls the Gemini SDK or API directly. All AI calls go through the endpoint above.
-
----
+**Rule:** Client code never calls Vertex, Cloud TTS or any Google AI SDK directly. All AI calls go through the endpoint above. The user's text is wrapped as data in the prompt, and instructions inside it are ignored.
 
 ## Environment variables
 
-**Client-visible prefix:** `VITE_` (Firebase web config lives in `firebase-applet-config.json`, not env vars).
+**Client-visible prefix:** `VITE_` (Firebase web config lives in `firebase-applet-config.json`, not env vars). There are no client variables in v1.
 
 | Variable | Client or server | Purpose |
 |----------|-----------------|---------|
-| `GEMINI_API_KEY` | Server (Cloud Functions secret) | Bound Gemini API key for translation and TTS |
-| `ALLOWED_EMAILS` | Server (`defineString` param, `functions/.env.<project-id>`, gitignored) | Comma-separated Google accounts allowed to call `/api/phrase`. For CI it goes in a GitHub Actions repo variable (SERVICE_SETUP.md §5). |
+| `ALLOWED_EMAILS` | Server (`defineString` param, `functions/.env.phrase-wise`, gitignored) | Comma-separated Google accounts allowed to generate phrases |
+| `ALLOWED_DOMAINS` | Server (same file) | Comma-separated domains allowed to generate phrases |
 
-**Any new Cloud Functions secret backed by `defineSecret` needs one extra provisioning step, at creation time, not discovered later via a failed deploy:** grant the deploy service account both roles on it (already done for `GEMINI_API_KEY`):
-
-```bash
-for r in roles/secretmanager.secretAccessor roles/secretmanager.viewer; do
-  gcloud secrets add-iam-policy-binding <SECRET_NAME> --project=phrase-wise \
-    --member="serviceAccount:firebase-adminsdk-fbsvc@phrase-wise.iam.gserviceaccount.com" --role=$r
-done
-```
-
-`secretAccessor` reads the value, and `viewer` reads the metadata that Firebase's predeploy check looks at. Missing either one fails the deploy with a 403. Both grants apply to that one secret only, not the whole project.
+There are no secrets in v1, because the AI calls use the service account instead of an API key. If a Cloud Functions secret backed by `defineSecret` is ever added, grant the deploy service account `roles/secretmanager.secretAccessor` and `roles/secretmanager.viewer` on that one secret when it is created, so the deploy does not fail with a 403 (the deploy account is `firebase-adminsdk-fbsvc@phrase-wise.iam.gserviceaccount.com`).
 
 ---
 
 ## Data model
 
-**Data model file:** `Docs/data-model.md` (created with the first feature that writes data).
+**Data model file:** `Docs/data-model.md`. It is the source of truth for every collection, field, path and rule.
 
-Main entities:
-
-- **`phrases/{cacheKey}`**: shared, global cache, server-written. Fields: `sourceText`, `sourceLang`, `targetLang`, `translation`, `pronunciation`, `notes?`, `audioNormalPath`, `audioSlowPath?`, `textModel`, `ttsModel`, `voice`, `promptVersion`, `createdAt`.
-- **`users/{uid}/saved/{cacheKey}`**: a learner's saved phrases. It holds a reference to the cached phrase plus their own state: `savedAt`, `lastPractisedAt?`, `practiceCount`.
-- **Storage `audio/{cacheKey}/normal.wav`** (and `slow.wav` if used): cached clips.
+Summary: shared `phrases/{key}` (starter list), private `users/{uid}/phrases/{key}`, `users/{uid}/saved/{key}`, `users/{uid}/reviews/{id}`, the profile at `users/{uid}`, and server-only usage counters. Audio is at `audio/shared/{key}.mp3` and `audio/{uid}/{key}.mp3`.
 
 ---
 
@@ -212,11 +203,15 @@ Not used in v1. Cost is watched through Cloud Billing, with a budget alert on th
 
 ## Domain rules
 
-- **Never regenerate cached content silently.** A cached phrase is only regenerated if `promptVersion`, model or voice changes, and that is a deliberate change to the cache key.
+- **Never regenerate cached content silently.** A cached phrase is only regenerated if the prompt version, a model, the voice or the audio format changes, and that is a deliberate change to the cache key. v1 has no user-facing regenerate.
 - **Supported languages are an allow-list** in `functions/src/config.ts`. Only add a language after someone has listened to it. The Gemini TTS language list is shorter than Translate's.
-- **Machine translation is labelled as such.** Idioms and slang can come out stiff or wrong. The UI should make clear the translation is machine-generated, and the prompt should flag idioms in `notes` rather than translate them literally.
-- **The pronunciation guide is for an English speaker**, using a simple sounds-like respelling, not IPA. For **Russian**, show the Cyrillic, a Latin transliteration, and the respelling with the **stressed syllable marked**. Russian stress is unpredictable and not written, so it matters most. For **German**, show the respelling and flag sounds English lacks (ü, ö, ch).
-- **Cost limits on `/api/phrase`:** input is capped at 200 characters (this is a phrasebook, not a document translator). There is also a daily cap of 100 *uncached* generations per user. With one user this isn't about abuse; it stops a bug or a retry loop from running up the bill. Cache hits are never capped.
+- **Machine translation is labelled as such**, with one short line on the phrase screen (not a banner on every card). Idioms and slang can come out stiff or wrong, so the prompt flags them in `note` rather than translating them literally.
+- **The pronunciation guide is for an English speaker**, using a simple sounds-like respelling, not IPA. For **Russian**, show the Cyrillic with an accent mark on the stressed vowel (for example Спаси́бо), a Latin transliteration, and a respelling with the stressed syllable in capitals (spuh-SEE-buh). Russian stress is unpredictable and not written, so it matters most. For **German**, show the respelling and flag a sound English lacks (ü, ö, ch) only when the phrase contains one.
+- **Formal by default:** вы and Sie. The informal version is generated only when the user taps for it. A "register matters" tag shows when the two differ.
+- **Slang is generated but hidden** from the default lists.
+- **Typed phrases are private per user.** Only the starter list is shared. The "My name is {name}" phrase is generated privately per user from their name setting.
+- **Do not type personal details:** a short note under the input box says so, because phrases go to Google and are cached.
+- **Cost limits on `/api/phrase`:** input is capped at 200 characters (this is a phrasebook, not a document translator). Daily caps on new generations: 40 per user and 100 across everyone, resetting at midnight Pacific/Auckland. One generation is one phrase in one language in one register. Cache hits and failed or empty replies never count. The NZ$25 monthly budget alert is the backstop.
 
 ---
 
@@ -227,7 +222,7 @@ Not scaffolded yet. Once it is:
 ```bash
 npm install
 npm run dev                   # Vite dev server for the PWA
-firebase emulators:start      # Functions, Firestore, Storage, Auth emulators
+firebase emulators:start      # Auth, Functions, Firestore and Storage emulators
 ```
 
-`GEMINI_API_KEY` must be available to the Functions emulator (`functions/.secret.local`, gitignored).
+The emulators do not emulate Vertex AI or Cloud TTS. Calls to them from the Functions emulator use whatever Google credentials are available, so use the isolated `phrase-api` credentials described in Stack rules, never the owner's main credentials.
