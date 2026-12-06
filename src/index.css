@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Design tokens. Every colour and font in the app comes from here (AGENTS.md Rule 5).
+   No hex value appears anywhere else. */
+@theme {
+  --color-primary: #2f5d8a;
+  --color-on-primary: #ffffff;
+  --color-page: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-ink: #1f2328;
+  --color-muted: #6b7280;
+  --color-line: #e2e0d8;
+  --color-stress: #c2410c;
+  --color-error: #b3261e;
+  --color-success: #2e7d32;
+
+  /* Roboto and Noto cover Cyrillic and the combining acute accent on Android. */
+  --font-sans: system-ui, Roboto, "Noto Sans", sans-serif;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
