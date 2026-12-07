@@ -1,0 +1,85 @@
+id,english,topic,level,hidden
+s001,Today,Days and time,A1,false
+s002,Tomorrow,Days and time,A1,false
+s003,Yesterday,Days and time,A1,false
+s004,Monday,Days and time,A1,false
+s005,Tuesday,Days and time,A1,false
+s006,Wednesday,Days and time,A1,false
+s007,Thursday,Days and time,A1,false
+s008,Friday,Days and time,A1,false
+s009,Saturday,Days and time,A1,false
+s010,Sunday,Days and time,A1,false
+s011,Today is Monday,Days and time,A1,false
+s012,Tomorrow is Tuesday,Days and time,A1,false
+s013,And yesterday was Sunday,Days and time,A2,false
+s014,What day is it today?,Days and time,A1,false
+s015,What time is it?,Days and time,A1,false
+s016,See you tomorrow,Days and time,A1,false
+s017,Hi,Greetings and politeness,A1,false
+s018,Hello,Greetings and politeness,A1,false
+s019,Good morning,Greetings and politeness,A1,false
+s020,Good afternoon,Greetings and politeness,A1,false
+s021,Good evening,Greetings and politeness,A1,false
+s022,Good night,Greetings and politeness,A1,false
+s023,Goodbye,Greetings and politeness,A1,false
+s024,See you later,Greetings and politeness,A1,false
+s025,Please,Greetings and politeness,A1,false
+s026,Thank you,Greetings and politeness,A1,false
+s027,You're welcome,Greetings and politeness,A1,false
+s028,Excuse me,Greetings and politeness,A1,false
+s029,I'm sorry,Greetings and politeness,A1,false
+s030,Yes,Greetings and politeness,A1,false
+s031,No,Greetings and politeness,A1,false
+s032,How are you?,Greetings and politeness,A1,false
+s033,I'm fine thanks,Greetings and politeness,A1,false
+s034,And you?,Greetings and politeness,A1,false
+s035,Nice to meet you,Greetings and politeness,A1,false
+s036,What is your name?,About you,A1,false
+s037,My name is {name},About you,A1,false
+s038,Where are you from?,About you,A1,false
+s039,I am from New Zealand,About you,A1,false
+s040,How are things there in New Zealand?,About you,A2,false
+s041,"Good, but expensive",About you,A2,false
+s042,Do you speak English?,Language help,A1,false
+s043,Do you speak {target language}?,Language help,A1,false
+s044,I don't speak {target language},Language help,A1,false
+s045,I am still learning,Language help,A1,false
+s046,How do I say this in {target language}?,Language help,A1,false
+s047,I don't understand,Language help,A1,false
+s048,Please speak slowly,Language help,A1,false
+s049,Please say that again,Language help,A1,false
+s050,What does this mean?,Language help,A1,false
+s051,I am going to the shop,Daily life,A1,false
+s052,I am going to work,Daily life,A1,false
+s053,I am going home,Daily life,A1,false
+s054,I am at home,Daily life,A1,false
+s055,I am hungry,Daily life,A1,false
+s056,I am tired,Daily life,A1,false
+s057,I am late,Daily life,A2,false
+s058,Wait a moment,Daily life,A1,false
+s059,Let's go,Daily life,A1,false
+s060,Water please,Food and drink,A1,false
+s061,Coffee please,Food and drink,A1,false
+s062,Tea with milk please,Food and drink,A1,false
+s063,Can I see the menu?,Food and drink,A2,false
+s064,I would like this,Food and drink,A1,false
+s065,It's delicious,Food and drink,A1,false
+s066,The bill please,Food and drink,A1,false
+s067,How much is this?,Shopping and money,A1,false
+s068,It's too expensive,Shopping and money,A1,false
+s069,Do you take cards?,Shopping and money,A2,false
+s070,I'll take it,Shopping and money,A1,false
+s071,Where is the toilet?,Getting around,A1,false
+s072,Where is the station?,Getting around,A1,false
+s073,Is it far?,Getting around,A1,false
+s074,Turn left,Getting around,A1,false
+s075,Turn right,Getting around,A1,false
+s076,Straight ahead,Getting around,A1,false
+s077,Very good!,Opinions and feelings,A1,false
+s078,Damn that's good!,Opinions and feelings,slang,true
+s079,I like it,Opinions and feelings,A1,false
+s080,I don't like it,Opinions and feelings,A1,false
+s081,It's interesting,Opinions and feelings,A2,false
+s082,Of course,Opinions and feelings,A1,false
+s083,I don't know,Opinions and feelings,A1,false
+s084,Maybe,Opinions and feelings,A1,false
