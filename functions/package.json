@@ -9,9 +9,11 @@
   "main": "lib/index.js",
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node --test lib/__tests__/"
+    "test": "npm run build && node --test \"lib/__tests__/*.test.js\"",
+    "pregen": "npm run build && node lib/scripts/pregenerate-starter.js"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "express": "^5.3.0",
     "firebase-admin": "^14.5.1",
     "firebase-functions": "^7.4.0"

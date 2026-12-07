@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
-    "test:rules": "firebase emulators:exec --config firebase.rules-test.json --only firestore,storage --project=demo-phrase-wise \"node --test tests/rules.test.ts\""
+    "test:rules": "firebase emulators:exec --config firebase.rules-test.json --only firestore,storage --project=demo-phrase-wise \"node --test tests/rules.test.ts\"",
+    "test:api": "node tests/write-api-test-env.mjs && npm --prefix functions run build && firebase emulators:exec --config firebase.api-test.json --only auth,functions,firestore,storage --project=demo-phrase-wise \"node --test functions/lib/__tests__/api.e2e.js\""
   },
   "dependencies": {
     "firebase": "^12.19.0",
