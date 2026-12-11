@@ -16,10 +16,17 @@
 
   /* Roboto and Noto cover Cyrillic and the combining acute accent on Android. */
   --font-sans: system-ui, Roboto, "Noto Sans", sans-serif;
+  /* Russian text leads with Roboto/Noto/Arial: system-ui on macOS places the combining acute
+     accent beside the vowel instead of over it, which hides where the stress is. */
+  --font-cyrillic: Roboto, "Noto Sans", Arial, "Helvetica Neue", sans-serif;
 }
 
 body {
   background-color: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+[lang="ru"] {
+  font-family: var(--font-cyrillic);
 }
