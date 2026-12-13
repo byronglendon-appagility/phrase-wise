@@ -1,4 +1,4 @@
-# Data model: PhraseWise
+# Data model: Da Govorit
 
 Source of truth for every Firestore collection, Storage path and access rule (AGENTS.md Rule 10). Update this file before changing what the app reads or writes. The client types are in `src/types/index.ts` and the server mirror is `functions/src/types.ts`.
 

@@ -19,7 +19,7 @@ export default function SignIn(): ReactNode {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-6 p-6">
-      <h1 className="text-3xl font-semibold">PhraseWise</h1>
+      <h1 className="text-3xl font-semibold">Da Govorit</h1>
       <p className="text-muted">Learn to say it in Russian and German, with natural audio.</p>
       <button
         type="button"
