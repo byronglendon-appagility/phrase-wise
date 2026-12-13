@@ -14,7 +14,7 @@ The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 
 **Users:** v1 is for allow-listed users only: the project owner, one family member, and anyone with an `appagility.ai` Google account. Any other Google account can sign in but cannot generate phrases. The owner is learning practical Russian and German.
 
-**Firebase project:** `phrase-wise` (display name is being changed to Da Govorit in the Firebase console; the project ID cannot be renamed and stays `phrase-wise`). It's a dedicated project in the `appagility.ai` Google Cloud organisation, owned by `byron.glendon@` and `admin@appagility.ai`. Regions: Firestore and Functions are in `australia-southeast1` (Sydney). The Storage bucket `phrase-wise.firebasestorage.app` is in **`us-west1`** (Oregon), chosen for the free tier in phase 1 (5 GB stored, free operations). The bucket location is permanent. Downloads to NZ are probably still charged, at about NZ$0.35/GB, so cut them with caching (see Stack rules). Billing: the `012363…54CFCA` account (NZD), with a NZ$25/month budget alert scoped to this project only. Vertex AI and Cloud Text-to-Speech spend is billed to this project and shows under `phrase-wise` in Billing → Reports. Scripts run from a laptop must run as the `phrase-api` service account (see Stack rules), because the owner's main credentials default to another project on another billing account.
+**Firebase project:** `phrase-wise` (display name Da Govorit; the project ID cannot be renamed and stays `phrase-wise`). It's a dedicated project in the `appagility.ai` Google Cloud organisation, owned by `byron.glendon@` and `admin@appagility.ai`. Regions: Firestore and Functions are in `australia-southeast1` (Sydney). The Storage bucket `phrase-wise.firebasestorage.app` is in **`us-west1`** (Oregon), chosen for the free tier in phase 1 (5 GB stored, free operations). The bucket location is permanent. Downloads to NZ are probably still charged, at about NZ$0.35/GB, so cut them with caching (see Stack rules). Billing: the `012363…54CFCA` account (NZD), with a NZ$25/month budget alert scoped to this project only. Vertex AI and Cloud Text-to-Speech spend is billed to this project and shows under `phrase-wise` in Billing → Reports. Scripts run from a laptop must run as the `phrase-api` service account (see Stack rules), because the owner's main credentials default to another project on another billing account.
 
 **User technical level:** The person giving instructions to the AI agents is technically informed. They understand architecture and design principles and will push back on decisions that don't make sense. **They take part in every architectural decision.** Bring each one to them with options, trade-offs and a recommendation, and wait for them to confirm (AGENTS.md Rule 1, Phase C). Implementation details inside an agreed architecture are yours: make the call and explain it concisely.
 
@@ -45,7 +45,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | Auth | Firebase Auth, **Google sign-in** | Anyone with a Google account can sign in. Generating phrases is limited to an allow-list, checked in the function. |
 | AI | Vertex AI Gemini text (`gemini-3.8-flash`, location global, thinking off) through `@google/genai`; Cloud Text-to-Speech (`gemini-2.5-flash-tts`, voice Kore) through REST | Cloud Billing, no API key. Model names are kept in config, not hard-coded. |
 | Storage | Firebase Storage | MP3 clips, keyed by the phrase cache key. |
-| Hosting | Firebase Hosting | Serves the PWA. Rewrites `/api/**` to the `api` function. |
+| Hosting | Firebase Hosting | Serves the PWA from the `da-govorit` site (https://da-govorit.web.app) in this project. Rewrites `/api/**` to the `api` function. The original `phrase-wise` site only redirects to it. |
 
 ---
 
@@ -87,6 +87,8 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `storage-cors.json` | CORS setting for the Storage bucket. Applied by hand: `gcloud storage buckets update gs://phrase-wise.firebasestorage.app --cors-file=storage-cors.json --project=phrase-wise` |
 | `vite.config.ts` | Vite and PWA setup. The manifest and browser theme colours are read from `src/index.css`, so no hex lives here |
 | `public/icon-*.png` | App icons for install (192, 512 and a maskable 512) |
+| `public/privacy.html` | The privacy policy page, served at `/privacy.html` and linked from the sign-in screen. Contact: support@appagility.ai |
+| `redirect/index.html` | Fallback page for the old `phrase-wise` Hosting site, which redirects everything to `da-govorit.web.app` |
 | `src/lib/audio.ts` | Playback, plus the offline clip store (Cache Storage `phrasewise-audio-v1`, entries at `/__audio/<audioPath>`) |
 | `src/components/Banners.tsx` | Offline notice, and the "new version ready" prompt that also registers the service worker |
 

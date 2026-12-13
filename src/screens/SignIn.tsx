@@ -30,6 +30,10 @@ export default function SignIn(): ReactNode {
         {busy ? 'Signing in...' : 'Sign in with Google'}
       </button>
       {failed && <p className="text-error">Sign-in did not work. Please try again.</p>}
+      {/* A plain page outside the app, opened in a new tab so an installed app is never left on it with no way back. */}
+      <a href="/privacy.html" target="_blank" rel="noopener" className="text-sm text-muted underline">
+        Privacy policy
+      </a>
     </main>
   );
 }
