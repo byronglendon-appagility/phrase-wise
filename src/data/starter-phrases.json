@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "s001",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Today",
+      "de": "Today"
+    },
+    "keys": {
+      "ru": "647ea492442fc78e8a55a9e6a3a7eb670823e7877dfdcfcc686970f0e10b8016",
+      "de": "35cefe1eb8ac74f58620a1fa60801566296d8d3047428cd3145d6ff50d0d4663"
+    }
+  },
+  {
+    "id": "s002",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Tomorrow",
+      "de": "Tomorrow"
+    },
+    "keys": {
+      "ru": "936a8cf8f72f2dda5e8b85b4fc843afd4de48ebfc6d0b24278b77ec6a4c85f03",
+      "de": "181337224cbe6805c666f581346ea7e5f66d117f2b0e0f722ca336cb99f942a0"
+    }
+  },
+  {
+    "id": "s003",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Yesterday",
+      "de": "Yesterday"
+    },
+    "keys": {
+      "ru": "08973cc846a5e4ee3e72fd05c90aca922abeb5bf71361f0ebb699aee181b27e2",
+      "de": "633309632524cdfbc0d8afe9c0d454a48a805b9db81d7afce3955509e9634ab8"
+    }
+  },
+  {
+    "id": "s004",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Monday",
+      "de": "Monday"
+    },
+    "keys": {
+      "ru": "0647425a3e67928d08a8d55dfccdd2b855d9e52987b83508d3075e6c062d5179",
+      "de": "320dd1f22a1f8d7700920ad7ae372b403fa286329f5796301f544282660f6953"
+    }
+  },
+  {
+    "id": "s005",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Tuesday",
+      "de": "Tuesday"
+    },
+    "keys": {
+      "ru": "9e81999b1f0bc06a12904edab68ae27e65d59f7c64024ec2e9e1930543677526",
+      "de": "7533aa0a0c16b81f372958e0ca59e36593948d6d4085de4db276b125a73305c8"
+    }
+  },
+  {
+    "id": "s006",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Wednesday",
+      "de": "Wednesday"
+    },
+    "keys": {
+      "ru": "3466ba54d94451e33757239381db01d6c9155198b1e66243a34b7804d91acb12",
+      "de": "6a5e1688ee7ca036db062a54b4024c24db74bb128ba67f58c0bec17ba557253a"
+    }
+  },
+  {
+    "id": "s007",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Thursday",
+      "de": "Thursday"
+    },
+    "keys": {
+      "ru": "9ebb6e4ffc9672c617a23744a710f441f556f56dd77fa8b206a5d91a216fff78",
+      "de": "b9e46aa6a5490f39b798a2882b5afbbf79f6d24730b550132a58ac682090cf22"
+    }
+  },
+  {
+    "id": "s008",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Friday",
+      "de": "Friday"
+    },
+    "keys": {
+      "ru": "0819ee756503bd04f6ab34d45218f7af162acb92b298bec1c98af4b34ba0b7b4",
+      "de": "4005b054b100428576f1fbedb2e3e484edc4ffc59eb5e256b94ebbd7be7edab3"
+    }
+  },
+  {
+    "id": "s009",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Saturday",
+      "de": "Saturday"
+    },
+    "keys": {
+      "ru": "873205348a1e59d1ac693a50918b02d1165bb1521e4dcb36e2ea138ac988d9a5",
+      "de": "1db81d528e71f91f2413f4c2d5edbbcd518cd87cad6bc7bbb0d6b29c716a4ad1"
+    }
+  },
+  {
+    "id": "s010",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Sunday",
+      "de": "Sunday"
+    },
+    "keys": {
+      "ru": "0f8c5febd7e1660dff3222ab0af3f2c64e88538038566fd78d5e2b86a8a60ce3",
+      "de": "84f83af575ded05cf6a3b350b50a5c4268408bd1b8b36da2678292c32dd578da"
+    }
+  },
+  {
+    "id": "s011",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Today is Monday",
+      "de": "Today is Monday"
+    },
+    "keys": {
+      "ru": "22229e9f235adca699fb050efe914d1f080dad8a28f8beb44a5506c56650699c",
+      "de": "c6eb275eef1ce74ba00aeac54b94a29911fbbe391b8d39fbcef10eb45ea9e324"
+    }
+  },
+  {
+    "id": "s012",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Tomorrow is Tuesday",
+      "de": "Tomorrow is Tuesday"
+    },
+    "keys": {
+      "ru": "c381252a85ae09a2b2f861c6ee691c4b916ecf9e7ba587cabf2b382855261535",
+      "de": "173d8e2880c5b40d03372757f6359a93483ed9006a7ecc3cf26d9ef43181bb3c"
+    }
+  },
+  {
+    "id": "s013",
+    "topic": "Days and time",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "And yesterday was Sunday",
+      "de": "And yesterday was Sunday"
+    },
+    "keys": {
+      "ru": "f2a80c575b5ae7545a2af42bdaa3162d8c4c11dfdc1fc5d59132036b06c5da67",
+      "de": "95faf1df44c7f79f04bc0b0c07936e3fc088aa389270a31e4301602e4815869b"
+    }
+  },
+  {
+    "id": "s014",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "What day is it today?",
+      "de": "What day is it today?"
+    },
+    "keys": {
+      "ru": "878baa75f4c673af033943b485dc82a325e7bd48bd4c337f5c01300dce807062",
+      "de": "bf9e46b3d136b28463c64358f266990e7ceb19b3726d7f8a4d530cc2c5f2d1d5"
+    }
+  },
+  {
+    "id": "s015",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "What time is it?",
+      "de": "What time is it?"
+    },
+    "keys": {
+      "ru": "6b5ba4a1a35de93d8b0c89c8dac92c88c971a055373cafd90adfd812a8e6bd19",
+      "de": "9bf8d1b4c9441a97c57fb2d362f3709100d1ec634dd2970ea3d85cba0019cc5c"
+    }
+  },
+  {
+    "id": "s016",
+    "topic": "Days and time",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "See you tomorrow",
+      "de": "See you tomorrow"
+    },
+    "keys": {
+      "ru": "282e4c0990c7914351dfddbda71e42ab3ab549632e22bcc4f9fb98773856ec51",
+      "de": "b3fa46f4cdc53756fd1bebfb43a638205eff3a7edfaf8a13958636c3845a337d"
+    }
+  },
+  {
+    "id": "s017",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Hi",
+      "de": "Hi"
+    },
+    "keys": {
+      "ru": "bc004e0eddec9c3fccbc7f7f2f6c852fa21fbbc8af3d438bfff23b312fde7675",
+      "de": "39ae759952fc1edcc76fce19e9c4a6a91176f80d82e007e985dbf86beee316e3"
+    }
+  },
+  {
+    "id": "s018",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Hello",
+      "de": "Hello"
+    },
+    "keys": {
+      "ru": "85e236abd7d90af0bc2fb25c7b5fc3b498c75d59527e5e5dd624be2dd2fcbdde",
+      "de": "70143d13e59e55df17f150cef91b4a72697c9e9eae8601a5f52f5f39d9aa8520"
+    }
+  },
+  {
+    "id": "s019",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Good morning",
+      "de": "Good morning"
+    },
+    "keys": {
+      "ru": "e5d7f5d1a9582fed92652167ddd2d67297f922c6a365d28f5799ec79d79ed2a7",
+      "de": "bc7c0d218feefef6003269eca9eae8e92705d61a71270523791bbbd16cb00df3"
+    }
+  },
+  {
+    "id": "s020",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Good afternoon",
+      "de": "Good afternoon"
+    },
+    "keys": {
+      "ru": "44bdf14c4b53804b36bd6beb800266f482470e63da0673b6f9372dd109b76415",
+      "de": "c1dbdec645df46d2cd1d2037aa5f8ec929eea196436d71e02f65b3fc88852df5"
+    }
+  },
+  {
+    "id": "s021",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Good evening",
+      "de": "Good evening"
+    },
+    "keys": {
+      "ru": "fa664414a219ab8655448626cebe78b223b5b6d187d6c96468f89c8b2dbfbbb9",
+      "de": "02d6fefef3d2c9754dec5fc886c9a486bc1c6925ddc039c891a66f366697f473"
+    }
+  },
+  {
+    "id": "s022",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Good night",
+      "de": "Good night"
+    },
+    "keys": {
+      "ru": "56e4e92e4b8ed8907dcad2006ddd46b5f898db7d1b3869cd1c23a0f9952e4a7a",
+      "de": "79f7e4ce432b6a30a88bb01c793b2ec9134f0c0aaf029348a2bc2118272202d4"
+    }
+  },
+  {
+    "id": "s023",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Goodbye",
+      "de": "Goodbye"
+    },
+    "keys": {
+      "ru": "1ff3468ac8acecc560ee433a28086cd45a6e9839d66d0fdabf8c8fcae88312a2",
+      "de": "18a585e957d3b5451cd400f55ae2e38ee87c7655f8f93a7a4ba9469f3d5689c4"
+    }
+  },
+  {
+    "id": "s024",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "See you later",
+      "de": "See you later"
+    },
+    "keys": {
+      "ru": "acd256c5e7f503881b0824f5bbe62bf53db25ad5ddd20a4505a2bc657a5c94b8",
+      "de": "e594e6099f1ad2a74b31c0eaa7015d93ddd2b8e1f2e62fa8fdf34d60a4b696e8"
+    }
+  },
+  {
+    "id": "s025",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Please",
+      "de": "Please"
+    },
+    "keys": {
+      "ru": "f93554e12603f3c9f65ebb4100cece23514df4b179ad4d2fccf1d3a35a0a1453",
+      "de": "f4ab23558aea3c3b545bd3b26587619a797017de7379e6faebba7c539fee3fe5"
+    }
+  },
+  {
+    "id": "s026",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Thank you",
+      "de": "Thank you"
+    },
+    "keys": {
+      "ru": "b8a14abfad3740edc27d2198be98677b8f441dd3b40ef140019726ae30144f1f",
+      "de": "d7d00c6930e861f3b9ea200827468f0d970e91a43db188f2bc17d35771d892e3"
+    }
+  },
+  {
+    "id": "s027",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "You're welcome",
+      "de": "You're welcome"
+    },
+    "keys": {
+      "ru": "64172aeeffa00608a0449d0ee60afb2819089d29cd5c54a646f779e84ca37235",
+      "de": "ce1ed21bfc6139797ce1ddcbc99f5de1041c8b5792d3f907d7131749d77f35b2"
+    }
+  },
+  {
+    "id": "s028",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Excuse me",
+      "de": "Excuse me"
+    },
+    "keys": {
+      "ru": "3d6905620d5051de0e8cbf59280906586fa64c41fadf62586390ff52e28668b8",
+      "de": "d100db45b1408a187ed3946c05639a4e533f7a77d5cfcc86aabf1d4b062efe0a"
+    }
+  },
+  {
+    "id": "s029",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I'm sorry",
+      "de": "I'm sorry"
+    },
+    "keys": {
+      "ru": "092cfda7caa5963f65f23b8e1ad48332693417af23d9c4e8420eb203754dae1c",
+      "de": "c88e61545aaa556de96b5b734ebf1d74c0ce6a6acc8a8251ea29bdc4aac8cb8d"
+    }
+  },
+  {
+    "id": "s030",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Yes",
+      "de": "Yes"
+    },
+    "keys": {
+      "ru": "36979812c6ecbe54d99b458a24a52cfea0057ada891d4745fc5b4c9a4d99093e",
+      "de": "6bec92123005cefd7225975c98f7532b08f29fc2e8089a009c78546e17dc589d"
+    }
+  },
+  {
+    "id": "s031",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "No",
+      "de": "No"
+    },
+    "keys": {
+      "ru": "e0d795a6ccd132ba8521e067e311c1c5992a2bbe50f18bf8e7b92d0e50f08b68",
+      "de": "d1133a01e4c76f10308122d5616617bc55318b588ef92bd46a8755350bb69a21"
+    }
+  },
+  {
+    "id": "s032",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "How are you?",
+      "de": "How are you?"
+    },
+    "keys": {
+      "ru": "5e44e9b8942a242fc74f9702b8c97b6d3a5323e568800ec5c42a85a5256dee8b",
+      "de": "8bd667a2213793d6a4f3c745dcffd9801f490bdd0ac4289cdc5821e72049d984"
+    }
+  },
+  {
+    "id": "s033",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I'm fine thanks",
+      "de": "I'm fine thanks"
+    },
+    "keys": {
+      "ru": "929b87c42959415bd957364e1933a40a9917218dacb1d26c55450630c7a4932e",
+      "de": "c4d26eb1f3cfdbd380b820b04896c922f1d45a31ce5b0985ed5509021ecf6ed7"
+    }
+  },
+  {
+    "id": "s034",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "And you?",
+      "de": "And you?"
+    },
+    "keys": {
+      "ru": "6610faacac43b27e8ac7ea23e007dd99aff97e69129b42cea841cb320c73d57e",
+      "de": "de37090bcff7e1cfe283e0910c02beaf9d6fa85b352cb1a3efb81638feb2b257"
+    }
+  },
+  {
+    "id": "s035",
+    "topic": "Greetings and politeness",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Nice to meet you",
+      "de": "Nice to meet you"
+    },
+    "keys": {
+      "ru": "85a44237bc0d1ceb5d4f8dc71361395ae26fbc22d796db8f271009c5eb6596e2",
+      "de": "015a7ee65e47f7e39f3c2d2b3e662cf60c5e9a4d53c5920079b017b28f8bf755"
+    }
+  },
+  {
+    "id": "s036",
+    "topic": "About you",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "What is your name?",
+      "de": "What is your name?"
+    },
+    "keys": {
+      "ru": "f9d4c7e7a1109fd013d17dee15ff3351cc5cdd3114db23a9dced9c1b6bd10838",
+      "de": "549b610f6f1c2dfe7b9efac82f40bfb8e36ef4f5aebb413d97991c660c9e5429"
+    }
+  },
+  {
+    "id": "s037",
+    "topic": "About you",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": true,
+    "text": {
+      "ru": "My name is {name}",
+      "de": "My name is {name}"
+    },
+    "keys": {
+      "ru": null,
+      "de": null
+    }
+  },
+  {
+    "id": "s038",
+    "topic": "About you",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Where are you from?",
+      "de": "Where are you from?"
+    },
+    "keys": {
+      "ru": "86410bd8df2ef25ad1e802738b5b84fc3bdf365beb08d34c7140fb00aae4c3a7",
+      "de": "cc0db5bb87e94fb918ec3dba86257c45ae2eda9b3b4dfe19a2d7f6fc6d60d285"
+    }
+  },
+  {
+    "id": "s039",
+    "topic": "About you",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I am from New Zealand",
+      "de": "I am from New Zealand"
+    },
+    "keys": {
+      "ru": "a4206ea57811c6b153e9328d1198ee693d4b2d6befeb14f0e9fe82640183ab40",
+      "de": "50a554fabcecd6ab9e9d28c907323ab5deb1b1067352b804556c68121ab959ff"
+    }
+  },
+  {
+    "id": "s040",
+    "topic": "About you",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "How are things there in New Zealand?",
+      "de": "How are things there in New Zealand?"
+    },
+    "keys": {
+      "ru": "3508f8cfc1ad89e722233a0dc8fd05d474c3bc9cf0fe39179740ee1ff581a37b",
+      "de": "3a041dce8f97ab94bdf5e39fea2326d615ba8e23975bd922fc5167a5ec88a112"
+    }
+  },
+  {
+    "id": "s041",
+    "topic": "About you",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Good, but expensive",
+      "de": "Good, but expensive"
+    },
+    "keys": {
+      "ru": "c6e745a06cd3ae9ef40c081f74b5ce3dffb729d01cb5fe4a85372a5cbd68217c",
+      "de": "e8568ef3e2ff27785d59421adefd348944c612f3a235b84f206aa6fb0a57690a"
+    }
+  },
+  {
+    "id": "s042",
+    "topic": "Language help",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Do you speak English?",
+      "de": "Do you speak English?"
+    },
+    "keys": {
+      "ru": "e384abf00d673b0693f622876716d0f9cd0ab7f8bbaea2d44e04652b64f9f27b",
+      "de": "f43761bf244c39b5c9e22929db3cafeeff8c19a698652d7f0f03a9506cabdd7d"
+    }
+  },
+  {
+    "id": "s043",
+    "topic": "Language help",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Do you speak Russian?",
+      "de": "Do you speak German?"
+    },
+    "keys": {
+      "ru": "2478dbacfd07f8e2db3faabfb2f03f45c6664b95e479f557c9e5013bb9e9482b",
+      "de": "b7a6319d1e4c2d8aad19dca4b9bc90a12555dedd811a9c42d9b3778cee83fd14"
+    }
+  },
+  {
+    "id": "s044",
+    "topic": "Language help",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I don't speak Russian",
+      "de": "I don't speak German"
+    },
+    "keys": {
+      "ru": "b01b06022322f04eda82eae59f91508cdda1267893d6e1bf485172a588e3b20f",
+      "de": "57ff639f5e6855c417c671d84df58b4c1b20ecd6de0b9353d5dc540201026537"
+    }
+  },
+  {
+    "id": "s045",
+    "topic": "Language help",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I am still learning",
+      "de": "I am still learning"
+    },
+    "keys": {
+      "ru": "9d442226f6cd9b7affc3a5cf2ef9212ad7aa0f2bd250c5e2dd950da6ed54bb64",
+      "de": "8c687ae5058ac8de1a545df7826b76f2c950b53086a25bdbfcdd35902172560f"
+    }
+  },
+  {
+    "id": "s046",
+    "topic": "Language help",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "How do I say this in Russian?",
+      "de": "How do I say this in German?"
+    },
+    "keys": {
+      "ru": "3591d6b3ef894fa0e7c879dd8df1f9845b5741196aa1a477f21da98900420a6b",
+      "de": "63fe451089b178a816d0e6f384bc48773eeefb63cd89bda554070e9e511a2095"
+    }
+  },
+  {
+    "id": "s047",
+    "topic": "Language help",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I don't understand",
+      "de": "I don't understand"
+    },
+    "keys": {
+      "ru": "872dd5bb94a316646b0494248ac0e12426e07e55229cab7909d563b4e28fb1e6",
+      "de": "c40eca85414bab956f365faf3eed29fa066c7276688eaa85070dcc910c238cff"
+    }
+  },
+  {
+    "id": "s048",
+    "topic": "Language help",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Please speak slowly",
+      "de": "Please speak slowly"
+    },
+    "keys": {
+      "ru": "a5081a0ccdac3a8391f252a9a8b96f2dca066070cf8931311a876a9959ff8145",
+      "de": "15095281ca4995e552f40eeaa2461aeb8fa8ce8653426aa3bc30cbcc7bd4b246"
+    }
+  },
+  {
+    "id": "s049",
+    "topic": "Language help",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Please say that again",
+      "de": "Please say that again"
+    },
+    "keys": {
+      "ru": "ee1c36d946264bcc9872aed11ef09c5629834af0373bee74cea277315656ad32",
+      "de": "1908cc0876b3e6812a06ce54be0d21525e56ba0bb6c7414df7cef2cb344df5e5"
+    }
+  },
+  {
+    "id": "s050",
+    "topic": "Language help",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "What does this mean?",
+      "de": "What does this mean?"
+    },
+    "keys": {
+      "ru": "1011ebff74bccdd087d8ab7eb450cfe7d49f74664dbd0a08b91f2a47df578427",
+      "de": "25f7066db118ec09aa32c23f1f4c03f53df2f64f40c6c03cee9cd7cc5fd214f3"
+    }
+  },
+  {
+    "id": "s051",
+    "topic": "Daily life",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I am going to the shop",
+      "de": "I am going to the shop"
+    },
+    "keys": {
+      "ru": "3a6d7804cd801395f2ba8e1346fd1575842873867b95264e4c65fc15cca54689",
+      "de": "201548909cc820f6638056cfc4ae62aaf70e67867a58bcd1f87501be7a84eccb"
+    }
+  },
+  {
+    "id": "s052",
+    "topic": "Daily life",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I am going to work",
+      "de": "I am going to work"
+    },
+    "keys": {
+      "ru": "cde470f81d0b9cd8264991e7ca353225cc424a560bc727ef1e88a079a4f0cad6",
+      "de": "2a3142e221b053c40bb3291c34ace92c69153229bc7945369043498814272006"
+    }
+  },
+  {
+    "id": "s053",
+    "topic": "Daily life",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I am going home",
+      "de": "I am going home"
+    },
+    "keys": {
+      "ru": "9d999dd0afb38fa68add1489060d58974503440c417825ea6e4d877f3be99934",
+      "de": "7fedbb3e1c1aed8ac7cb626c327440290d55dcc07299c32fef95655100976a14"
+    }
+  },
+  {
+    "id": "s054",
+    "topic": "Daily life",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I am at home",
+      "de": "I am at home"
+    },
+    "keys": {
+      "ru": "c1baca67dd9be4dd0cb4073234674505085912ada7fafdb8ce5ecc2d7b043918",
+      "de": "82a4ae2c5a3737a696cdbddbf2313a0f1b883be2e5db73253cb7cf0492c0fa2e"
+    }
+  },
+  {
+    "id": "s055",
+    "topic": "Daily life",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I am hungry",
+      "de": "I am hungry"
+    },
+    "keys": {
+      "ru": "54e1d7b5c2d8bcf77045ab661b2524a1428906aea4e8f30ac404303de74d1d17",
+      "de": "422d773af3602b7727e66580e1c7566cf5fcf726991c2e1bb472cbc94f8ab7ab"
+    }
+  },
+  {
+    "id": "s056",
+    "topic": "Daily life",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I am tired",
+      "de": "I am tired"
+    },
+    "keys": {
+      "ru": "bd5e819e56ccf5ac776fbf5d6709a0004c7874ab2bf7d19f93f64616c6ad106b",
+      "de": "6feb6a73f4b83ffd828f58bcad72cf61f4ebd7d4685c2304752c2ae0ba1f74b1"
+    }
+  },
+  {
+    "id": "s057",
+    "topic": "Daily life",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I am late",
+      "de": "I am late"
+    },
+    "keys": {
+      "ru": "34bf7460ea138087a74d98a9e0760e8e47493f2342ecde04368d25a5a0fa94a9",
+      "de": "7bcf8a9ddf4fa186496ebe970375a86c9163a09a6cac775cfc145627f7a350ae"
+    }
+  },
+  {
+    "id": "s058",
+    "topic": "Daily life",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Wait a moment",
+      "de": "Wait a moment"
+    },
+    "keys": {
+      "ru": "1ddbec67714bf41c1133e545af7b5849b1cd2aeba55d9b3ca8b4194f5e586dd1",
+      "de": "68d9bd427e4fc9a7168ab4d75cc1da0782d78f12fac1dccce75446210e115217"
+    }
+  },
+  {
+    "id": "s059",
+    "topic": "Daily life",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Let's go",
+      "de": "Let's go"
+    },
+    "keys": {
+      "ru": "7cc7f13fb6469194dff85e1d5437b90c8d99389eed5a7e5068cc4802621d3a48",
+      "de": "df3249b2d28a0c529ac911a74352e5280e3fcc1555bcde0e589e6c43dea9a4e2"
+    }
+  },
+  {
+    "id": "s060",
+    "topic": "Food and drink",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Water please",
+      "de": "Water please"
+    },
+    "keys": {
+      "ru": "365f2875b19eb31fe1bf5698bfa7e315adf761c83461b74a153235010e8aa0fb",
+      "de": "89d4c6c885bb928cb1c8f108cbe0bcc12d32d622f5e8ac07ed033a82aad7cbd4"
+    }
+  },
+  {
+    "id": "s061",
+    "topic": "Food and drink",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Coffee please",
+      "de": "Coffee please"
+    },
+    "keys": {
+      "ru": "afa3db6c6b880ac4a0cecd4fe6e01c36f770ffdf26cadeba9281b4af5dfbdd02",
+      "de": "67e1ca7e0ea30ceb86dd7a8fc0d6a2ced947e376e28deb1015bbb8c618618b46"
+    }
+  },
+  {
+    "id": "s062",
+    "topic": "Food and drink",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Tea with milk please",
+      "de": "Tea with milk please"
+    },
+    "keys": {
+      "ru": "85969aa210456b149a1475b261c70a1154da088edb9513f5d2ab57c7292be7d7",
+      "de": "57401dea22ee50de8cfdff75e7828095cfcbda24e178e10df59c4d1aa077dad0"
+    }
+  },
+  {
+    "id": "s063",
+    "topic": "Food and drink",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Can I see the menu?",
+      "de": "Can I see the menu?"
+    },
+    "keys": {
+      "ru": "83ca45cca92e8aefd3d7f5adf7b024dcc8c36e30344ead4dc662595757fbb023",
+      "de": "a48cc1e35dbdcc1ee732714e850a99090c5d2d66d2caa0539389175c18ac6c6b"
+    }
+  },
+  {
+    "id": "s064",
+    "topic": "Food and drink",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I would like this",
+      "de": "I would like this"
+    },
+    "keys": {
+      "ru": "fc822c378e40a087f87a991166753d095ffe7b0f7c6152e15ccfc97f0b5ec702",
+      "de": "0d5bc68eb327b49beda4b76b4f23b522c34b708a272830979db550f0337f4c87"
+    }
+  },
+  {
+    "id": "s065",
+    "topic": "Food and drink",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "It's delicious",
+      "de": "It's delicious"
+    },
+    "keys": {
+      "ru": "67d8639f04f43050c0bc46387be96d1dc3eecfebd38d367fc1730088912e100e",
+      "de": "c06460f303c2a6a99d27adb1243f34b66b4310e13c2dd8f16d2136c10e61fb8e"
+    }
+  },
+  {
+    "id": "s066",
+    "topic": "Food and drink",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "The bill please",
+      "de": "The bill please"
+    },
+    "keys": {
+      "ru": "2e866eaae8a6a88da3791ad746854d499f55db547f46f73c69355156c85ae1fb",
+      "de": "f0ecc24968814578d3139f79c378a97831f4e447c327a78965d106de64c8ca5c"
+    }
+  },
+  {
+    "id": "s067",
+    "topic": "Shopping and money",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "How much is this?",
+      "de": "How much is this?"
+    },
+    "keys": {
+      "ru": "e7f4f88363d53497111456085a3d3e8e5323f8a985ff66c420600fda5e4a6786",
+      "de": "36c5ead30e535eb87de1dff428078a7754e70cf905ff5393d2fe7cc9a2fde897"
+    }
+  },
+  {
+    "id": "s068",
+    "topic": "Shopping and money",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "It's too expensive",
+      "de": "It's too expensive"
+    },
+    "keys": {
+      "ru": "96a086671f49d5e52bc377e9be79b786dd5ec86355715fa7aef2a631a487fb7d",
+      "de": "17b7580ee7c01aa20107a8a8ac9583c331103da1b649c0f37c319a1dab35596c"
+    }
+  },
+  {
+    "id": "s069",
+    "topic": "Shopping and money",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Do you take cards?",
+      "de": "Do you take cards?"
+    },
+    "keys": {
+      "ru": "50ec0296a5c615018a505350fce79cb783ccb915c32d82e8da085deaad9003f7",
+      "de": "da0d8eb8623071097743365444a30f325bc948c9dac093c2ec2eaaebdd22b215"
+    }
+  },
+  {
+    "id": "s070",
+    "topic": "Shopping and money",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I'll take it",
+      "de": "I'll take it"
+    },
+    "keys": {
+      "ru": "9f62d73a486f128235550f6165328a5102b766287426c9050fd25abbbbf51c07",
+      "de": "9b353428bffa7d1c6275c34b97d4b92b7bda56fc11b60e0050fadfaa700961a1"
+    }
+  },
+  {
+    "id": "s071",
+    "topic": "Getting around",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Where is the toilet?",
+      "de": "Where is the toilet?"
+    },
+    "keys": {
+      "ru": "5164913671c4398cb067f2dde4b95860dc4447201dc34ac5231d2f7ba4ebba2d",
+      "de": "aa8debc9f5f73750386fd7bd29633a51aac244ba476d3749a58fb5851d0ca88e"
+    }
+  },
+  {
+    "id": "s072",
+    "topic": "Getting around",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Where is the station?",
+      "de": "Where is the station?"
+    },
+    "keys": {
+      "ru": "20b78c202ba60dd7eaef34b531ff2c0dff564c8ac061a60537fa6f83ee6a6b48",
+      "de": "2a3ac6f10216df025cfcf189d7dc5ccfbe4004471e1589102af12a78d2f84576"
+    }
+  },
+  {
+    "id": "s073",
+    "topic": "Getting around",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Is it far?",
+      "de": "Is it far?"
+    },
+    "keys": {
+      "ru": "992f5559ed666e0b1a0191e48b816ef8e9e3aeb82098ccf2ad78044fea623098",
+      "de": "467d23a8cb5ea9729d59bb5ab4a79fb79ea88c48ff4ebf6717389131e1573da0"
+    }
+  },
+  {
+    "id": "s074",
+    "topic": "Getting around",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Turn left",
+      "de": "Turn left"
+    },
+    "keys": {
+      "ru": "55dd158152c1a1dc71d9a2a6adec181530dcd7c572bcca0e062a40b24fbcc6ef",
+      "de": "28cc5abed24eecae86aaa4fbab74434449556fa03dc3944712da44707d37e00c"
+    }
+  },
+  {
+    "id": "s075",
+    "topic": "Getting around",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Turn right",
+      "de": "Turn right"
+    },
+    "keys": {
+      "ru": "4b4b19fda20e303b18cc53b10e152302c363ca520f4285b2c55ed9666d1b85e1",
+      "de": "79783a76c3ad646f163aa57ebc0590dffa1831362d2dbe186574f4aea5f9a9d9"
+    }
+  },
+  {
+    "id": "s076",
+    "topic": "Getting around",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Straight ahead",
+      "de": "Straight ahead"
+    },
+    "keys": {
+      "ru": "daf9f38fa433bbd65f8456ac9a0e7c05f18dc9bbc6c3a3f072cd1c0323a44a6f",
+      "de": "ce4185a46240466ff3c848a793929e141d2b09cb42cd27a7129396b9dc219d69"
+    }
+  },
+  {
+    "id": "s077",
+    "topic": "Opinions and feelings",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Very good!",
+      "de": "Very good!"
+    },
+    "keys": {
+      "ru": "8ddc5823eccab74a71ca4d0c7ef17f17a07a314b445d9d87377f12cd2c0f3e6b",
+      "de": "55c07a75e514c5a29035a8543ed055fa4c90dce3c349e685a527e6ebc9e473e4"
+    }
+  },
+  {
+    "id": "s078",
+    "topic": "Opinions and feelings",
+    "level": "slang",
+    "hidden": true,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Damn that's good!",
+      "de": "Damn that's good!"
+    },
+    "keys": {
+      "ru": "3940108d596d5754fac026251b893f9441fa39b772cb3b8ac38c7e2f0a5aa733",
+      "de": "cfa719f109647c1095b61f10e382231d4764fe441759f30e6e5a61b067804cfc"
+    }
+  },
+  {
+    "id": "s079",
+    "topic": "Opinions and feelings",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I like it",
+      "de": "I like it"
+    },
+    "keys": {
+      "ru": "0511de2cfe3eaef61b72cf04044d404982523922bdba607a7f540cd58e337f60",
+      "de": "b1166e2ec08225fe0003c5899b2677d6ddfc00c5ac17c7def2d11f0953827bd2"
+    }
+  },
+  {
+    "id": "s080",
+    "topic": "Opinions and feelings",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I don't like it",
+      "de": "I don't like it"
+    },
+    "keys": {
+      "ru": "26ec9dbcd9141e524ca646a74db41d6cf05681826cd0bd06afaa331286405f18",
+      "de": "9cdb3b5b2ab6b867a523a4bcc2d5056b17e7b409edd822ca0c71d231f7b07b88"
+    }
+  },
+  {
+    "id": "s081",
+    "topic": "Opinions and feelings",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "It's interesting",
+      "de": "It's interesting"
+    },
+    "keys": {
+      "ru": "10652867217ed49ee19e05cc9e03172a91f3e11b0073d29c0bd8687c65f39f15",
+      "de": "ad1ed4f7571946a62959bc3f9cdc86fc80ffd202de92ddcdef1478092961f4bb"
+    }
+  },
+  {
+    "id": "s082",
+    "topic": "Opinions and feelings",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Of course",
+      "de": "Of course"
+    },
+    "keys": {
+      "ru": "544c4bd70b4eae7a2d16b3321106e6d180d2e9c5fc0385dedaec299b8b1eebda",
+      "de": "e52696862154cc0124b964988fc586c3939e85eb498497fe9f991c3b84277f45"
+    }
+  },
+  {
+    "id": "s083",
+    "topic": "Opinions and feelings",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "I don't know",
+      "de": "I don't know"
+    },
+    "keys": {
+      "ru": "0dc7d521fcc01615a003d2920af9b36012e88335b701610c057e0cced01e571b",
+      "de": "a594373bbf31841e724832473d445337f7af4094430e908c06dcb9d3e86f060f"
+    }
+  },
+  {
+    "id": "s084",
+    "topic": "Opinions and feelings",
+    "level": "A1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "text": {
+      "ru": "Maybe",
+      "de": "Maybe"
+    },
+    "keys": {
+      "ru": "f03cd0f53453b97eab6398f01417cea13a4bda6e5865fb593fab633af8ebd8c3",
+      "de": "44a8b3f28af8f01bbb4cf84793cd7253bbb9732221c24dbea58b86e37777ae13"
+    }
+  }
+]

@@ -14,8 +14,8 @@ You and Claude are a team. Here is how it works:
 | Answer questions about what the app should do | Make all technical decisions |
 | Approve the plan before anything is built | Write the implementation document |
 | Test the feature in your browser | Write all the code |
-| Merge the pull request on GitHub | Commit the code and open the pull request |
-| Tell Claude when the PR is merged | Switch branches and prepare for the next feature |
+| Say "go ahead" when Claude is ready to save the work | Commit the code, open a pull request and merge it into `develop` |
+| Ask for a release when you want things live, and review or merge the release PR | Open the release PR from `develop` to `main`, then deploy once it's merged |
 
 You never need to write code, run terminal commands (except the scaffold command when starting a new project), or understand how the code works.
 
@@ -34,8 +34,11 @@ Claude writes a clear plan of what it intends to build. Read it and say yes, or 
 **Step 3 — Claude builds it, you test it**
 Claude writes the code itself — there's no separate build tool involved. When Claude says it's done, open your browser, try the feature, and tell Claude what you see.
 
-**Step 4 — Claude saves the work and opens a pull request, you merge it**
-Claude commits everything and opens a pull request on GitHub. You click the green **Merge** button on GitHub. Then come back and tell Claude: *"The PR is merged."* Claude will confirm and get ready for the next thing.
+**Step 4 — Claude saves the work and merges it into `develop`**
+Once you say go ahead, Claude commits everything, opens a pull request into `develop` and merges it straight away. There's no review at this stage, and the PR is there so the change history is visible on GitHub. Nothing reaches the live app yet.
+
+**Releasing to live (only when you ask)**
+Say *"release"* or type `/release`. Claude opens one pull request from `develop` to `main` covering everything since the last release. This is the one place a review happens. Once it's merged, tell Claude, and it checks the merge and deploys.
 
 ---
 
@@ -50,7 +53,8 @@ Type these into Claude Code to start each task:
 | `/session-start` | Starts your working session — run this every time you open Claude Code |
 | `/feature` | Start planning and building a new feature |
 | `/bugfix` | Investigate and fix something that is broken |
-| `/finalise` | Commit the finished work and open a pull request |
+| `/finalise` | Commit the finished work and merge it into `develop` |
+| `/release` | Promote everything on `develop` to `main` through a reviewed PR, then deploy |
 | `/deploy` | Deploy the latest version of the app to the live URL |
 | `/mcp-check` | Check that all AI tool connections are working |
 
@@ -64,9 +68,9 @@ These are the steps Claude cannot do for you — either because they require a b
 2. **Turn on Cloud Storage** in the Firebase Console, if your app uses file uploads — SERVICE_SETUP.md shows you exactly which button to press. Almost everything else Firebase-related (creating the project, sign-in, the database, billing, Cloud Functions) Claude now sets up itself from the terminal.
 3. **Create a brand-new billing account** if you don't already have one (only needed for Storage, Cloud Functions, or other paid features) — entering payment details for the first time has to be you
 4. **Generate your AI API key** on the provider's website (Google AI Studio or OpenAI) — Claude can't create this on your behalf, but it stores it securely once you paste it in
-5. **Merge pull requests** on GitHub — Claude opens them, you click the green button
-6. **Tell Claude "the PR is merged"** — Claude needs to hear this before it starts the next piece of work
-7. **Test the feature in your browser** after each build — Claude cannot use your browser
+5. **Review and merge release PRs** (`develop` → `main`). Feature work merges into `develop` without you, but nothing goes live until you, or the reviewer named in PROJECT.md, approve a release.
+6. **Tell Claude "the release PR is merged"**. Claude checks this itself before deploying.
+7. **Test the feature in your browser** after each build. Claude cannot use your browser.
 
 ---
 
@@ -90,7 +94,7 @@ Claude will show you the error output. Read it to your team lead or paste it int
 
 Claude will always ask for your approval before:
 - Writing any code
-- Committing code to the repository
-- Opening a pull request
+- Committing code and merging it into `develop`
+- Opening a release pull request to `main`
 
 This is deliberate. You are in control. Claude will wait for your go-ahead at each of these moments — never assume silence means proceed.

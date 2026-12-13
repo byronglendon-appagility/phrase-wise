@@ -226,9 +226,22 @@ Gather everything you still need to know after Phase B, then ask it all at once.
 
 #### What Claude decides without asking
 
-All technical decisions are Claude's responsibility. Make the decision, then briefly tell the user what you decided and why — in plain English. Never ask the user to choose between technical options.
+Who makes technical decisions depends on the user's technical level in `PROJECT.md`.
 
-Examples of decisions Claude makes autonomously:
+**Non-technical user (the default):** all technical decisions are Claude's responsibility. Make the decision, then briefly tell the user what you decided and why, in plain English. Never ask the user to choose between technical options.
+
+**Technically informed user:** the user takes part in **architectural decisions**. Bring every architectural decision to them with the options, the trade-offs of each, and your recommendation with its reason. Wait for them to confirm before it goes into a plan. Architectural decisions include:
+- the stack, and any new dependency
+- how the system is split: client versus server, endpoints and their request/response contracts
+- the data model and storage shape
+- the auth and access model, and security rules
+- caching and other cross-cutting patterns
+- hosting, regions and infrastructure
+- anything that drives running cost, is hard or expensive to undo, or changes what data leaves the system
+
+Implementation details inside an agreed architecture stay Claude's call: file layout within a module, function and component internals, naming, and tests. Report them; don't ask. If unsure whether something is architectural, treat it as architectural. Concise technical language is fine with this user.
+
+Examples of technical decisions. For a non-technical user Claude makes all of them. For a technically informed user, all except the last are architectural and go to the user:
 - Which database collections or tables to create or modify
 - How to structure the data model
 - Which security controls to apply
@@ -246,13 +259,13 @@ Ask only about things the user actually knows better than the code does:
 - **Whether it fits the project methodology** — only the user and domain owner can confirm this
 - **Business intent** — edge cases or ambiguities in what the feature is supposed to accomplish
 
-Never ask about implementation details. Never ask which technical approach to use. These are Claude's job.
+Never ask about routine implementation details; they are Claude's job. For a non-technical user, never ask which technical approach to use. For a technically informed user, also ask about every architectural decision, as defined above.
 
 #### Structure of your Phase C message
 
-**What I found** — one short paragraph in plain English summarising what the existing app already does that's relevant to this feature. No technical jargon. This gives the user a chance to correct any misreading of their intent.
+**What I found** — one short paragraph summarising what the existing app already does that's relevant to this feature. Use plain English with no jargon, unless PROJECT.md says the user is technically informed. This gives the user a chance to correct any misreading of their intent.
 
-**Questions** — numbered list. Plain English only. If there are no genuine unknowns, say so and move to the next phase.
+**Questions** — numbered list. Use plain English, or concise technical language for a technically informed user. For a technically informed user, include each architectural decision, with its options, trade-offs and your recommendation. If there are no genuine unknowns, say so and move to the next phase.
 
 **Heads up** — if the request has meaningful implications the user may not have anticipated, say so plainly — as real consequences, not a list of technical concerns. If there are no implications worth flagging, omit this section.
 
@@ -476,8 +489,9 @@ Once implementation is complete:
 5. **Write the release note and close out the feature doc, before committing:**
    - Write the release note in `Docs/release-notes/`, named per Rule 15, for a non-technical audience (management/stakeholders): Summary, What changed for users, Why we did this, Risk/Testing, What's next, and a "Release tracking" table (implementation plan link, feature branch, Merged to `develop`, Merged to `main`, Deployed). "Merged to `develop`" will be true by the time this lands (step 7 below), so date it rather than marking it `Pending`. "Merged to `main`" and "Deployed" stay `Pending` until `/release` actually does them. Match the tone and structure of the most recent existing file in `Docs/release-notes/` — read one before writing.
    - Update the implementation doc's `**Status:**` to `Complete`, add `**Completed:** YYYY-MM-DD`, and add a `**Release note:**` line linking the file above.
-   - Move the implementation doc from `Docs/features/` into `Docs/features/complete/` with plain `mkdir -p Docs/features/complete && mv ...` (not `git mv`), then stage its removal from the old folder with `git add -u Docs/features/`. The `complete/` folders are gitignored, so the moved copy stays local. See "Completed docs are local-only" below.
-   - These docs land in the same commit as the code (next step) — they document what that commit does.
+   - Move the implementation doc from `Docs/features/` into `Docs/features/complete/` with plain `mkdir -p Docs/features/complete && mv ...` (not `git mv`). `Docs/features/` is gitignored as a whole, so there is nothing to stage for it. See "Local-only docs" below.
+   - For a bugfix/hotfix plan, move it from `Docs/bugfixes/` into `Docs/bugfixes/complete/` the same way, then stage its removal from the old folder with `git add -u Docs/bugfixes/`.
+   - The release note (and any bugfix-plan removal) lands in the same commit as the code (next step), because it documents what that commit does.
 6. **Commit with a clear message** once approved (see Rule 14 for message style).
 7. **Push the branch, open a pull request targeting the integration branch (defined in `PROJECT.md`), and merge it immediately** — never the main branch directly, and never wait for a reviewer at this stage. The PR exists to keep the diff and history visible on GitHub, not to gate the merge:
    ```bash
@@ -498,16 +512,23 @@ Once implementation is complete:
 
 Do not ask about a reviewer at this stage. Peer review is reserved entirely for the develop → main release PR — see "Promoting develop to main" below.
 
-### Completed docs are local-only
+### Local-only docs
 
-Finished plan docs are moved into `Docs/features/complete/` or `Docs/bugfixes/complete/`, and both folders are gitignored.
+These folders are gitignored, and nothing in them reaches the remote:
 
-- The `complete/` copy exists only on the machine that made the move. It never reaches the remote.
-- Never `git add -f` anything under `complete/`.
+- `Docs/features/` holds feature implementation plans, unfinished or complete, including `Docs/features/complete/`.
+- `Docs/bugfixes/complete/` holds finished bugfix/hotfix plans.
+- `Docs/tools/` holds tooling plans.
+- `Docs/evergreen/` holds shared reference docs copied in from elsewhere.
+
+Rules for them:
+
+- A plan exists only on the machine that wrote it. If several people or agents work on one feature, they share the plan some other way. They don't share it through git.
+- Never `git add -f` anything in these folders.
 - Release notes in `Docs/release-notes/` stay tracked. They are the permanent record.
-- Links into `complete/` are not expected to resolve on the remote. Do not fix or repair them.
-- Unfinished docs (Draft, In Progress, Activation Pending, etc.) stay in their normal folders and remain tracked.
-- The `complete/` folders are not tracked, so create them with `mkdir -p` before moving a doc in.
+- Unfinished bugfix/hotfix plans in `Docs/bugfixes/` stay tracked until they are moved to `complete/`.
+- Links into local-only folders (e.g. a release note's link to its implementation plan) are not expected to resolve on the remote. Do not fix or repair them.
+- The `complete/` folders may not exist yet, so create them with `mkdir -p` before moving a doc in.
 
 ### Promoting develop to main (`/release`)
 
@@ -519,7 +540,7 @@ Unlike the branch → develop merge above, this step never runs automatically �
 4. Ask the user: *"Would you like this release PR reviewed by the other director before merging?"* If yes, add the reviewer defined in `PROJECT.md`. If no, proceed without one — but lean toward recommending a reviewer here even if the user usually skips it on regular feature merges, since this is the only gate before production.
 5. Report the PR URL and wait for the user to confirm it's merged — verify with `gh pr view --json state --jq '.state'` before treating it as merged; never take the user's word alone.
 6. Once confirmed `MERGED`: check out `main` and pull, then deploy per Rule 2's Step 5 and confirm the deployment is live. `main` never receives direct commits, not even docs-only ones — leave the release notes untouched for now.
-7. Switch back to `develop` and pull. Now that the tree is back on `develop` — where direct commits are normal — update every shipped release note's `Merged to main` and `Deployed` fields to today's date and commit that bookkeeping straight to `develop`.
+7. Switch back to `develop` and pull. Then create a `chore/release-notes-YYYY-MM-DD` branch with `git checkout --no-track -b ... origin/develop`. On it, set every shipped release note's `Merged to main` and `Deployed` fields to today's date, commit, and open and merge a PR into `develop` as in Rule 2. Nobody pushes directly to `develop`, not even docs-only bookkeeping.
 
 ### Branch naming conventions
 
@@ -538,6 +559,8 @@ Unlike the branch → develop merge above, this step never runs automatically �
 Before writing the implementation document, work through this checklist silently. Most items are Claude's job to handle — only a few require the user's input.
 
 ### Claude handles these autonomously — do not ask the user
+
+For a technically informed user (see `PROJECT.md`), the data model, API endpoint and security rule items below are architectural decisions. Decide them with the user, as in Rule 1, Phase C. The rest stay autonomous.
 
 - [ ] **Data model changes** — document them in the project's data model file (see `PROJECT.md`). Security rules must cover every new collection or table before it ships.
 - [ ] **New API endpoint** — create it if the feature needs server-side logic. Decide this from the architecture, not from the user.

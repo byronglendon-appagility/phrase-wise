@@ -38,7 +38,7 @@ No Google Analytics is attached by this command, so there's nothing to opt out o
 
 This template's default and only required sign-in method is Google — that's what nearly every project needs:
 
-1. Reads the OAuth support email from PROJECT.md → Database and auth → Google Sign-In (asks you for it first if it's still `[FILL IN]` — this is the one piece of information only you know)
+1. Reads the OAuth support email from PROJECT.md → Database and auth → Google Sign-In (asks you for it first if it's still `[FILL IN]` — this is the one piece of information only you know). **If the repo is public**, don't commit the email: Claude Code adds the block to `firebase.json`, deploys auth once, and removes the block again before committing. Alternatively, you enable Google in the console's Authentication providers page.
 2. Writes the `auth.providers.googleSignIn` block into `firebase.json`
 3. Runs `firebase deploy --only auth --non-interactive --force` to apply it
 
@@ -203,10 +203,17 @@ Writes the returned `firebaseConfig` object into your project's Firebase config 
 
 If your app uses AI features (defined in ARCHITECTURE.md), you need an API key from your AI provider. This key must never go in client-side code.
 
-**For Google Gemini:**
-1. Go to [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-2. Click **Create API key** and copy the value
-3. Tell Claude Code the value — it runs `firebase functions:secrets:set GEMINI_API_KEY` and pastes it in for you
+**For Google Gemini: Claude Code, not you**
+
+Don't mint an unrestricted key in AI Studio. Claude Code creates a **service-account-bound key** in this project's own Google Cloud project, restricted to `generativelanguage.googleapis.com` only. The steps are in `Docs/evergreen/GEMINI_TTS_VOICES_GENERIC.md` §3: a no-role service account, then the key via the API Keys REST API. Some organisation policies block other key types, and Gemini TTS voices need this route anyway.
+
+Claude Code reads the key string into a shell variable and pipes it straight into the secret, so the value never appears in chat, logs or files:
+
+```bash
+printf %s "$KEY" | firebase functions:secrets:set GEMINI_API_KEY --data-file=- --project=YOUR_PROJECT_ID
+```
+
+Then it grants the deploy service account access to the new secret (Section 10).
 
 **For OpenAI:**
 1. Go to [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
@@ -305,7 +312,7 @@ Restart your Claude Code session — newly added MCP servers aren't available as
 | Enable Storage | ✓ | |
 | Deploy Cloud Functions | | ✓ |
 | Set API key secrets (after you generate the key) | | ✓ |
-| Generate the AI provider API key itself | ✓ | |
+| Generate the Gemini API key (bound, restricted) | | ✓ |
 | Copy Firebase config | | ✓ |
 | Create GitHub repo | | ✓ |
 | Deploy Firestore rules | | ✓ |

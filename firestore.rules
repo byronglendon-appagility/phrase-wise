@@ -1,0 +1,104 @@
+rules_version = '2';
+
+// Access table: Docs/data-model.md. The server (Admin SDK) bypasses these rules.
+// The rules check "signed in", not the allow-list: a stray account can only write inside
+// its own small, size-limited documents and cannot trigger a generation.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function isLang(v) {
+      return v in ['ru', 'de'];
+    }
+    function isRegister(v) {
+      return v in ['formal', 'informal'];
+    }
+
+    function validProfile(d) {
+      return d.keys().hasOnly(['learnerName', 'defaultTargetLang', 'defaultRegister', 'slowRate', 'show', 'updatedAt'])
+        && d.learnerName is string && d.learnerName.size() <= 40
+        && isLang(d.defaultTargetLang)
+        && isRegister(d.defaultRegister)
+        && d.slowRate is number && d.slowRate >= 0.5 && d.slowRate <= 1.0
+        && d.show is map
+        && d.show.keys().hasOnly(['cyrillic', 'transliteration', 'respelling'])
+        && d.show.cyrillic is bool && d.show.transliteration is bool && d.show.respelling is bool
+        && d.updatedAt is timestamp;
+    }
+
+    function validSnapshot(s) {
+      return s is map
+        && s.keys().hasOnly(['sourceText', 'translation', 'transliteration', 'respelling'])
+        && s.sourceText is string && s.sourceText.size() <= 400
+        && s.translation is string && s.translation.size() <= 600
+        && (s.transliteration == null || (s.transliteration is string && s.transliteration.size() <= 600))
+        && s.respelling is string && s.respelling.size() <= 600;
+    }
+
+    function validSaved(d, key) {
+      return d.keys().hasOnly(['cacheKey', 'scope', 'targetLang', 'register', 'snapshot', 'audioPath', 'status', 'note', 'savedAt', 'lastPractisedAt'])
+        && d.cacheKey == key
+        && d.scope in ['shared', 'private']
+        && isLang(d.targetLang)
+        && isRegister(d.register)
+        && validSnapshot(d.snapshot)
+        && d.audioPath is string && d.audioPath.size() <= 200 && d.audioPath.matches('audio/.*')
+        && d.status in ['practising', 'learned', 'parked']
+        && d.note is string && d.note.size() <= 1000
+        && d.savedAt is timestamp
+        && (d.lastPractisedAt == null || d.lastPractisedAt is timestamp);
+    }
+
+    function validReview(d) {
+      return d.keys().hasOnly(['cacheKey', 'targetLang', 'result', 'mode', 'at'])
+        && d.cacheKey is string && d.cacheKey.size() <= 64
+        && isLang(d.targetLang)
+        && d.result in ['got_it', 'not_yet']
+        && d.mode in ['flashcard', 'practice']
+        && d.at is timestamp;
+    }
+
+    // Shared starter phrases: read by any signed-in user, written only by the server.
+    match /phrases/{key} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Global usage counter: server only.
+    match /usage/{day} {
+      allow read, write: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validProfile(request.resource.data);
+      allow delete: if false;
+
+      // Private phrases and usage counters: server only (the owner may read their phrases).
+      match /phrases/{key} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+      match /usage/{day} {
+        allow read, write: if false;
+      }
+
+      match /saved/{key} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validSaved(request.resource.data, key);
+      }
+
+      // Reviews are an append-only history.
+      match /reviews/{id} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && validReview(request.resource.data);
+        allow update, delete: if false;
+      }
+    }
+  }
+}
