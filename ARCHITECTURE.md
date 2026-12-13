@@ -1,4 +1,4 @@
-# Architecture: PhraseWise
+# Architecture: Da Govorit
 
 > This file is read by the AI build agent at the start of every feature. Keep it current.
 > Last updated: 2026-12-06
@@ -7,7 +7,7 @@
 
 ## Overview
 
-PhraseWise is a phrasebook PWA for learning to say English phrases in Russian and German. It is for allow-listed users: the owner, one family member, and anyone with an `appagility.ai` Google account. A React + Vite frontend on Firebase Hosting signs the user in with Google and calls one server endpoint, `POST /api/phrase`. The endpoint runs in Cloud Functions as its own service account. On a cache miss it makes one Vertex AI Gemini text call (translation, transliteration, respelling, register flag, note) and one Cloud Text-to-Speech call (an MP3 clip), then stores the text in Firestore and the audio in Storage. A repeated phrase is never generated twice. The client reads phrases, the library, reviews and settings directly from Firestore and Storage, read-only for anything the server writes. Saved phrases are also kept in the browser so they work offline.
+Da Govorit (working name PhraseWise, Firebase project `phrase-wise`) is a phrasebook PWA for learning to say English phrases in Russian and German. It is for allow-listed users: the owner, one family member, and anyone with an `appagility.ai` Google account. A React + Vite frontend on Firebase Hosting signs the user in with Google and calls one server endpoint, `POST /api/phrase`. The endpoint runs in Cloud Functions as its own service account. On a cache miss it makes one Vertex AI Gemini text call (translation, transliteration, respelling, register flag, note) and one Cloud Text-to-Speech call (an MP3 clip), then stores the text in Firestore and the audio in Storage. A repeated phrase is never generated twice. The client reads phrases, the library, reviews and settings directly from Firestore and Storage, read-only for anything the server writes. Saved phrases are also kept in the browser so they work offline.
 
 ---
 
