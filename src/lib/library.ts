@@ -10,6 +10,7 @@ import {
   updateDoc,
   type Unsubscribe
 } from 'firebase/firestore';
+import { cacheClip } from './audio';
 import { db } from './firebase';
 import type { PhraseData, SavedPhrase, Scope } from '../types';
 
@@ -19,6 +20,9 @@ function savedRef(uid: string, key: string) {
 
 /** Save a phrase to the library. A small snapshot is kept so the text still shows offline. */
 export function savePhrase(uid: string, key: string, scope: Scope, p: PhraseData): Promise<void> {
+  // Keep the clip for offline play without making the save wait for it. If this fails, the
+  // library screen tries again the next time it loads.
+  void cacheClip(p.audioPath).catch(() => undefined);
   return setDoc(savedRef(uid, key), {
     cacheKey: key,
     scope,

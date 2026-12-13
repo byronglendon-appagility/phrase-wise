@@ -84,7 +84,11 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `src/data/starter-phrases.json` | Generated from the CSV by the script |
 | `src/index.css` | Design tokens (Tailwind v4 `@theme`) |
 | `firestore.rules` / `storage.rules` | Security rules |
-| `storage-cors.json` | CORS setting for the Storage bucket |
+| `storage-cors.json` | CORS setting for the Storage bucket. Applied by hand: `gcloud storage buckets update gs://phrase-wise.firebasestorage.app --cors-file=storage-cors.json --project=phrase-wise` |
+| `vite.config.ts` | Vite and PWA setup. The manifest and browser theme colours are read from `src/index.css`, so no hex lives here |
+| `public/icon-*.png` | App icons for install (192, 512 and a maskable 512) |
+| `src/lib/audio.ts` | Playback, plus the offline clip store (Cache Storage `phrasewise-audio-v1`, entries at `/__audio/<audioPath>`) |
+| `src/components/Banners.tsx` | Offline notice, and the "new version ready" prompt that also registers the service worker |
 
 ---
 
