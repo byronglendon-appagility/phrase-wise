@@ -3,6 +3,7 @@ import AudioControls from '../components/AudioControls';
 import NoteEditor from '../components/NoteEditor';
 import PhraseCard from '../components/PhraseCard';
 import StatusPicker from '../components/StatusPicker';
+import { uncacheClip } from '../lib/audio';
 import { removeSaved, updateSaved } from '../lib/library';
 import type { Profile, SavedPhrase, SavedStatus } from '../types';
 
@@ -99,7 +100,12 @@ export default function LibraryScreen({ uid, profile, library }: Props): ReactNo
                   <span className="text-sm">Remove from your library?</span>
                   <button
                     type="button"
-                    onClick={() => void run(() => removeSaved(uid, item.cacheKey))}
+                    onClick={() =>
+                      void run(async () => {
+                        await removeSaved(uid, item.cacheKey);
+                        await uncacheClip(item.audioPath).catch(() => undefined);
+                      })
+                    }
                     className="min-h-11 rounded-lg border border-error px-4 text-error"
                   >
                     Remove

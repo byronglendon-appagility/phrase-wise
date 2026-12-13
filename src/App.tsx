@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
+import Banners from './components/Banners';
 import TabBar, { type Tab } from './components/TabBar';
+import { cacheMissingClips } from './lib/audio';
 import { initAuth } from './lib/firebase';
 import { watchLibrary } from './lib/library';
 import { watchProfile } from './lib/profile';
@@ -18,13 +20,20 @@ export default function App(): ReactNode {
 
   useEffect(() => initAuth(setUser), []);
 
-  if (user === undefined) {
-    return <p className="p-6 text-muted">Loading...</p>;
-  }
-  if (user === null) {
-    return <SignIn />;
-  }
-  return <Signed uid={user.uid} />;
+  // The banners (and the service worker registration inside them) live above the sign-in
+  // check, so the app is installed and kept for offline use even before anyone signs in.
+  return (
+    <>
+      <Banners />
+      {user === undefined ? (
+        <p className="p-6 text-muted">Loading...</p>
+      ) : user === null ? (
+        <SignIn />
+      ) : (
+        <Signed uid={user.uid} />
+      )}
+    </>
+  );
 }
 
 /** Everything after sign-in. One live profile and one live library are shared by all the screens. */
@@ -38,6 +47,12 @@ function Signed({ uid }: { uid: string }): ReactNode {
     () => watchLibrary(uid, setLibrary, (err) => console.error('Could not read the library', err)),
     [uid]
   );
+
+  // Saved clips are kept on the device so they play offline. Anything missing is fetched here,
+  // whichever tab is open, whenever the library changes while there is a connection.
+  useEffect(() => {
+    void cacheMissingClips(library.map((item) => item.audioPath));
+  }, [library]);
 
   if (!profile) {
     return <p className="p-6 text-muted">Loading...</p>;
