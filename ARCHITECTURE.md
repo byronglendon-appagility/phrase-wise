@@ -160,9 +160,9 @@ Standard Firebase CLI commands:
 | Deploy rules only | `firebase deploy --only firestore:rules,storage` |
 | Preview URL for phone testing | `firebase hosting:channel:deploy <name>` (pre-launch exception, asked first each time) |
 
-**Production URL:** https://phrase-wise.web.app (not deployed yet)
+**Production URL:** https://da-govorit.web.app (Hosting site `da-govorit`, in the `phrase-wise` project). The original site `phrase-wise.web.app` cannot be deleted, so it only redirects to the new address (`redirect/index.html` and the second entry in `firebase.json`). Sign-in runs on `da-govorit.firebaseapp.com` (`authDomain` in `firebase-applet-config.json`).
 
-After the first deployment, `phrase-wise.web.app` and `phrase-wise.firebaseapp.com` are already authorised for sign-in by default. Preview channel URLs may need adding to the authorised domains.
+`da-govorit.web.app` and `da-govorit.firebaseapp.com` are added to the authorised sign-in domains, and the Google OAuth client allows both as origins plus `https://da-govorit.firebaseapp.com/__/auth/handler` as a redirect. The old `phrase-wise` entries are kept for rollback. Preview channel URLs (`da-govorit--<channel>-<hash>.web.app`) may need adding to the authorised domains.
 
 ---
 
