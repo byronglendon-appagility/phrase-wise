@@ -25,7 +25,7 @@ export default function StatusPicker({ status, onChange }: Props): ReactNode {
           className={
             status === o.value
               ? 'min-h-11 flex-1 rounded-lg bg-primary px-2 text-sm font-medium text-on-primary'
-              : 'min-h-11 flex-1 rounded-lg border border-line px-2 text-sm'
+              : 'min-h-11 flex-1 rounded-lg border border-line-strong px-2 text-sm'
           }
         >
           {o.label}

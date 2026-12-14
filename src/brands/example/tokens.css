@@ -1,0 +1,38 @@
+/* Example brand: a test fixture that proves the app can be re-skinned. Never deployed.
+   Every role is a different colour family from Da Govorit's, and every contrast check passes. */
+:root {
+  --example-green: #1E6B3A;
+  --example-green-pressed: #14502A;
+  --example-green-soft: #E3F1E8;
+  --example-purple: #6B2FA0;
+  --example-teal: #0F5F5F;
+  --example-brown: #7A3E00;
+  --example-cream: #FFF4E5;
+  --example-0: #FFFFFF;
+  --example-50: #F7F5FB;
+  --example-100: #ECE8F4;
+  --example-200: #DDD7E8;
+  --example-400: #7A7388;
+  --example-600: #595168;
+  --example-900: #1A1626;
+
+  --brand-page: var(--example-50);
+  --brand-surface: var(--example-0);
+  --brand-surface-sunk: var(--example-100);
+  --brand-ink: var(--example-900);
+  --brand-muted: var(--example-600);
+  --brand-line: var(--example-200);
+  --brand-line-strong: var(--example-400);
+  --brand-primary: var(--example-green);
+  --brand-primary-pressed: var(--example-green-pressed);
+  --brand-primary-soft: var(--example-green-soft);
+  --brand-on-primary: var(--example-0);
+  --brand-accent: var(--example-purple);
+  --brand-stress: var(--example-purple);
+  --brand-success: var(--example-teal);
+  --brand-on-success: var(--example-0);
+  --brand-error: var(--example-brown);
+  --brand-error-soft: var(--example-cream);
+  --brand-focus: var(--example-green);
+  --brand-scrim: #1A162666;
+}

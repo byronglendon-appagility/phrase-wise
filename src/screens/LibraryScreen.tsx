@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import AudioControls from '../components/AudioControls';
+import ErrorNote from '../components/ErrorNote';
 import NoteEditor from '../components/NoteEditor';
 import PhraseCard from '../components/PhraseCard';
 import StatusPicker from '../components/StatusPicker';
@@ -53,7 +54,7 @@ export default function LibraryScreen({ uid, profile, library }: Props): ReactNo
             className={
               filter === f.value
                 ? 'min-h-11 rounded-lg bg-primary px-4 font-medium text-on-primary'
-                : 'min-h-11 rounded-lg border border-line px-4'
+                : 'min-h-11 rounded-lg border border-line-strong px-4'
             }
           >
             {f.label}
@@ -61,11 +62,7 @@ export default function LibraryScreen({ uid, profile, library }: Props): ReactNo
         ))}
       </div>
 
-      {error && (
-        <p role="alert" className="text-error">
-          {error}
-        </p>
-      )}
+      {error && <ErrorNote>{error}</ErrorNote>}
       {library.length === 0 && (
         <p className="text-muted">Nothing saved yet. Make a phrase and tap Save to keep it here.</p>
       )}

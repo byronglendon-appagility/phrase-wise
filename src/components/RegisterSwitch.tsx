@@ -15,7 +15,7 @@ export default function RegisterSwitch({ register, busy, onSwitch }: Props): Rea
       type="button"
       onClick={() => onSwitch(other)}
       disabled={busy}
-      className="min-h-11 rounded-lg border border-line px-4 text-sm disabled:opacity-60"
+      className="min-h-11 rounded-lg border border-line-strong px-4 text-sm disabled:opacity-60"
     >
       {busy ? 'Working...' : `Show the ${other} version`}
     </button>

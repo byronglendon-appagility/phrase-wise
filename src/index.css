@@ -1,24 +1,55 @@
 @import "tailwindcss";
 
-/* Design tokens. Every colour and font in the app comes from here (AGENTS.md Rule 5).
-   No hex value appears anywhere else. */
-@theme {
-  --color-primary: #2f5d8a;
-  --color-on-primary: #ffffff;
-  --color-page: #f7f6f2;
-  --color-surface: #ffffff;
-  --color-ink: #1f2328;
-  --color-muted: #6b7280;
-  --color-line: #e2e0d8;
-  --color-stress: #c2410c;
-  --color-error: #b3261e;
-  --color-success: #2e7d32;
+/* Fonts. Only Latin and Cyrillic are declared, on purpose. The Cyrillic range includes U+0301 (the
+   combining accent that marks Russian stress), so the accent and its vowel come from one file and the
+   accent sits over the vowel on every device. The package's own wght.css also declares a Vietnamese
+   subset that claims U+0301 and comes later, which would split them. Ranges are copied from that file. */
+@font-face {
+  font-family: 'Noto Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/noto-sans/files/noto-sans-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Noto Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
-  /* Roboto and Noto cover Cyrillic and the combining acute accent on Android. */
-  --font-sans: system-ui, Roboto, "Noto Sans", sans-serif;
-  /* Russian text leads with Roboto/Noto/Arial: system-ui on macOS places the combining acute
+/* Design tokens. Every colour in the app comes from the brand's tokens.css (src/brands/<brand>/),
+   loaded in main.tsx. This file only gives the roles their Tailwind names (AGENTS.md Rule 5),
+   so no colour value appears here. */
+@theme {
+  --color-page: var(--brand-page);
+  --color-surface: var(--brand-surface);
+  --color-surface-sunk: var(--brand-surface-sunk);
+  --color-ink: var(--brand-ink);
+  --color-muted: var(--brand-muted);
+  --color-line: var(--brand-line);
+  --color-line-strong: var(--brand-line-strong);
+  --color-primary: var(--brand-primary);
+  --color-primary-pressed: var(--brand-primary-pressed);
+  --color-primary-soft: var(--brand-primary-soft);
+  --color-on-primary: var(--brand-on-primary);
+  --color-accent: var(--brand-accent);
+  --color-stress: var(--brand-stress);
+  --color-success: var(--brand-success);
+  --color-on-success: var(--brand-on-success);
+  --color-error: var(--brand-error);
+  --color-error-soft: var(--brand-error-soft);
+  --color-focus: var(--brand-focus);
+  --color-scrim: var(--brand-scrim);
+
+  --font-sans: "Noto Sans Variable", system-ui, Roboto, sans-serif;
+  /* Russian text leads with the bundled font: system-ui on macOS places the combining acute
      accent beside the vowel instead of over it, which hides where the stress is. */
-  --font-cyrillic: Roboto, "Noto Sans", Arial, "Helvetica Neue", sans-serif;
+  --font-cyrillic: "Noto Sans Variable", Roboto, Arial, "Helvetica Neue", sans-serif;
 }
 
 body {
@@ -29,4 +60,11 @@ body {
 
 [lang="ru"] {
   font-family: var(--font-cyrillic);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
 }

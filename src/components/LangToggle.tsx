@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { LANG_NAMES } from '../lib/languages';
 import type { TargetLang } from '../types';
 
 interface Props {
@@ -7,8 +8,8 @@ interface Props {
 }
 
 const OPTIONS: { value: TargetLang; label: string }[] = [
-  { value: 'ru', label: 'Russian' },
-  { value: 'de', label: 'German' }
+  { value: 'ru', label: LANG_NAMES.ru },
+  { value: 'de', label: LANG_NAMES.de }
 ];
 
 export default function LangToggle({ value, onChange }: Props): ReactNode {
@@ -24,7 +25,7 @@ export default function LangToggle({ value, onChange }: Props): ReactNode {
           className={
             value === o.value
               ? 'min-h-11 flex-1 rounded-lg bg-primary px-4 font-medium text-on-primary'
-              : 'min-h-11 flex-1 rounded-lg border border-line px-4'
+              : 'min-h-11 flex-1 rounded-lg border border-line-strong px-4'
           }
         >
           {o.label}
