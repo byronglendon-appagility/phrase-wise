@@ -4,8 +4,8 @@ import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from 'vite
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import type { Brand } from './src/brands/types.ts';
-import { brandColour, brandDir, readBrand } from './scripts/lib/brand-tokens.ts';
+import type { BrandConfig } from './src/brands/types.ts';
+import { brandColour, brandDir, readBrandConfig } from './scripts/lib/brand-tokens.ts';
 
 /** Brand files served from the site root. Their names are fixed by the brand contract (scripts/lib/brand-tokens.ts). */
 const ROOT_FILES: readonly string[] = [
@@ -47,7 +47,7 @@ function brandAssets(dir: string): Plugin {
 }
 
 /** The page title, description, browser tint and icons come from the brand, not from index.html. */
-function brandHtml(brand: Brand, themeColor: string): Plugin {
+function brandHtml(brand: BrandConfig, themeColor: string): Plugin {
   return {
     name: 'brand-html',
     transformIndexHtml: (): HtmlTagDescriptor[] => [
@@ -65,7 +65,7 @@ export default defineConfig(({ mode }) => {
   // Which folder under src/brands/ to build with. Set VITE_BRAND to re-skin the whole app.
   const brandId = loadEnv(mode, process.cwd(), 'VITE_').VITE_BRAND || 'da-govorit';
   const dir = brandDir(brandId);
-  const brand = readBrand(brandId);
+  const brand = readBrandConfig(brandId);
   const primary = brandColour(brandId, 'primary');
 
   return {

@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { Brand } from '../../src/brands/types.ts';
+import type { BrandConfig } from '../../src/brands/types.ts';
 
 // Node only: shared by vite.config.ts and the tests. The app itself never imports this file.
 
 /** Every brand folder must contain exactly these files, under these names. */
 export const BRAND_FILES: readonly string[] = [
-  'brand.json',
+  'config.json',
   'tokens.css',
   'wordmark.svg',
   'favicon.svg',
@@ -52,8 +52,8 @@ export function brandDir(id: string): string {
 }
 
 /** The brand's text, with every key checked. */
-export function readBrand(id: string): Brand {
-  const file = `${brandDir(id)}brand.json`;
+export function readBrandConfig(id: string): BrandConfig {
+  const file = `${brandDir(id)}config.json`;
   const data: unknown = JSON.parse(readFileSync(file, 'utf8'));
   if (typeof data !== 'object' || data === null) throw new Error(`${file} must be a JSON object.`);
   const record = data as Record<string, unknown>;
@@ -62,7 +62,7 @@ export function readBrand(id: string): Brand {
     if (typeof value !== 'string' || value.trim() === '') throw new Error(`${file}: "${key}" must be a non-empty string.`);
     return value;
   };
-  const brand: Brand = {
+  const brand: BrandConfig = {
     appName: text('appName'),
     shortName: text('shortName'),
     tagline: text('tagline'),

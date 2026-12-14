@@ -82,8 +82,8 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `functions/src/scripts/pregenerate-starter.ts` | Builds the shared starter phrases and runs the round-trip check |
 | `functions/starter/starter-phrases.csv` | The starter list source (English only) |
 | `src/data/starter-phrases.json` | Generated from the CSV by the script |
-| `src/brands/<brand>/` | One folder per brand: `brand.json` (text), `tokens.css` (every colour), `wordmark.svg`, `favicon.svg`, three app icons, `apple-touch-icon.png`, `privacy.html`. `da-govorit` ships; `example` is a test fixture |
-| `src/brands/types.ts`, `src/lib/brand.ts` | The `Brand` type, and the `brand` object the app reads its name, tagline and wording from |
+| `src/brands/<brand>/` | One folder per brand: `config.json` (name, tagline and wording), `tokens.css` (every colour), `wordmark.svg`, `favicon.svg`, three app icons, `apple-touch-icon.png`, `privacy.html`. `da-govorit` ships; `example` is a test fixture |
+| `src/brands/types.ts`, `src/lib/brand.ts` | The `BrandConfig` type, and the `brand` object the app reads its name, tagline and wording from |
 | `src/index.css` | Maps the brand's `--brand-*` roles to Tailwind colour names (`@theme`), plus the font faces. No hex values |
 | `scripts/lib/brand-tokens.ts` | Node-only reader of a brand folder (text, roles, hex). Used by `vite.config.ts` and `tests/brand.test.ts` |
 | `scripts/brand/da-govorit-assets.py` | Rebuilds the Da Govorit wordmark, favicon and icons from `tokens.css` (see the brand's README) |
