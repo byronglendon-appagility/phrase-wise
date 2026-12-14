@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+// The brand's colour roles first, then the app CSS that maps them to Tailwind (see src/brands/).
+import '@brand/tokens.css';
 import './index.css';
 import { initBackStack } from './lib/backStack';
 

@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import ErrorNote from '../components/ErrorNote';
 import LangToggle from '../components/LangToggle';
 import PhraseResult, { type PhraseResultData } from '../components/PhraseResult';
 import starterData from '../data/starter-phrases.json';
@@ -150,7 +151,7 @@ export default function StarterScreen({ uid, profile, library }: Props): ReactNo
             className={
               level === l
                 ? 'min-h-11 rounded-lg bg-primary px-4 font-medium text-on-primary'
-                : 'min-h-11 rounded-lg border border-line px-4'
+                : 'min-h-11 rounded-lg border border-line-strong px-4'
             }
           >
             {l === 'all' ? 'All levels' : l}
@@ -185,23 +186,19 @@ export default function StarterScreen({ uid, profile, library }: Props): ReactNo
                           value={nameInput}
                           maxLength={40}
                           onChange={(e) => setNameInput(e.target.value)}
-                          className="w-full rounded-lg border border-line bg-surface p-3"
+                          className="w-full rounded-lg border border-line-strong bg-surface p-3"
                         />
                         <button
                           type="button"
                           onClick={() => void onSaveName(row)}
                           disabled={nameInput.trim() === '' || loadingId === row.id}
-                          className="min-h-11 rounded-lg bg-primary px-4 font-medium text-on-primary disabled:opacity-60"
+                          className="min-h-11 rounded-lg bg-primary px-4 font-medium text-on-primary disabled:bg-surface-sunk disabled:text-muted"
                         >
                           Make this phrase
                         </button>
                       </div>
                     )}
-                    {error && (
-                      <p role="alert" className="text-error">
-                        {error}
-                      </p>
-                    )}
+                    {error && <ErrorNote>{error}</ErrorNote>}
                     {result && (
                       <PhraseResult
                         uid={uid}

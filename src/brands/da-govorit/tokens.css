@@ -1,0 +1,42 @@
+/* Da Govorit brand tokens. Colour values live only in a brand's tokens.css and its image files
+   (AGENTS.md Rule 5, PROJECT.md → Design system). The app reads the --brand-* roles below, which
+   src/index.css maps to Tailwind's --color-* names. */
+:root {
+  /* Primitives */
+  --flag-blue: #0039A6;
+  --flag-blue-pressed: #002B80;
+  --flag-blue-soft: #E7EDF8;
+  --flag-red: #D52B1E; /* wordmark only */
+  --stress-red: #C62A1D; /* flag red deepened slightly to keep AA on every surface */
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F6F7F9;
+  --neutral-100: #EDF0F5;
+  --neutral-200: #DCE1E8;
+  --neutral-400: #7F8899;
+  --neutral-600: #5A6273;
+  --neutral-900: #161B26;
+  --green-700: #1B6B3A;
+  --amber-800: #8F3A00;
+  --amber-50: #FDF3E7;
+
+  /* Roles: the only names the app reads. */
+  --brand-page: var(--neutral-50);
+  --brand-surface: var(--neutral-0);
+  --brand-surface-sunk: var(--neutral-100);
+  --brand-ink: var(--neutral-900);
+  --brand-muted: var(--neutral-600);
+  --brand-line: var(--neutral-200); /* dividers and card borders (decorative) */
+  --brand-line-strong: var(--neutral-400); /* input and control outlines (3 : 1) */
+  --brand-primary: var(--flag-blue);
+  --brand-primary-pressed: var(--flag-blue-pressed);
+  --brand-primary-soft: var(--flag-blue-soft);
+  --brand-on-primary: var(--neutral-0);
+  --brand-accent: var(--flag-red);
+  --brand-stress: var(--stress-red);
+  --brand-success: var(--green-700);
+  --brand-on-success: var(--neutral-0);
+  --brand-error: var(--amber-800);
+  --brand-error-soft: var(--amber-50);
+  --brand-focus: var(--flag-blue);
+  --brand-scrim: #161B2666;
+}

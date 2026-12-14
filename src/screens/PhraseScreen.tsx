@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react';
+import ErrorNote from '../components/ErrorNote';
 import LangToggle from '../components/LangToggle';
 import PhraseResult, { type PhraseResultData } from '../components/PhraseResult';
 import { requestPhrase } from '../lib/api';
+import { LANG_NAMES } from '../lib/languages';
 import { describeApiError } from '../lib/messages';
 import type { PhraseResponse, Profile, Register, SavedPhrase, TargetLang } from '../types';
 
@@ -58,7 +60,7 @@ export default function PhraseScreen({ uid, profile, library }: Props): ReactNod
           rows={3}
           onChange={(e) => setText(e.target.value)}
           placeholder="Type something in English, for example: Where is the pharmacy?"
-          className="w-full rounded-lg border border-line bg-surface p-3"
+          className="w-full rounded-lg border border-line-strong bg-surface p-3"
         />
         <div className="flex justify-between text-sm">
           <span className="text-muted">Please do not type personal details.</span>
@@ -72,16 +74,12 @@ export default function PhraseScreen({ uid, profile, library }: Props): ReactNod
         type="button"
         onClick={() => void generate(trimmed, profile.defaultRegister, false)}
         disabled={loading || trimmed.length === 0 || tooLong}
-        className="min-h-12 w-full rounded-lg bg-primary px-4 font-medium text-on-primary disabled:opacity-60"
+        className="min-h-12 w-full rounded-lg bg-primary px-4 font-medium text-on-primary disabled:bg-surface-sunk disabled:text-muted"
       >
-        {loading ? 'Working...' : 'Go'}
+        {loading ? 'Working...' : `Translate to ${LANG_NAMES[lang]}`}
       </button>
 
-      {error && (
-        <p role="alert" className="text-error">
-          {error}
-        </p>
-      )}
+      {error && <ErrorNote>{error}</ErrorNote>}
 
       {result && (
         <PhraseResult

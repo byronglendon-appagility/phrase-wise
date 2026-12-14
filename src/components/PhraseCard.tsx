@@ -17,6 +17,8 @@ interface Props {
   content: CardContent;
   show: Profile['show'];
   note?: string;
+  /** Show the machine-translation notice. Only on a freshly made result, not on saved cards. */
+  disclaimer?: boolean;
   children?: ReactNode;
 }
 
@@ -49,7 +51,7 @@ function withCapitals(text: string): ReactNode[] {
   );
 }
 
-export default function PhraseCard({ content, show, note, children }: Props): ReactNode {
+export default function PhraseCard({ content, show, note, disclaimer = false, children }: Props): ReactNode {
   // Per-card toggles start from the profile defaults and do not change them.
   const [showTranslation, setShowTranslation] = useState(
     content.targetLang === 'de' || show.cyrillic
@@ -87,7 +89,7 @@ export default function PhraseCard({ content, show, note, children }: Props): Re
         ))}
       </div>
 
-      {note && <p className="rounded-lg bg-page p-3 text-sm">{note}</p>}
+      {note && <p className="rounded-lg bg-surface-sunk p-3 text-sm">{note}</p>}
 
       {children}
 
@@ -107,7 +109,7 @@ export default function PhraseCard({ content, show, note, children }: Props): Re
         </button>
       </div>
 
-      <p className="text-xs text-muted">Machine-generated translation. Check important phrases.</p>
+      {disclaimer && <p className="text-xs text-muted">Machine-generated translation. Check important phrases.</p>}
     </article>
   );
 }
