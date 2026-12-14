@@ -1,7 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import AudioControls from '../components/AudioControls';
 import PhraseCard from '../components/PhraseCard';
 import { playClip, stopClip } from '../lib/audio';
+import { dropLayer, pushLayer } from '../lib/backStack';
 import { recordReview } from '../lib/reviews';
 import type { Profile, ReviewResult, SavedPhrase } from '../types';
 
@@ -41,6 +42,17 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
   const [audioFailed, setAudioFailed] = useState(false);
   const [gotIt, setGotIt] = useState(0);
   const [notYet, setNotYet] = useState(0);
+  // The back-stack layer for a running session, so Back ends the session instead of leaving the app.
+  const sessionLayer = useRef<number | null>(null);
+
+  // Switching to another tab unmounts this screen and loses the session, so its history entry must
+  // go too. dropLayer ignores an id that was already dropped with a layer below it.
+  useEffect(
+    () => () => {
+      if (sessionLayer.current !== null) dropLayer(sessionLayer.current);
+    },
+    []
+  );
 
   const practising = library.filter((s) => s.status === 'practising');
   const current = queue?.[index];
@@ -86,11 +98,21 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
     setRevealed(false);
     setGotIt(0);
     setNotYet(0);
+    // "Go again" calls this while the session layer already exists, so only push the first time.
+    if (sessionLayer.current === null) sessionLayer.current = pushLayer(endSession);
   }
 
-  function stopSession(): void {
+  /** What Back does: leave the session and show the start screen. */
+  function endSession(): void {
     stopClip();
     setQueue(null);
+    sessionLayer.current = null;
+  }
+
+  /** Stop practising / Finish: also take the session's history entry, so Back does not land on a screen that is gone. */
+  function stopSession(): void {
+    if (sessionLayer.current !== null) dropLayer(sessionLayer.current);
+    endSession();
   }
 
   function answer(result: ReviewResult): void {
