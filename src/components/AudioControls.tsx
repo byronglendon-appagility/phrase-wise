@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { playClip, stopClip } from '../lib/audio';
+import { WarningIcon } from './icons';
 
 interface Props {
   audioPath: string;
@@ -13,6 +14,8 @@ type Playing = 'normal' | 'slow' | null;
 export default function AudioControls({ audioPath, slowRate, autoPlayToken }: Props): ReactNode {
   const [playing, setPlaying] = useState<Playing>(null);
   const [failed, setFailed] = useState(false);
+  // So a failed clip can be retried at the speed that was asked for.
+  const [lastKind, setLastKind] = useState<'normal' | 'slow'>('normal');
   const mounted = useRef(true);
   // Only the newest tap may reset the buttons: an older clip that was replaced finishes quietly.
   const latest = useRef(0);
@@ -28,6 +31,7 @@ export default function AudioControls({ audioPath, slowRate, autoPlayToken }: Pr
   async function play(kind: 'normal' | 'slow'): Promise<void> {
     const mine = ++latest.current;
     setFailed(false);
+    setLastKind(kind);
     setPlaying(kind);
     try {
       await playClip(audioPath, kind === 'slow' ? slowRate : 1);
@@ -64,7 +68,16 @@ export default function AudioControls({ audioPath, slowRate, autoPlayToken }: Pr
           {playing === 'slow' ? 'Playing...' : `Slow (${slowRate.toFixed(2)}x)`}
         </button>
       </div>
-      {failed && <p className="text-sm text-error">The audio could not be played. Check your connection and try again.</p>}
+      {failed && (
+        <button
+          type="button"
+          onClick={() => void play(lastKind)}
+          className="flex min-h-11 w-full items-start gap-2 rounded-lg bg-error-soft p-3 text-left text-error"
+        >
+          <WarningIcon />
+          <span>Couldn't play that. Tap to retry.</span>
+        </button>
+      )}
     </div>
   );
 }

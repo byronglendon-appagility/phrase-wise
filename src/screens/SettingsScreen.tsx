@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import BrandWordmark from '../components/BrandWordmark';
+import ErrorNote from '../components/ErrorNote';
 import LangToggle from '../components/LangToggle';
+import { brand } from '../lib/brand';
 import { signOutUser } from '../lib/firebase';
 import { profileValues, updateProfile, type ProfileValues } from '../lib/profile';
 import type { Profile, Register } from '../types';
@@ -38,11 +41,7 @@ export default function SettingsScreen({ uid, profile }: Props): ReactNode {
       <p role="status" className="min-h-5 text-sm text-success">
         {saved ? 'Saved' : ''}
       </p>
-      {failed && (
-        <p role="alert" className="text-error">
-          That did not save. Please try again.
-        </p>
-      )}
+      {failed && <ErrorNote>That did not save. Please try again.</ErrorNote>}
 
       <div className="space-y-2">
         <label htmlFor="learner-name" className="block font-medium">
@@ -58,7 +57,7 @@ export default function SettingsScreen({ uid, profile }: Props): ReactNode {
             const trimmed = name.trim();
             if (trimmed !== profile.learnerName) void save({ ...current, learnerName: trimmed });
           }}
-          className="w-full rounded-lg border border-line bg-surface p-3"
+          className="w-full rounded-lg border border-line-strong bg-surface p-3"
         />
       </div>
 
@@ -81,7 +80,7 @@ export default function SettingsScreen({ uid, profile }: Props): ReactNode {
               className={
                 profile.defaultRegister === r
                   ? 'min-h-11 flex-1 rounded-lg bg-primary px-4 font-medium capitalize text-on-primary'
-                  : 'min-h-11 flex-1 rounded-lg border border-line px-4 capitalize'
+                  : 'min-h-11 flex-1 rounded-lg border border-line-strong px-4 capitalize'
               }
             >
               {r}
@@ -133,6 +132,15 @@ export default function SettingsScreen({ uid, profile }: Props): ReactNode {
       <button type="button" onClick={() => void signOutUser()} className="min-h-11 text-primary underline">
         Sign out
       </button>
+
+      <div className="space-y-2 border-t border-line pt-6">
+        <BrandWordmark className="h-12 w-auto" />
+        <p className="text-sm text-muted">{brand.tagline}</p>
+        <p className="text-sm text-muted">Translations and audio are machine-generated. Check important phrases.</p>
+        <a href="/privacy.html" target="_blank" rel="noopener" className="inline-block min-h-11 py-2 text-sm text-primary underline">
+          Privacy
+        </a>
+      </div>
     </section>
   );
 }

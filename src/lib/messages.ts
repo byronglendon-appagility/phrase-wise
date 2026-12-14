@@ -1,4 +1,5 @@
 import { ApiRequestError } from './api';
+import { brand } from './brand';
 
 /** Plain-English text for each way a phrase request can fail. */
 export function describeApiError(err: unknown): string {
@@ -13,7 +14,7 @@ export function describeApiError(err: unknown): string {
       return 'Only approved accounts can create new phrases. You can still use the starter list and your saved phrases.';
     case 'cap':
       return err.detail.capScope === 'global'
-        ? 'Da Govorit has reached its daily limit of new phrases for everyone. It resets at midnight New Zealand time. Phrases already made still work.'
+        ? `${brand.appName} has reached its daily limit of new phrases for everyone. It resets at midnight New Zealand time. Phrases already made still work.`
         : 'You have reached your daily limit of new phrases. It resets at midnight New Zealand time. Phrases already made still work.';
     case 'generation_failed':
       return 'That phrase could not be made this time. Nothing was counted. Please try again.';

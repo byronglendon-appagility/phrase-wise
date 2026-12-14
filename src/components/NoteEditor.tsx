@@ -35,7 +35,7 @@ export default function NoteEditor({ note, onSave }: Props): ReactNode {
           setValue(e.target.value);
           setState('idle');
         }}
-        className="w-full rounded-lg border border-line bg-surface p-3"
+        className="w-full rounded-lg border border-line-strong bg-surface p-3"
       />
       <div className="flex items-center gap-3">
         <button

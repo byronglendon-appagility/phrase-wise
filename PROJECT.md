@@ -39,7 +39,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 
 | Layer | Technology | Notes |
 |-------|-----------|-------|
-| Frontend | React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 | Small app, so React + Vite rather than Angular. Installable PWA through `vite-plugin-pwa` (approved 2026-12-06). No router, no state library, no UI kit. |
+| Frontend | React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 | Small app, so React + Vite rather than Angular. Installable PWA through `vite-plugin-pwa` (approved 2026-12-06). Text is set in Noto Sans Variable through `@fontsource-variable/noto-sans`, Latin and Cyrillic only (approved 2026-12-14). No router, no state library, no UI kit. |
 | Backend | Firebase Cloud Functions (2nd gen, Node 22, TypeScript) | One Express app mounted at `/api/**`, running as the service account `phrase-api@phrase-wise.iam.gserviceaccount.com`. All AI calls live here. |
 | Database | Firebase Firestore (single database, Pattern A) | Shared starter phrases, each user's private phrases, library, reviews and settings. |
 | Auth | Firebase Auth, **Google sign-in** | Anyone with a Google account can sign in. Generating phrases is limited to an allow-list, checked in the function. |
@@ -82,12 +82,15 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `functions/src/scripts/pregenerate-starter.ts` | Builds the shared starter phrases and runs the round-trip check |
 | `functions/starter/starter-phrases.csv` | The starter list source (English only) |
 | `src/data/starter-phrases.json` | Generated from the CSV by the script |
-| `src/index.css` | Design tokens (Tailwind v4 `@theme`) |
+| `src/brands/<brand>/` | One folder per brand: `brand.json` (text), `tokens.css` (every colour), `wordmark.svg`, `favicon.svg`, three app icons, `apple-touch-icon.png`, `privacy.html`. `da-govorit` ships; `example` is a test fixture |
+| `src/brands/types.ts`, `src/lib/brand.ts` | The `Brand` type, and the `brand` object the app reads its name, tagline and wording from |
+| `src/index.css` | Maps the brand's `--brand-*` roles to Tailwind colour names (`@theme`), plus the font faces. No hex values |
+| `scripts/lib/brand-tokens.ts` | Node-only reader of a brand folder (text, roles, hex). Used by `vite.config.ts` and `tests/brand.test.ts` |
+| `scripts/brand/da-govorit-assets.py` | Rebuilds the Da Govorit wordmark, favicon and icons from `tokens.css` (see the brand's README) |
 | `firestore.rules` / `storage.rules` | Security rules |
 | `storage-cors.json` | CORS setting for the Storage bucket. Applied by hand: `gcloud storage buckets update gs://phrase-wise.firebasestorage.app --cors-file=storage-cors.json --project=phrase-wise` |
-| `vite.config.ts` | Vite and PWA setup. The manifest and browser theme colours are read from `src/index.css`, so no hex lives here |
-| `public/icon-*.png` | App icons for install (192, 512 and a maskable 512) |
-| `public/privacy.html` | The privacy policy page, served at `/privacy.html` and linked from the sign-in screen. Contact: support@appagility.ai |
+| `vite.config.ts` | Vite and PWA setup. Picks the brand from `VITE_BRAND`, serves and emits its icons and `privacy.html`, and writes the title, manifest and theme colours from it |
+| `src/brands/da-govorit/privacy.html` | The privacy policy page, served at `/privacy.html` and linked from the sign-in screen and Settings. Contact: support@appagility.ai |
 | `redirect/index.html` | Fallback page for the old `phrase-wise` Hosting site, which redirects everything to `da-govorit.web.app` |
 | `src/lib/audio.ts` | Playback, plus the offline clip store (Cache Storage `phrasewise-audio-v1`, entries at `/__audio/<audioPath>`) |
 | `src/components/Banners.tsx` | Offline notice, and the "new version ready" prompt that also registers the service worker |
@@ -110,17 +113,26 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 
 ## Design system
 
-**Token file:** `src/index.css`, using Tailwind v4 `@theme` tokens.
+**The app is brand-neutral.** Everything that makes it Da Govorit lives in one folder, `src/brands/da-govorit/`, chosen at build time by `VITE_BRAND` (default `da-govorit`). To re-skin or rebrand, add a folder with the same nine files and build with `VITE_BRAND=<folder>`. `src/brands/example/` proves this and is built by `npm run test:brand`.
 
-**[TBD]:** the palette and fonts are chosen in the first UI feature. Readability matters most. Translations may be in non-Latin scripts, so the font stack must render them well (e.g. a Noto fallback).
+**Rule 5 in practice:** a hex colour may appear only inside `src/brands/**`. Components use the role classes below. `tests/brand.test.ts` fails if a hex or the product name appears elsewhere in `src/`.
 
-| Token class | Hex | Usage |
-|-------------|-----|-------|
-| [TBD] | [TBD] | Primary actions (play) |
-| [TBD] | [TBD] | Page background |
-| [TBD] | [TBD] | Primary text |
-| [TBD] | [TBD] | Destructive actions / errors |
-| [TBD] | [TBD] | Success states |
+**Token file:** `src/brands/<brand>/tokens.css` defines `--brand-<role>` for every role. `src/index.css` maps each one to a Tailwind colour (`--color-<role>`), so classes such as `bg-primary` and `text-muted` work.
+
+| Role class | Usage |
+|------------|-------|
+| `bg-page`, `bg-surface`, `bg-surface-sunk` | Page background, cards and inputs, recessed areas and disabled buttons |
+| `text-ink`, `text-muted` | Body text, secondary text |
+| `border-line`, `border-line-strong` | Dividers and card borders, and control outlines (3 : 1 contrast) |
+| `bg-primary`, `bg-primary-pressed`, `bg-primary-soft`, `text-on-primary` | Main actions, their pressed and tinted states, and text on them |
+| `text-stress` | Stress marks in Russian only. **Red means stress and nothing else** |
+| `bg-success`, `text-on-success` | Success actions and states |
+| `text-error`, `bg-error-soft` | Errors. Amber with a warning icon (`ErrorNote`), never red |
+| `--color-focus`, `--color-scrim`, `--color-accent` | Focus ring, overlay, brand accent (the wordmark) |
+
+**Contrast:** `npm run test:brand` checks every brand's pairs against WCAG AA (4.5 : 1 for text, 3 : 1 for control outlines).
+
+**Fonts:** Noto Sans Variable, Latin and Cyrillic faces declared in `src/index.css`. Do not import the package's `wght.css`: it declares eight subsets (about 440 KB) and its Vietnamese subset would split the Russian stress accent from its vowel. Wordmark and icons are outlined paths (Golos Text), so no brand font is shipped.
 
 ---
 
@@ -182,10 +194,11 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 
 ## Environment variables
 
-**Client-visible prefix:** `VITE_` (Firebase web config lives in `firebase-applet-config.json`, not env vars). There are no client variables in v1.
+**Client-visible prefix:** `VITE_` (Firebase web config lives in `firebase-applet-config.json`, not env vars). The only client variable is `VITE_BRAND`, read at build time.
 
 | Variable | Client or server | Purpose |
 |----------|-----------------|---------|
+| `VITE_BRAND` | Client-visible, build time | Folder under `src/brands/` to build. Default `da-govorit`. Not set on the hosting platform for production |
 | `ALLOWED_EMAILS` | Server (`defineString` param, `functions/.env.phrase-wise`, gitignored) | Comma-separated Google accounts allowed to generate phrases |
 | `ALLOWED_DOMAINS` | Server (same file) | Comma-separated domains allowed to generate phrases |
 

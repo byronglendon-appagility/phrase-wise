@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import AudioControls from '../components/AudioControls';
+import ErrorNote from '../components/ErrorNote';
 import PhraseCard from '../components/PhraseCard';
 import { playClip, stopClip } from '../lib/audio';
 import { dropLayer, pushLayer } from '../lib/backStack';
@@ -155,7 +156,7 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
                   className={
                     mode === value
                       ? 'w-full rounded-xl border-2 border-primary bg-surface p-4 text-left'
-                      : 'w-full rounded-xl border border-line bg-surface p-4 text-left'
+                      : 'w-full rounded-xl border border-line-strong bg-surface p-4 text-left'
                   }
                 >
                   <span className="block font-medium">{label}</span>
@@ -187,7 +188,7 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
           <button type="button" onClick={start} className="min-h-12 flex-1 rounded-lg bg-primary px-4 font-medium text-on-primary">
             Go again
           </button>
-          <button type="button" onClick={stopSession} className="min-h-12 flex-1 rounded-lg border border-line px-4">
+          <button type="button" onClick={stopSession} className="min-h-12 flex-1 rounded-lg border border-line-strong px-4">
             Finish
           </button>
         </div>
@@ -239,20 +240,20 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
               slowRate={profile.slowRate}
               autoPlayToken={mode === 'flashcard' ? index + 1 : undefined}
             />
-            {audioFailed && <p className="text-sm text-error">The audio could not be played.</p>}
+            {audioFailed && <ErrorNote>The audio could not be played.</ErrorNote>}
           </PhraseCard>
           <div className="flex gap-3">
             <button
               type="button"
               onClick={() => answer('not_yet')}
-              className="min-h-12 flex-1 rounded-lg border border-line px-4 font-medium"
+              className="min-h-12 flex-1 rounded-lg border border-line-strong px-4 font-medium"
             >
               Not yet
             </button>
             <button
               type="button"
               onClick={() => answer('got_it')}
-              className="min-h-12 flex-1 rounded-lg bg-success px-4 font-medium text-on-primary"
+              className="min-h-12 flex-1 rounded-lg bg-success px-4 font-medium text-on-success"
             >
               Got it
             </button>

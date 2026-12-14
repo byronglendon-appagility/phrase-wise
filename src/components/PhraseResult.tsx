@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { savePhrase } from '../lib/library';
 import type { PhraseData, Profile, Register, SavedPhrase, Scope } from '../types';
 import AudioControls from './AudioControls';
+import ErrorNote from './ErrorNote';
 import PhraseCard from './PhraseCard';
 import RegisterSwitch from './RegisterSwitch';
 
@@ -47,7 +48,7 @@ export default function PhraseResult({
   }
 
   return (
-    <PhraseCard key={result.cacheKey} content={result.phrase} show={profile.show} note={saved?.note}>
+    <PhraseCard key={result.cacheKey} content={result.phrase} show={profile.show} note={saved?.note} disclaimer>
       <AudioControls
         audioPath={result.phrase.audioPath}
         slowRate={profile.slowRate}
@@ -64,7 +65,7 @@ export default function PhraseResult({
           {saved ? 'Saved' : saving ? 'Saving...' : 'Save'}
         </button>
       </div>
-      {saveFailed && <p className="text-sm text-error">Could not save. Please try again.</p>}
+      {saveFailed && <ErrorNote>Could not save. Please try again.</ErrorNote>}
     </PhraseCard>
   );
 }
