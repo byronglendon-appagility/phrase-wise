@@ -1,8 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
 import Banners from './components/Banners';
 import TabBar, { type Tab } from './components/TabBar';
 import { cacheMissingClips } from './lib/audio';
+import { dropLayer, pushLayer } from './lib/backStack';
 import { initAuth } from './lib/firebase';
 import { watchLibrary } from './lib/library';
 import { watchProfile } from './lib/profile';
@@ -41,6 +42,34 @@ function Signed({ uid }: { uid: string }): ReactNode {
   const [tab, setTab] = useState<Tab>('phrase');
   const [profile, setProfile] = useState<Profile | null>(null);
   const [library, setLibrary] = useState<SavedPhrase[]>([]);
+  // The back-stack layer for "off the Phrase tab". Phrase is the root, so Back from any other tab goes there.
+  const tabLayer = useRef<number | null>(null);
+
+  // Signing out unmounts this component; take its history entry with it. The ref is still null on
+  // StrictMode's simulated unmount, so that pass does nothing.
+  useEffect(
+    () => () => {
+      if (tabLayer.current !== null) dropLayer(tabLayer.current);
+    },
+    []
+  );
+
+  function changeTab(next: Tab): void {
+    if (next === 'phrase') {
+      if (tabLayer.current !== null) {
+        dropLayer(tabLayer.current); // also drops a practice session layer sitting above it
+        tabLayer.current = null;
+      }
+    } else if (tabLayer.current === null) {
+      // Only the first step away from Phrase adds a history entry, so hopping between other
+      // tabs does not make Back retrace every one of them.
+      tabLayer.current = pushLayer(() => {
+        tabLayer.current = null;
+        setTab('phrase');
+      });
+    }
+    setTab(next);
+  }
 
   useEffect(() => watchProfile(uid, setProfile), [uid]);
   useEffect(
@@ -70,7 +99,7 @@ function Signed({ uid }: { uid: string }): ReactNode {
         {tab === 'practice' && <PracticeScreen uid={uid} profile={profile} library={library} />}
         {tab === 'settings' && <SettingsScreen uid={uid} profile={profile} />}
       </main>
-      <TabBar active={tab} onChange={setTab} />
+      <TabBar active={tab} onChange={changeTab} />
     </>
   );
 }
