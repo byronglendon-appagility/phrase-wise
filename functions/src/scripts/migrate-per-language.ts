@@ -148,8 +148,10 @@ async function main(): Promise<void> {
     verify.push({ uid: userRef.id, refs });
   }
 
-  await Promise.all(pending);
+  // close() flushes. BulkWriter only sends a batch by itself once it holds 20 operations, so waiting
+  // on `pending` first would hang (and Node would exit silently) whenever the last batch is smaller.
   await writer.close();
+  await Promise.all(pending);
 
   if (apply) {
     for (const v of verify) {
