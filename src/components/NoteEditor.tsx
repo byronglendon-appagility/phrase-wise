@@ -7,18 +7,30 @@ interface Props {
 
 const MAX_NOTE = 1000;
 
+/** An "Add a note" button that opens the box. The note saves when you leave the box. */
 export default function NoteEditor({ note, onSave }: Props): ReactNode {
+  const [open, setOpen] = useState(note !== '');
   const [value, setValue] = useState(note);
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
 
   async function save(): Promise<void> {
+    const next = value.trim();
+    if (next === note) return;
     setState('saving');
     try {
-      await onSave(value.trim());
+      await onSave(next);
       setState('saved');
     } catch {
       setState('failed');
     }
+  }
+
+  if (!open) {
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="min-h-11 text-sm text-primary underline">
+        Add a note
+      </button>
+    );
   }
 
   return (
@@ -31,24 +43,19 @@ export default function NoteEditor({ note, onSave }: Props): ReactNode {
         value={value}
         maxLength={MAX_NOTE}
         rows={3}
+        autoFocus={note === ''}
         onChange={(e) => {
           setValue(e.target.value);
           setState('idle');
         }}
+        onBlur={() => void save()}
         className="w-full rounded-lg border border-line-strong bg-surface p-3"
       />
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => void save()}
-          disabled={state === 'saving' || value.trim() === note}
-          className="min-h-11 rounded-lg border border-primary px-4 text-primary disabled:opacity-60"
-        >
-          Save note
-        </button>
-        {state === 'saved' && <span className="text-sm text-success">Saved</span>}
-        {state === 'failed' && <span className="text-sm text-error">Could not save. Try again.</span>}
-      </div>
+      <p role="status" className="min-h-5 text-sm">
+        {state === 'saving' && <span className="text-muted">Saving...</span>}
+        {state === 'saved' && <span className="text-success">Saved</span>}
+        {state === 'failed' && <span className="text-error">Could not save. Try again.</span>}
+      </p>
     </div>
   );
 }

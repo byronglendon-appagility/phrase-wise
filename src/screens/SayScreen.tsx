@@ -1,23 +1,26 @@
 import { useState, type ReactNode } from 'react';
 import ErrorNote from '../components/ErrorNote';
-import LangToggle from '../components/LangToggle';
 import PhraseResult, { type PhraseResultData } from '../components/PhraseResult';
+import StarterList from '../components/StarterList';
 import { requestPhrase } from '../lib/api';
-import { LANG_NAMES } from '../lib/languages';
+import { languageName } from '../lib/languages';
 import { describeApiError } from '../lib/messages';
-import type { PhraseResponse, Profile, Register, SavedPhrase, TargetLang } from '../types';
+import type { LangSettings, PhraseResponse, Profile, Register, SavedPhrase, TargetLang } from '../types';
 
 const MAX_CHARS = 200;
 
 interface Props {
   uid: string;
+  /** The active language. The shell remounts this screen when it changes, so nothing here carries over. */
+  lang: TargetLang;
   profile: Profile;
+  settings: LangSettings;
   library: SavedPhrase[];
 }
 
-export default function PhraseScreen({ uid, profile, library }: Props): ReactNode {
+/** Say: type an English phrase and get it in the active language, with the starter phrases underneath. */
+export default function SayScreen({ uid, lang, profile, settings, library }: Props): ReactNode {
   const [text, setText] = useState('');
-  const [lang, setLang] = useState<TargetLang>(profile.defaultTargetLang);
   const [loading, setLoading] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [error, setError] = useState('');
@@ -49,7 +52,6 @@ export default function PhraseScreen({ uid, profile, library }: Props): ReactNod
   return (
     <section className="space-y-4">
       <h1 className="text-2xl font-semibold">New phrase</h1>
-      <LangToggle value={lang} onChange={setLang} />
       <div className="space-y-1">
         <label htmlFor="phrase-text" className="sr-only">
           English phrase
@@ -72,11 +74,11 @@ export default function PhraseScreen({ uid, profile, library }: Props): ReactNod
       </div>
       <button
         type="button"
-        onClick={() => void generate(trimmed, profile.defaultRegister, false)}
+        onClick={() => void generate(trimmed, settings.register, false)}
         disabled={loading || trimmed.length === 0 || tooLong}
         className="min-h-12 w-full rounded-lg bg-primary px-4 font-medium text-on-primary disabled:bg-surface-sunk disabled:text-muted"
       >
-        {loading ? 'Working...' : `Translate to ${LANG_NAMES[lang]}`}
+        {loading ? 'Working...' : `Translate to ${languageName(lang)}`}
       </button>
 
       {error && <ErrorNote>{error}</ErrorNote>}
@@ -85,12 +87,16 @@ export default function PhraseScreen({ uid, profile, library }: Props): ReactNod
         <PhraseResult
           uid={uid}
           result={result}
-          profile={profile}
+          slowRate={profile.slowRate}
+          display={settings.display}
           saved={library.find((s) => s.cacheKey === result.cacheKey)}
           switching={switching}
           onSwitchRegister={(r) => void generate(result.phrase.sourceText, r, true)}
         />
       )}
+
+      {/* With nothing typed the starter list is the page; with a result it sits below it. */}
+      <StarterList uid={uid} lang={lang} profile={profile} display={settings.display} library={library} />
     </section>
   );
 }

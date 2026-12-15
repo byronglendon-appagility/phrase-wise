@@ -1,32 +1,50 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import BrandWordmark from '../components/BrandWordmark';
 import ErrorNote from '../components/ErrorNote';
-import LangToggle from '../components/LangToggle';
+import { BackIcon } from '../components/icons';
 import { brand } from '../lib/brand';
 import { signOutUser } from '../lib/firebase';
+import { LANGUAGES } from '../lib/languages';
+import { updateLangSettings } from '../lib/langs';
 import { profileValues, updateProfile, type ProfileValues } from '../lib/profile';
-import type { Profile, Register } from '../types';
+import type { DisplaySettings, LangSettings, Profile, Register, TargetLang } from '../types';
 
 interface Props {
   uid: string;
   profile: Profile;
+  /** The active language and its settings. The first group below belongs to it. */
+  lang: TargetLang;
+  settings: LangSettings;
+  onBack: () => void;
 }
 
-export default function SettingsScreen({ uid, profile }: Props): ReactNode {
+/** What a card can show by default, in this language's own terms. Rows that do not apply to the language are left out. */
+function displayRows(lang: TargetLang): { field: keyof DisplaySettings; label: string }[] {
+  const info = LANGUAGES[lang];
+  const rows: { field: keyof DisplaySettings; label: string }[] = [];
+  if (info.hasNativeScript) rows.push({ field: 'nativeScript', label: info.nativeScriptLabel });
+  if (info.hasRomanisation) rows.push({ field: 'romanisation', label: info.romanisationLabel });
+  rows.push({ field: 'pronunciation', label: 'Pronunciation help' });
+  return rows;
+}
+
+export default function SettingsScreen({ uid, profile, lang, settings, onBack }: Props): ReactNode {
   const [name, setName] = useState(profile.learnerName);
   const [rate, setRate] = useState(profile.slowRate);
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState(false);
   const savedTimer = useRef<number | undefined>(undefined);
   const current = profileValues(profile);
+  const info = LANGUAGES[lang];
 
   useEffect(() => () => window.clearTimeout(savedTimer.current), []);
 
-  async function save(next: ProfileValues): Promise<void> {
+  /** Run a write and show "Saved" or the failure note. */
+  async function run(write: () => Promise<void>): Promise<void> {
     setFailed(false);
     setSaved(false);
     try {
-      await updateProfile(uid, next);
+      await write();
       setSaved(true);
       window.clearTimeout(savedTimer.current);
       savedTimer.current = window.setTimeout(() => setSaved(false), 2000);
@@ -35,103 +53,111 @@ export default function SettingsScreen({ uid, profile }: Props): ReactNode {
     }
   }
 
+  const saveProfile = (next: ProfileValues): Promise<void> => run(() => updateProfile(uid, next));
+  const saveLang = (patch: Partial<Pick<LangSettings, 'register' | 'display'>>): Promise<void> =>
+    run(() => updateLangSettings(uid, lang, settings, patch));
+
   return (
     <section className="space-y-6">
-      <h1 className="text-2xl font-semibold">Settings</h1>
+      <div className="flex items-center gap-1">
+        <button type="button" onClick={onBack} aria-label="Back" className="-ml-2 flex size-11 items-center justify-center rounded-lg">
+          <BackIcon />
+        </button>
+        <h1 className="text-2xl font-semibold">Settings</h1>
+      </div>
       <p role="status" className="min-h-5 text-sm text-success">
         {saved ? 'Saved' : ''}
       </p>
       {failed && <ErrorNote>That did not save. Please try again.</ErrorNote>}
 
-      <div className="space-y-2">
-        <label htmlFor="learner-name" className="block font-medium">
-          Your name
-        </label>
-        <p className="text-sm text-muted">Used for the "My name is..." starter phrase.</p>
-        <input
-          id="learner-name"
-          value={name}
-          maxLength={40}
-          onChange={(e) => setName(e.target.value)}
-          onBlur={() => {
-            const trimmed = name.trim();
-            if (trimmed !== profile.learnerName) void save({ ...current, learnerName: trimmed });
-          }}
-          className="w-full rounded-lg border border-line-strong bg-surface p-3"
-        />
-      </div>
+      <div className="space-y-6">
+        <h2 className="text-lg font-semibold">{info.englishName} settings</h2>
 
-      <div className="space-y-2">
-        <span className="block font-medium">Default language</span>
-        <LangToggle value={profile.defaultTargetLang} onChange={(l) => void save({ ...current, defaultTargetLang: l })} />
-      </div>
-
-      <div className="space-y-2">
-        <span className="block font-medium">Default register</span>
-        <p className="text-sm text-muted">Formal uses вы and Sie. Informal is made only when you ask for it.</p>
-        <div role="radiogroup" aria-label="Register" className="flex gap-2">
-          {(['formal', 'informal'] as const satisfies readonly Register[]).map((r) => (
-            <button
-              key={r}
-              type="button"
-              role="radio"
-              aria-checked={profile.defaultRegister === r}
-              onClick={() => void save({ ...current, defaultRegister: r })}
-              className={
-                profile.defaultRegister === r
-                  ? 'min-h-11 flex-1 rounded-lg bg-primary px-4 font-medium capitalize text-on-primary'
-                  : 'min-h-11 flex-1 rounded-lg border border-line-strong px-4 capitalize'
-              }
-            >
-              {r}
-            </button>
+        <div className="space-y-2">
+          <span className="block font-medium">Show by default</span>
+          {displayRows(lang).map(({ field, label }) => (
+            <label key={field} className="flex min-h-11 items-center gap-3">
+              <input
+                type="checkbox"
+                checked={settings.display[field]}
+                onChange={(e) => void saveLang({ display: { ...settings.display, [field]: e.target.checked } })}
+                className="size-5 accent-primary"
+              />
+              {label}
+            </label>
           ))}
+        </div>
+
+        <div className="space-y-2">
+          <span className="block font-medium">Default register</span>
+          <p className="text-sm text-muted">
+            Formal uses {info.registers.formal}. Informal ({info.registers.informal}) is made only when you ask for it.
+          </p>
+          <div role="radiogroup" aria-label="Register" className="flex gap-2">
+            {(['formal', 'informal'] as const satisfies readonly Register[]).map((r) => (
+              <button
+                key={r}
+                type="button"
+                role="radio"
+                aria-checked={settings.register === r}
+                onClick={() => void saveLang({ register: r })}
+                className={
+                  settings.register === r
+                    ? 'min-h-11 flex-1 rounded-lg border border-primary bg-primary-soft px-4 font-medium text-primary'
+                    : 'min-h-11 flex-1 rounded-lg border border-line-strong px-4'
+                }
+              >
+                <span className="capitalize">{r}</span> ({info.registers[r]})
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="slow-rate" className="block font-medium">
-          Slow speed: {rate.toFixed(2)}x
-        </label>
-        <input
-          id="slow-rate"
-          type="range"
-          min={0.5}
-          max={1}
-          step={0.05}
-          value={rate}
-          onChange={(e) => setRate(Number(e.target.value))}
-          // Save when the slider is let go, not on every step of the drag.
-          onPointerUp={() => void save({ ...current, slowRate: rate })}
-          onKeyUp={() => void save({ ...current, slowRate: rate })}
-          className="w-full accent-primary"
-        />
-      </div>
+      <div className="space-y-6 border-t border-line pt-6">
+        <h2 className="text-lg font-semibold">App settings</h2>
 
-      <div className="space-y-2">
-        <span className="block font-medium">Show by default</span>
-        {(
-          [
-            ['cyrillic', 'Russian letters'],
-            ['transliteration', 'Latin letters for Russian'],
-            ['respelling', 'Pronunciation help']
-          ] as const
-        ).map(([field, label]) => (
-          <label key={field} className="flex min-h-11 items-center gap-3">
-            <input
-              type="checkbox"
-              checked={profile.show[field]}
-              onChange={(e) => void save({ ...current, show: { ...current.show, [field]: e.target.checked } })}
-              className="size-5 accent-primary"
-            />
-            {label}
+        <div className="space-y-2">
+          <label htmlFor="learner-name" className="block font-medium">
+            Your name
           </label>
-        ))}
-      </div>
+          <p className="text-sm text-muted">Used for the "My name is..." starter phrase.</p>
+          <input
+            id="learner-name"
+            value={name}
+            maxLength={40}
+            onChange={(e) => setName(e.target.value)}
+            onBlur={() => {
+              const trimmed = name.trim();
+              if (trimmed !== profile.learnerName) void saveProfile({ ...current, learnerName: trimmed });
+            }}
+            className="w-full rounded-lg border border-line-strong bg-surface p-3"
+          />
+        </div>
 
-      <button type="button" onClick={() => void signOutUser()} className="min-h-11 text-primary underline">
-        Sign out
-      </button>
+        <div className="space-y-2">
+          <label htmlFor="slow-rate" className="block font-medium">
+            Slow speed: {rate.toFixed(2)}x
+          </label>
+          <input
+            id="slow-rate"
+            type="range"
+            min={0.5}
+            max={1}
+            step={0.05}
+            value={rate}
+            onChange={(e) => setRate(Number(e.target.value))}
+            // Save when the slider is let go, not on every step of the drag.
+            onPointerUp={() => void saveProfile({ ...current, slowRate: rate })}
+            onKeyUp={() => void saveProfile({ ...current, slowRate: rate })}
+            className="w-full accent-primary"
+          />
+        </div>
+
+        <button type="button" onClick={() => void signOutUser()} className="min-h-11 text-primary underline">
+          Sign out
+        </button>
+      </div>
 
       <div className="space-y-2 border-t border-line pt-6">
         <BrandWordmark className="h-12 w-auto" />

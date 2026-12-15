@@ -27,6 +27,17 @@ const profile = () => ({
   updatedAt: Timestamp.now()
 });
 
+// The profile the current app writes. `profile()` above is the legacy shape a cached older copy still writes.
+const newProfile = () => ({ learnerName: 'Test', slowRate: 0.8, activeLang: 'de', updatedAt: Timestamp.now() });
+
+const langSettings = () => ({
+  register: 'formal',
+  display: { nativeScript: true, romanisation: true, pronunciation: true },
+  startedAt: Timestamp.now(),
+  lastPractisedAt: null,
+  updatedAt: Timestamp.now()
+});
+
 const saved = () => ({
   cacheKey: KEY,
   scope: 'private',
@@ -190,5 +201,116 @@ describe('storage', () => {
     await assertFails(uploadString(ref(storage, 'audio/shared/new.mp3'), 'x'));
     await assertFails(uploadString(ref(storage, 'audio/u1/new.mp3'), 'x'));
     await assertFails(uploadString(ref(storage, 'elsewhere/new.txt'), 'x'));
+  });
+});
+
+describe('firestore: profile (current shape and legacy shape)', () => {
+  it('lets the owner write the current profile, with or without an active language', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), newProfile()));
+    const { activeLang: _unused, ...without } = newProfile();
+    void _unused;
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), without));
+  });
+  it('refuses an unsupported active language and a missing required field', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), activeLang: 'xx' }));
+    const { slowRate: _unused, ...without } = newProfile();
+    void _unused;
+    await assertFails(setDoc(doc(db, 'users/u1'), without));
+  });
+  it('still accepts the legacy shape and refuses a bad legacy value', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), profile()));
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), { ...profile(), activeLang: 'ru' }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...profile(), defaultTargetLang: 'xx' }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...profile(), show: { cyrillic: true } }));
+  });
+});
+
+describe('firestore: per-language settings', () => {
+  it('lets the owner create and update a language document but not delete it', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    const d = doc(db, 'users/u1/langs/ru');
+    await assertSucceeds(setDoc(d, langSettings()));
+    await assertSucceeds(setDoc(d, { ...langSettings(), register: 'informal', lastPractisedAt: Timestamp.now() }));
+    await assertFails(deleteDoc(d));
+  });
+  it('refuses an unsupported language, a bad register, an extra field and a bad display value', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertFails(setDoc(doc(db, 'users/u1/langs/xx'), langSettings()));
+    await assertFails(setDoc(doc(db, 'users/u1/langs/ru'), { ...langSettings(), register: 'casual' }));
+    await assertFails(setDoc(doc(db, 'users/u1/langs/ru'), { ...langSettings(), extra: 1 }));
+    await assertFails(setDoc(doc(db, 'users/u1/langs/ru'), { ...langSettings(), display: { nativeScript: true } }));
+  });
+  it('refuses another user reading or writing it', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users/u1/langs/ru'), langSettings());
+    });
+    const db = env.authenticatedContext('u2').firestore();
+    await assertFails(getDoc(doc(db, 'users/u1/langs/ru')));
+    await assertFails(setDoc(doc(db, 'users/u1/langs/ru'), langSettings()));
+  });
+});
+
+describe('firestore: per-language saved phrases', () => {
+  it('lets the owner save, update (including lastResult) and delete under the matching language', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    const d = doc(db, `users/u1/langs/ru/saved/${KEY}`);
+    await assertSucceeds(setDoc(d, { ...saved(), lastResult: null }));
+    await assertSucceeds(setDoc(d, { ...saved(), lastResult: 'not_yet', lastPractisedAt: Timestamp.now() }));
+    await assertSucceeds(setDoc(d, saved())); // a document without lastResult is legal
+    await assertSucceeds(deleteDoc(d));
+  });
+  it('refuses a phrase whose targetLang does not match the path, and an unsupported language path', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertFails(setDoc(doc(db, `users/u1/langs/de/saved/${KEY}`), saved())); // saved() is Russian
+    await assertSucceeds(setDoc(doc(db, `users/u1/langs/de/saved/${KEY}`), { ...saved(), targetLang: 'de' }));
+    await assertFails(setDoc(doc(db, `users/u1/langs/xx/saved/${KEY}`), { ...saved(), targetLang: 'xx' }));
+  });
+  it('refuses a bad lastResult, a bad status and a mismatched key', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    const d = doc(db, `users/u1/langs/ru/saved/${KEY}`);
+    await assertFails(setDoc(d, { ...saved(), lastResult: 'maybe' }));
+    await assertFails(setDoc(d, { ...saved(), status: 'mastered' }));
+    await assertFails(setDoc(d, { ...saved(), cacheKey: 'b'.repeat(64) }));
+  });
+  it('refuses another user reading or writing the library', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), `users/u1/langs/ru/saved/${KEY}`), saved());
+    });
+    const db = env.authenticatedContext('u2').firestore();
+    await assertFails(getDoc(doc(db, `users/u1/langs/ru/saved/${KEY}`)));
+    await assertFails(setDoc(doc(db, `users/u1/langs/ru/saved/${KEY}`), saved()));
+  });
+  it('still lets the owner use the legacy flat library for one release', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertSucceeds(setDoc(doc(db, `users/u1/saved/${KEY}`), saved()));
+  });
+});
+
+describe('firestore: per-language reviews', () => {
+  it('lets the owner append and read a review under the matching language', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    const d = doc(db, 'users/u1/langs/ru/reviews/r1');
+    await assertSucceeds(setDoc(d, review()));
+    await assertSucceeds(getDoc(d));
+  });
+  it('refuses a review whose targetLang does not match the path', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertFails(setDoc(doc(db, 'users/u1/langs/de/reviews/r1'), review())); // review() is Russian
+  });
+  it('refuses updating or deleting a review, and another user reading', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users/u1/langs/ru/reviews/r1'), review());
+    });
+    const db = env.authenticatedContext('u1').firestore();
+    await assertFails(updateDoc(doc(db, 'users/u1/langs/ru/reviews/r1'), { result: 'not_yet' }));
+    await assertFails(deleteDoc(doc(db, 'users/u1/langs/ru/reviews/r1')));
+    await assertFails(getDoc(doc(env.authenticatedContext('u2').firestore(), 'users/u1/langs/ru/reviews/r1')));
+  });
+  it('still lets the owner append to the legacy flat history for one release', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertSucceeds(setDoc(doc(db, 'users/u1/reviews/r9'), review()));
   });
 });

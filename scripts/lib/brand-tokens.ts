@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { BrandConfig } from '../../src/brands/types.ts';
+import { isLanguageCode } from '../../src/lib/languages.ts';
 
 // Node only: shared by vite.config.ts and the tests. The app itself never imports this file.
 
@@ -62,13 +63,25 @@ export function readBrandConfig(id: string): BrandConfig {
     if (typeof value !== 'string' || value.trim() === '') throw new Error(`${file}: "${key}" must be a non-empty string.`);
     return value;
   };
+  const languages = record.languages;
+  if (!Array.isArray(languages) || languages.length === 0 || !languages.every(isLanguageCode)) {
+    throw new Error(`${file}: "languages" must be a non-empty list of language codes the app supports.`);
+  }
+  if (new Set(languages).size !== languages.length) throw new Error(`${file}: "languages" lists a language twice.`);
   const brand: BrandConfig = {
     appName: text('appName'),
     shortName: text('shortName'),
     tagline: text('tagline'),
     description: text('description'),
-    signInBlurb: text('signInBlurb')
+    signInBlurb: text('signInBlurb'),
+    languages
   };
+  if (record.defaultLanguage !== undefined) {
+    if (!isLanguageCode(record.defaultLanguage) || !languages.includes(record.defaultLanguage)) {
+      throw new Error(`${file}: "defaultLanguage" must be one of "languages".`);
+    }
+    brand.defaultLanguage = record.defaultLanguage;
+  }
   if (brand.shortName.length > 12) throw new Error(`${file}: "shortName" must be 12 characters or fewer.`);
   return brand;
 }

@@ -10,7 +10,8 @@
   "scripts": {
     "build": "tsc",
     "test": "npm run build && node --test \"lib/__tests__/*.test.js\"",
-    "pregen": "npm run build && node lib/scripts/pregenerate-starter.js"
+    "pregen": "npm run build && node lib/scripts/pregenerate-starter.js",
+    "migrate-langs": "npm run build && node lib/scripts/migrate-per-language.js"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",
