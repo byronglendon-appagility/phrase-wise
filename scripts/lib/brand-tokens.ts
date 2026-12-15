@@ -1,12 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { Brand } from '../../src/brands/types.ts';
+import type { BrandConfig } from '../../src/brands/types.ts';
+import { isLanguageCode } from '../../src/lib/languages.ts';
 
 // Node only: shared by vite.config.ts and the tests. The app itself never imports this file.
 
 /** Every brand folder must contain exactly these files, under these names. */
 export const BRAND_FILES: readonly string[] = [
-  'brand.json',
+  'config.json',
   'tokens.css',
   'wordmark.svg',
   'favicon.svg',
@@ -52,8 +53,8 @@ export function brandDir(id: string): string {
 }
 
 /** The brand's text, with every key checked. */
-export function readBrand(id: string): Brand {
-  const file = `${brandDir(id)}brand.json`;
+export function readBrandConfig(id: string): BrandConfig {
+  const file = `${brandDir(id)}config.json`;
   const data: unknown = JSON.parse(readFileSync(file, 'utf8'));
   if (typeof data !== 'object' || data === null) throw new Error(`${file} must be a JSON object.`);
   const record = data as Record<string, unknown>;
@@ -62,13 +63,25 @@ export function readBrand(id: string): Brand {
     if (typeof value !== 'string' || value.trim() === '') throw new Error(`${file}: "${key}" must be a non-empty string.`);
     return value;
   };
-  const brand: Brand = {
+  const languages = record.languages;
+  if (!Array.isArray(languages) || languages.length === 0 || !languages.every(isLanguageCode)) {
+    throw new Error(`${file}: "languages" must be a non-empty list of language codes the app supports.`);
+  }
+  if (new Set(languages).size !== languages.length) throw new Error(`${file}: "languages" lists a language twice.`);
+  const brand: BrandConfig = {
     appName: text('appName'),
     shortName: text('shortName'),
     tagline: text('tagline'),
     description: text('description'),
-    signInBlurb: text('signInBlurb')
+    signInBlurb: text('signInBlurb'),
+    languages
   };
+  if (record.defaultLanguage !== undefined) {
+    if (!isLanguageCode(record.defaultLanguage) || !languages.includes(record.defaultLanguage)) {
+      throw new Error(`${file}: "defaultLanguage" must be one of "languages".`);
+    }
+    brand.defaultLanguage = record.defaultLanguage;
+  }
   if (brand.shortName.length > 12) throw new Error(`${file}: "shortName" must be 12 characters or fewer.`);
   return brand;
 }

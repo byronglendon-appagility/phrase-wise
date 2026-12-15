@@ -13,6 +13,8 @@
     "preview": "vite preview",
     "test:nav": "node --test tests/back-stack.test.ts",
     "test:brand": "node --test tests/brand.test.ts",
+    "test:lang": "node --test tests/languages.test.ts",
+    "test:practice": "node --test tests/practice-queue.test.ts",
     "test:rules": "firebase emulators:exec --config firebase.rules-test.json --only firestore,storage --project=demo-phrase-wise \"node --test tests/rules.test.ts\"",
     "test:api": "node tests/write-api-test-env.mjs && npm --prefix functions run build && firebase emulators:exec --config firebase.api-test.json --only auth,functions,firestore,storage --project=demo-phrase-wise \"node --test functions/lib/__tests__/api.e2e.js\""
   },

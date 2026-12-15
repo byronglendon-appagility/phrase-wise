@@ -9,7 +9,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } 
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRAND_FILES, ROLES, brandColour, brandDir, readBrand } from '../scripts/lib/brand-tokens.ts';
+import { BRAND_FILES, ROLES, brandColour, brandDir, readBrandConfig } from '../scripts/lib/brand-tokens.ts';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const BRANDS = readdirSync(join(ROOT, 'src/brands'), { withFileTypes: true })
@@ -65,7 +65,8 @@ describe('brand contract', () => {
     it(`${id}: has every required file and role`, () => {
       const dir = brandDir(id);
       for (const file of BRAND_FILES) assert.ok(existsSync(join(dir, file)), `${id} is missing ${file}`);
-      readBrand(id);
+      const config = readBrandConfig(id); // throws on an unsupported or duplicate language, or a default that is not offered
+      assert.ok(config.languages.length > 0);
       const css = readFileSync(join(dir, 'tokens.css'), 'utf8');
       for (const role of ROLES) assert.match(css, new RegExp(`--brand-${role}\\s*:`), `${id} does not define --brand-${role}`);
     });
@@ -88,7 +89,7 @@ describe('re-skinning', () => {
         env: { ...process.env, VITE_BRAND: 'example' },
         stdio: 'pipe'
       });
-      const example = readBrand('example');
+      const example = readBrandConfig('example');
       const html = readFileSync(join(out, 'index.html'), 'utf8');
       assert.match(html, new RegExp(`<title>${example.appName}</title>`));
       assert.ok(html.includes(`content="${brandColour('example', 'primary')}"`), 'theme-color is the example primary');

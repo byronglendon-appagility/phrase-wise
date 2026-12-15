@@ -24,7 +24,7 @@ The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 |-------|-------|
 | Source language: English (typed, or dictated with the phone keyboard) | More source languages; the reverse direction (speak Russian or German, get English) |
 | Target languages: Russian (`ru-RU`) and German (`de-DE`) | More target languages |
-| Phrase screen: translation with stress marked, transliteration, respelling, register flag, play / slow / replay | Role-play (two voices in one clip) |
+| One active language at a time, three tabs (Say, Library, Practise) plus a header language switcher and settings gear. Learner data is kept per language. Phrase result: translation with stress marked, transliteration, respelling, register flag, play / slow / replay | Role-play (two voices in one clip) |
 | Starter list of 85 phrases (84 shared and pre-generated), library with a status (Practising, Learned, Parked), notes | Style/tone options ("polite and formal", "chatty") |
 | Flashcards and practice mode (play, pause for the learner to repeat, play again), "Got it / Not yet" history | Spaced repetition, record-yourself, Cyrillic reading drill, generated memory aids, a user-facing regenerate |
 | Installable PWA with offline playback of saved phrases | Opening sign-in beyond the allow-list; native apps |
@@ -82,8 +82,12 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `functions/src/scripts/pregenerate-starter.ts` | Builds the shared starter phrases and runs the round-trip check |
 | `functions/starter/starter-phrases.csv` | The starter list source (English only) |
 | `src/data/starter-phrases.json` | Generated from the CSV by the script |
-| `src/brands/<brand>/` | One folder per brand: `brand.json` (text), `tokens.css` (every colour), `wordmark.svg`, `favicon.svg`, three app icons, `apple-touch-icon.png`, `privacy.html`. `da-govorit` ships; `example` is a test fixture |
-| `src/brands/types.ts`, `src/lib/brand.ts` | The `Brand` type, and the `brand` object the app reads its name, tagline and wording from |
+| `src/lib/languages.ts` | The language registry: names, badge glyph, registers, which display options apply, first-run story line. The one client-side place a language is described |
+| `src/lib/langs.ts`, `src/lib/practiceQueue.ts` | Per-language settings and the active-language rules; the Practise queue builder |
+| `src/App.tsx`, `src/screens/`, `src/components/` | Three-tab shell (Say, Library, Practise) with a header (language chip and gear). Settings is a page opened from the gear. Sheets (`BottomSheet`) and the Settings page use the back-stack layers in `pushLayer`/`dropLayer` in `src/lib/backStack.ts` |
+| `functions/src/migrate/per-language.ts`, `functions/src/scripts/migrate-per-language.ts` | One-off migration of the old flat `saved`/`reviews` into `users/{uid}/langs/{lang}/...` (see Running locally) |
+| `src/brands/<brand>/` | One folder per brand: `config.json` (name, tagline, wording, and `languages` / optional `defaultLanguage`), `tokens.css` (every colour), `wordmark.svg`, `favicon.svg`, three app icons, `apple-touch-icon.png`, `privacy.html`. `da-govorit` ships; `example` is a test fixture |
+| `src/brands/types.ts`, `src/lib/brand.ts` | The `BrandConfig` type, and the `brand` object the app reads its name, tagline and wording from |
 | `src/index.css` | Maps the brand's `--brand-*` roles to Tailwind colour names (`@theme`), plus the font faces. No hex values |
 | `scripts/lib/brand-tokens.ts` | Node-only reader of a brand folder (text, roles, hex). Used by `vite.config.ts` and `tests/brand.test.ts` |
 | `scripts/brand/da-govorit-assets.py` | Rebuilds the Da Govorit wordmark, favicon and icons from `tokens.css` (see the brand's README) |
@@ -167,7 +171,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 
 - Storage has no client writes anywhere. Signed-in users read `audio/shared/**` and only their own `audio/{uid}/**`.
 - `phrases/**`, `users/{uid}/phrases/**` and both usage paths are server-written only.
-- A user reads and writes only their own `saved`, `reviews` and profile documents, with field lists and size limits. Reviews are create-only.
+- A user reads and writes only their own language settings, `saved`, `reviews` and profile documents, with field lists and size limits. Reviews are create-only. The flat `users/{uid}/saved` and `reviews` paths stay legal for one release (migration) and are removed in a cleanup release.
 - The rules check "signed in", not the allow-list. A stray account can only write inside its own small documents and cannot trigger a generation.
 
 ---
@@ -210,7 +214,7 @@ There are no secrets in v1, because the AI calls use the service account instead
 
 **Data model file:** `Docs/data-model.md`. It is the source of truth for every collection, field, path and rule.
 
-Summary: shared `phrases/{key}` (starter list), private `users/{uid}/phrases/{key}`, `users/{uid}/saved/{key}`, `users/{uid}/reviews/{id}`, the profile at `users/{uid}`, and server-only usage counters. Audio is at `audio/shared/{key}.mp3` and `audio/{uid}/{key}.mp3`.
+Summary: shared `phrases/{key}` (starter list), private `users/{uid}/phrases/{key}`, the profile at `users/{uid}` (name, slow speed, active language), per-language `users/{uid}/langs/{lang}` (settings) with `saved/{key}` and `reviews/{id}` beneath it, and server-only usage counters. Audio is at `audio/shared/{key}.mp3` and `audio/{uid}/{key}.mp3`.
 
 ---
 
@@ -224,6 +228,8 @@ Not used in v1. Cost is watched through Cloud Billing, with a budget alert on th
 
 - **Never regenerate cached content silently.** A cached phrase is only regenerated if the prompt version, a model, the voice or the audio format changes, and that is a deliberate change to the cache key. v1 has no user-facing regenerate.
 - **Supported languages are an allow-list** in `functions/src/config.ts`. Only add a language after someone has listened to it. The Gemini TTS language list is shorter than Translate's.
+- **Learner data is per language.** Saved phrases, reviews, display options and register live under `users/{uid}/langs/{lang}`. The Library and Practise show the active language only. Switching language discards per-screen state. The brand's `languages` decides which languages are offered; `defaultLanguage` skips the picker for a new learner but never overrides a learner's own choice.
+- **Adding a language** (all of these, or `npm run test:lang` fails or the language misbehaves): the registry in `src/lib/languages.ts` (including the story line, which needs a native-speaker check); `LANGUAGE_CODES`; `isLang` in `firestore.rules`; `LANGS` and `isTargetLang` in `functions/src/config.ts`; both `TargetLang` types; the prompt branch and any cache-key change; a listening check of the TTS voice; starter content; and a font if the script needs one.
 - **Machine translation is labelled as such**, with one short line on the phrase screen (not a banner on every card). Idioms and slang can come out stiff or wrong, so the prompt flags them in `note` rather than translating them literally.
 - **The pronunciation guide is for an English speaker**, using a simple sounds-like respelling, not IPA. For **Russian**, show the Cyrillic with an accent mark on the stressed vowel (for example Спаси́бо), a Latin transliteration, and a respelling with the stressed syllable in capitals (spuh-SEE-buh). Russian stress is unpredictable and not written, so it matters most. For **German**, show the respelling and flag a sound English lacks (ü, ö, ch) only when the phrase contains one.
 - **Formal by default:** вы and Sie. The informal version is generated only when the user taps for it. A "register matters" tag shows when the two differ.
@@ -236,12 +242,21 @@ Not used in v1. Cost is watched through Cloud Billing, with a budget alert on th
 
 ## Running locally
 
-Not scaffolded yet. Once it is:
+Once `node_modules` exists:
 
 ```bash
 npm install
 npm run dev                   # Vite dev server for the PWA
 firebase emulators:start      # Auth, Functions, Firestore and Storage emulators
+```
+
+Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm --prefix functions test`.
+
+**Per-language migration** (one-off, copies and never deletes; the default is a dry run):
+
+```bash
+cd functions && npm run migrate-langs            # dry run
+cd functions && npm run migrate-langs -- --apply # writes; needs the phrase-api identity unless the emulator is used
 ```
 
 The emulators do not emulate Vertex AI or Cloud TTS. Calls to them from the Functions emulator use whatever Google credentials are available, so use the isolated `phrase-api` credentials described in Stack rules, never the owner's main credentials.

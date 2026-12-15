@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { savePhrase } from '../lib/library';
-import type { PhraseData, Profile, Register, SavedPhrase, Scope } from '../types';
+import type { DisplaySettings, PhraseData, Register, SavedPhrase, Scope } from '../types';
 import AudioControls from './AudioControls';
 import ErrorNote from './ErrorNote';
 import PhraseCard from './PhraseCard';
@@ -15,7 +15,8 @@ export interface PhraseResultData {
 interface Props {
   uid: string;
   result: PhraseResultData;
-  profile: Profile;
+  slowRate: number;
+  display: DisplaySettings;
   saved: SavedPhrase | undefined;
   switching: boolean;
   onSwitchRegister: (next: Register) => void;
@@ -26,7 +27,8 @@ interface Props {
 export default function PhraseResult({
   uid,
   result,
-  profile,
+  slowRate,
+  display,
   saved,
   switching,
   onSwitchRegister,
@@ -48,10 +50,10 @@ export default function PhraseResult({
   }
 
   return (
-    <PhraseCard key={result.cacheKey} content={result.phrase} show={profile.show} note={saved?.note} disclaimer>
+    <PhraseCard key={result.cacheKey} content={result.phrase} display={display} note={saved?.note} disclaimer>
       <AudioControls
         audioPath={result.phrase.audioPath}
-        slowRate={profile.slowRate}
+        slowRate={slowRate}
         autoPlayToken={autoPlayToken}
       />
       <div className="flex flex-wrap gap-3">

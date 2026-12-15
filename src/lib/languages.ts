@@ -1,7 +1,62 @@
 import type { TargetLang } from '../types';
 
-/** Display names of the supported languages. A stopgap until the language registry arrives with the per-language work. */
-export const LANG_NAMES: Record<TargetLang, string> = {
-  ru: 'Russian',
-  de: 'German'
+/** Everything the screens need to know about one language. Adding a language is one entry here plus server support (see PROJECT.md, "Adding a language"). */
+export interface LanguageInfo {
+  code: TargetLang;
+  englishName: string;
+  nativeName: string;
+  /** Two or three characters for the 28 px badge, in the language's own script. */
+  glyph: string;
+  /** Set as the lang attribute on target-language text so the browser picks the right font and shaping. */
+  bcp47: string;
+  /** The pronouns that make the two registers, shown beside the Formal and Informal choices. */
+  registers: { formal: string; informal: string };
+  /** False for Latin-script languages: the target text is always shown. */
+  hasNativeScript: boolean;
+  nativeScriptLabel: string;
+  /** False when there is no separate romanised form to show. */
+  hasRomanisation: boolean;
+  romanisationLabel: string;
+  /** First-run line in the language itself, with the English underneath. Awaiting a native-speaker check. */
+  story: { native: string; english: string };
+}
+
+export const LANGUAGES: Record<TargetLang, LanguageInfo> = {
+  ru: {
+    code: 'ru',
+    englishName: 'Russian',
+    nativeName: 'Русский',
+    glyph: 'Ру',
+    bcp47: 'ru',
+    registers: { formal: 'вы', informal: 'ты' },
+    hasNativeScript: true,
+    nativeScriptLabel: 'Russian letters',
+    hasRomanisation: true,
+    romanisationLabel: 'Latin letters for Russian',
+    story: { native: 'Говоришь по-русски?', english: 'Do you speak Russian?' }
+  },
+  de: {
+    code: 'de',
+    englishName: 'German',
+    nativeName: 'Deutsch',
+    glyph: 'De',
+    bcp47: 'de',
+    registers: { formal: 'Sie', informal: 'du' },
+    hasNativeScript: false,
+    nativeScriptLabel: 'German',
+    hasRomanisation: false,
+    romanisationLabel: '',
+    story: { native: 'Sprichst du Deutsch?', english: 'Do you speak German?' }
+  }
 };
+
+/** In the order the app lists them when nothing else decides. tests/languages.test.ts keeps this in step with the rules and the server. */
+export const LANGUAGE_CODES: readonly TargetLang[] = ['ru', 'de'];
+
+export function languageName(code: TargetLang): string {
+  return LANGUAGES[code].englishName;
+}
+
+export function isLanguageCode(value: unknown): value is TargetLang {
+  return typeof value === 'string' && (LANGUAGE_CODES as readonly string[]).includes(value);
+}
