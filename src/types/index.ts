@@ -8,6 +8,7 @@ export type Register = 'formal' | 'informal';
 export type Scope = 'shared' | 'private';
 export type SavedStatus = 'practising' | 'learned' | 'parked';
 export type ReviewResult = 'got_it' | 'not_yet';
+export type SortOrder = 'newest' | 'az' | 'needs_work';
 
 /** A generated phrase without the server timestamp. Returned by the API. */
 export interface PhraseData {
@@ -83,6 +84,8 @@ export interface SavedPhrase {
   note: string;
   savedAt: Timestamp;
   lastPractisedAt: Timestamp | null;
+  /** Result of the latest review. Missing on phrases saved before 2026-12-15, which reads as null. */
+  lastResult?: ReviewResult | null;
 }
 
 export interface Review {
@@ -93,12 +96,27 @@ export interface Review {
   at: Timestamp;
 }
 
+/** What a phrase card shows by default. Which of these apply depends on the language (see src/lib/languages.ts). */
+export interface DisplaySettings {
+  nativeScript: boolean;
+  romanisation: boolean;
+  pronunciation: boolean;
+}
+
+/** One learner's settings for one language: users/{uid}/langs/{lang}. Its existence means the language was added. */
+export interface LangSettings {
+  register: Register;
+  display: DisplaySettings;
+  startedAt: Timestamp;
+  lastPractisedAt: Timestamp | null;
+  updatedAt: Timestamp;
+}
+
+/** The learner's global settings: users/{uid}. activeLang is null until a language has been chosen. */
 export interface Profile {
   learnerName: string;
-  defaultTargetLang: TargetLang;
-  defaultRegister: Register;
   slowRate: number;
-  show: { cyrillic: boolean; transliteration: boolean; respelling: boolean };
+  activeLang: TargetLang | null;
   updatedAt: Timestamp;
 }
 

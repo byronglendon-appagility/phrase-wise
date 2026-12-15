@@ -1,13 +1,13 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import ErrorNote from '../components/ErrorNote';
-import LangToggle from '../components/LangToggle';
+import { CheckIcon } from '../components/icons';
 import PhraseResult, { type PhraseResultData } from '../components/PhraseResult';
 import starterData from '../data/starter-phrases.json';
 import { requestPhrase } from '../lib/api';
 import { describeApiError } from '../lib/messages';
 import { getPhrase } from '../lib/phrases';
 import { profileValues, updateProfile } from '../lib/profile';
-import type { PhraseResponse, Profile, Register, SavedPhrase, StarterPhrase, TargetLang } from '../types';
+import type { DisplaySettings, PhraseResponse, Profile, Register, SavedPhrase, StarterPhrase, TargetLang } from '../types';
 
 const STARTERS = starterData as StarterPhrase[];
 type LevelFilter = 'all' | 'A1' | 'A2';
@@ -20,12 +20,14 @@ function labelFor(row: StarterPhrase, lang: TargetLang, learnerName: string): st
 
 interface Props {
   uid: string;
+  lang: TargetLang;
   profile: Profile;
+  display: DisplaySettings;
   library: SavedPhrase[];
 }
 
-export default function StarterScreen({ uid, profile, library }: Props): ReactNode {
-  const [lang, setLang] = useState<TargetLang>(profile.defaultTargetLang);
+/** The starter phrases for the active language, shown under the Say input. Tap a row to open it. */
+export default function StarterList({ uid, lang, profile, display, library }: Props): ReactNode {
   const [level, setLevel] = useState<LevelFilter>('all');
   const [openId, setOpenId] = useState<string | null>(null);
   const [result, setResult] = useState<PhraseResultData | null>(null);
@@ -130,16 +132,15 @@ export default function StarterScreen({ uid, profile, library }: Props): ReactNo
     }
   }
 
+  /** A starter row is saved when its phrase is in the library. The name phrase is private, so it never matches. */
+  function isSaved(row: StarterPhrase): boolean {
+    const key = row.keys[lang];
+    return key !== null && library.some((s) => s.cacheKey === key);
+  }
+
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold">Starter phrases</h1>
-      <LangToggle
-        value={lang}
-        onChange={(l) => {
-          setLang(l);
-          closeRow();
-        }}
-      />
+      <h2 className="text-xl font-semibold">Starter phrases</h2>
       <div role="radiogroup" aria-label="Level" className="flex gap-2 text-sm">
         {(['all', 'A1', 'A2'] as const).map((l) => (
           <button
@@ -150,7 +151,7 @@ export default function StarterScreen({ uid, profile, library }: Props): ReactNo
             onClick={() => setLevel(l)}
             className={
               level === l
-                ? 'min-h-11 rounded-lg bg-primary px-4 font-medium text-on-primary'
+                ? 'min-h-11 rounded-lg border border-primary bg-primary-soft px-4 font-medium text-primary'
                 : 'min-h-11 rounded-lg border border-line-strong px-4'
             }
           >
@@ -161,7 +162,12 @@ export default function StarterScreen({ uid, profile, library }: Props): ReactNo
 
       {groups.map(([topic, rows]) => (
         <div key={topic} className="space-y-2">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">{topic}</h2>
+          <h3 className="flex justify-between text-sm font-semibold uppercase tracking-wide text-muted">
+            <span>{topic}</span>
+            <span className="normal-case tracking-normal">
+              {rows.filter((r) => isSaved(r)).length} / {rows.length} saved
+            </span>
+          </h3>
           <ul className="space-y-2">
             {rows.map((row) => (
               <li key={row.id} className="rounded-xl border border-line bg-surface">
@@ -169,10 +175,18 @@ export default function StarterScreen({ uid, profile, library }: Props): ReactNo
                   type="button"
                   onClick={() => void onRowTap(row)}
                   aria-expanded={openId === row.id}
-                  className="min-h-12 w-full px-4 text-left"
+                  className="flex min-h-12 w-full items-center justify-between gap-2 px-4 text-left"
                 >
-                  {labelFor(row, lang, profile.learnerName)}
-                  {loadingId === row.id && <span className="ml-2 text-sm text-muted">Loading...</span>}
+                  <span>
+                    {labelFor(row, lang, profile.learnerName)}
+                    {loadingId === row.id && <span className="ml-2 text-sm text-muted">Loading...</span>}
+                  </span>
+                  {isSaved(row) && (
+                    <span className="text-success">
+                      <CheckIcon />
+                      <span className="sr-only">Saved</span>
+                    </span>
+                  )}
                 </button>
                 {openId === row.id && (
                   <div className="space-y-3 border-t border-line p-3">
@@ -203,7 +217,8 @@ export default function StarterScreen({ uid, profile, library }: Props): ReactNo
                       <PhraseResult
                         uid={uid}
                         result={result}
-                        profile={profile}
+                        slowRate={profile.slowRate}
+                        display={display}
                         saved={library.find((s) => s.cacheKey === result.cacheKey)}
                         switching={switching}
                         onSwitchRegister={(r) => void onSwitch(r)}

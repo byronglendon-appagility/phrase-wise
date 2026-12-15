@@ -1,31 +1,35 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import AudioControls from '../components/AudioControls';
 import ErrorNote from '../components/ErrorNote';
+import LangBadge from '../components/LangBadge';
 import PhraseCard from '../components/PhraseCard';
 import { playClip, stopClip } from '../lib/audio';
 import { dropLayer, pushLayer } from '../lib/backStack';
+import { languageName } from '../lib/languages';
+import { buildQueue, type SessionLength } from '../lib/practiceQueue';
 import { recordReview } from '../lib/reviews';
-import type { Profile, ReviewResult, SavedPhrase } from '../types';
+import type { DisplaySettings, ReviewResult, SavedPhrase, TargetLang } from '../types';
 
 type Mode = 'flashcard' | 'practice';
 type Step = 'listen' | 'say' | 'again';
 
 interface Props {
   uid: string;
-  profile: Profile;
+  /** The active language. The library passed in is already only this language's phrases. */
+  lang: TargetLang;
+  slowRate: number;
+  display: DisplaySettings;
   library: SavedPhrase[];
+  /** Tells the shell whether a session is running, so switching language can ask first. */
+  onSessionChange: (running: boolean) => void;
 }
 
-function shuffled<T>(items: T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const a = out[i] as T;
-    out[i] = out[j] as T;
-    out[j] = a;
-  }
-  return out;
-}
+const LENGTHS: { value: SessionLength; label: string }[] = [
+  { value: 5, label: '5' },
+  { value: 10, label: '10' },
+  { value: 20, label: '20' },
+  { value: 'all', label: 'All' }
+];
 
 const STEP_TEXT: Record<Step, string> = {
   listen: 'Listen...',
@@ -33,8 +37,9 @@ const STEP_TEXT: Record<Step, string> = {
   again: 'Listen again...'
 };
 
-export default function PracticeScreen({ uid, profile, library }: Props): ReactNode {
+export default function PracticeScreen({ uid, lang, slowRate, display, library, onSessionChange }: Props): ReactNode {
   const [mode, setMode] = useState<Mode>('flashcard');
+  const [length, setLength] = useState<SessionLength>(10);
   // The queue is fixed when a session starts, so saving or changing a phrase mid-session does not reshuffle it.
   const [queue, setQueue] = useState<SavedPhrase[] | null>(null);
   const [index, setIndex] = useState(0);
@@ -55,8 +60,20 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
     []
   );
 
+  const name = languageName(lang);
   const practising = library.filter((s) => s.status === 'practising');
+  const counts = {
+    practising: practising.length,
+    learned: library.filter((s) => s.status === 'learned').length,
+    parked: library.filter((s) => s.status === 'parked').length
+  };
   const current = queue?.[index];
+
+  // The shell asks this before it switches language.
+  useEffect(() => {
+    onSessionChange(queue !== null);
+  }, [queue, onSessionChange]);
+  useEffect(() => () => onSessionChange(false), [onSessionChange]);
 
   // Practice mode: play, leave a gap long enough to say it back (clip length x 1.5 + 1 s), play again.
   useEffect(() => {
@@ -94,7 +111,7 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
   }, [mode, current, revealed]);
 
   function start(): void {
-    setQueue(shuffled(practising));
+    setQueue(buildQueue(library, length, Math.random));
     setIndex(0);
     setRevealed(false);
     setGotIt(0);
@@ -121,7 +138,7 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
     if (result === 'got_it') setGotIt((n) => n + 1);
     else setNotYet((n) => n + 1);
     // The history is a nice-to-have: a failed write must never block practising.
-    recordReview(uid, { cacheKey: current.cacheKey, targetLang: current.targetLang, result, mode }).catch(
+    recordReview(uid, lang, { cacheKey: current.cacheKey, result, mode }).catch(
       (err: unknown) => console.error('Could not record the review', err)
     );
     setRevealed(false);
@@ -131,15 +148,16 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
   if (queue === null) {
     return (
       <section className="space-y-4">
-        <h1 className="text-2xl font-semibold">Practise</h1>
+        <h1 className="text-2xl font-semibold">Practise {name}</h1>
+        <p className="text-muted">
+          {counts.practising} Practising · {counts.learned} Learned · {counts.parked} Parked
+        </p>
         {practising.length === 0 ? (
           <p className="text-muted">
-            Nothing to practise yet. Save phrases from the Phrase or Starter tabs, and keep their status on
-            Practising.
+            Nothing to practise in {name} yet. Save phrases from the Say tab, and keep their status on Practising.
           </p>
         ) : (
           <>
-            <p className="text-muted">{practising.length} phrases marked as Practising.</p>
             <div role="radiogroup" aria-label="Mode" className="space-y-2">
               {(
                 [
@@ -155,12 +173,31 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
                   onClick={() => setMode(value)}
                   className={
                     mode === value
-                      ? 'w-full rounded-xl border-2 border-primary bg-surface p-4 text-left'
+                      ? 'w-full rounded-xl border-2 border-primary bg-primary-soft p-4 text-left'
                       : 'w-full rounded-xl border border-line-strong bg-surface p-4 text-left'
                   }
                 >
                   <span className="block font-medium">{label}</span>
                   <span className="block text-sm text-muted">{help}</span>
+                </button>
+              ))}
+            </div>
+            <div role="radiogroup" aria-label="Session length" className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-muted">Phrases</span>
+              {LENGTHS.map((l) => (
+                <button
+                  key={l.label}
+                  type="button"
+                  role="radio"
+                  aria-checked={length === l.value}
+                  onClick={() => setLength(l.value)}
+                  className={
+                    length === l.value
+                      ? 'min-h-11 min-w-11 rounded-lg border border-primary bg-primary-soft px-3 font-medium text-primary'
+                      : 'min-h-11 min-w-11 rounded-lg border border-line-strong px-3'
+                  }
+                >
+                  {l.label}
                 </button>
               ))}
             </div>
@@ -198,15 +235,31 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
 
   return (
     <section className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Practise</h1>
-        <span className="text-sm text-muted">
-          {index + 1} of {queue.length}
-        </span>
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <h1 className="text-2xl font-semibold">Practise {name}</h1>
+          <span className="text-sm text-muted">
+            {index + 1} / {queue.length}
+          </span>
+        </div>
+        <div
+          role="progressbar"
+          aria-label="Session progress"
+          aria-valuemin={0}
+          aria-valuemax={queue.length}
+          aria-valuenow={index}
+          className="h-1.5 overflow-hidden rounded-full bg-surface-sunk"
+        >
+          <div className="h-full bg-primary" style={{ width: `${(index / queue.length) * 100}%` }} />
+        </div>
       </div>
 
       {!revealed && (
         <div className="space-y-4 rounded-xl border border-line bg-surface p-4">
+          <p className="flex items-center gap-2 text-sm text-muted">
+            <LangBadge lang={lang} />
+            {mode === 'flashcard' ? `Say it in ${name}` : `Listen, then repeat in ${name}`}
+          </p>
           <p className="text-2xl">{current.snapshot.sourceText}</p>
           {mode === 'practice' && <p className="text-muted">{STEP_TEXT[step]}</p>}
           {mode === 'flashcard' && (
@@ -232,12 +285,12 @@ export default function PracticeScreen({ uid, profile, library }: Props): ReactN
               targetLang: current.targetLang,
               register: current.register
             }}
-            show={profile.show}
+            display={display}
             note={current.note || undefined}
           >
             <AudioControls
               audioPath={current.audioPath}
-              slowRate={profile.slowRate}
+              slowRate={slowRate}
               autoPlayToken={mode === 'flashcard' ? index + 1 : undefined}
             />
             {audioFailed && <ErrorNote>The audio could not be played.</ErrorNote>}

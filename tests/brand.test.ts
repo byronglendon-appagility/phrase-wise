@@ -65,7 +65,8 @@ describe('brand contract', () => {
     it(`${id}: has every required file and role`, () => {
       const dir = brandDir(id);
       for (const file of BRAND_FILES) assert.ok(existsSync(join(dir, file)), `${id} is missing ${file}`);
-      readBrandConfig(id);
+      const config = readBrandConfig(id); // throws on an unsupported or duplicate language, or a default that is not offered
+      assert.ok(config.languages.length > 0);
       const css = readFileSync(join(dir, 'tokens.css'), 'utf8');
       for (const role of ROLES) assert.match(css, new RegExp(`--brand-${role}\\s*:`), `${id} does not define --brand-${role}`);
     });
