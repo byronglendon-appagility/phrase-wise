@@ -30,8 +30,6 @@ Normalising: Unicode NFC, trim, collapse runs of whitespace to one space, lowerc
 | `users/{uid}/langs/{lang}/saved/{key}` | that user | that user | Library entry for that language: pointer plus snapshot, status, note, dates, last result. |
 | `users/{uid}/langs/{lang}/reviews/{autoId}` | that user (create only) | that user | One "Got it / Not yet" event for that language. |
 | `users/{uid}` | that user | that user | Profile: name, slow speed, active language. |
-| `users/{uid}/saved/{key}` | that user | that user | **Legacy** (before 2026-12-15): the old flat library. Still allowed by the rules for one release, no longer written by the app. Copied to `langs/{lang}/saved` by the migration script. |
-| `users/{uid}/reviews/{autoId}` | that user (create only) | that user | **Legacy:** the old flat review history. Same treatment as the legacy library. |
 | `users/{uid}/usage/{YYYY-MM-DD}` | server only | nobody | `{ count, updatedAt }`, counts generations for the per-user cap. |
 | `usage/{YYYY-MM-DD}` | server only | nobody | `{ count, updatedAt }`, counts generations for the global cap. |
 
@@ -64,11 +62,11 @@ Day keys use the `Pacific/Auckland` calendar day.
 
 ### `users/{uid}/langs/{lang}/saved/{key}`
 
-`lang` is `ru` or `de`. `cacheKey`, `scope`, `targetLang` (must equal `lang`), `register`, `snapshot { sourceText, translation, transliteration, respelling }`, `audioPath`, `status` (`practising`, `learned`, `parked`), `note` (max 1000 characters), `savedAt`, `lastPractisedAt` (or null), and optionally `lastResult` (`got_it`, `not_yet` or null: the result of the latest review, kept here so Practise and the Library sort never need to read the history). A document without `lastResult` is treated as null. The legacy `users/{uid}/saved/{key}` has the same shape.
+`lang` is `ru` or `de`. `cacheKey`, `scope`, `targetLang` (must equal `lang`), `register`, `snapshot { sourceText, translation, transliteration, respelling }`, `audioPath`, `status` (`practising`, `learned`, `parked`), `note` (max 1000 characters), `savedAt`, `lastPractisedAt` (or null), and optionally `lastResult` (`got_it`, `not_yet` or null: the result of the latest review, kept here so Practise and the Library sort never need to read the history). A document without `lastResult` is treated as null.
 
 ### `users/{uid}/langs/{lang}/reviews/{autoId}`
 
-`cacheKey`, `targetLang` (must equal `lang`), `result` (`got_it` or `not_yet`), `mode` (`flashcard` or `practice`), `at`. Never updated or deleted by the client. The legacy `users/{uid}/reviews/{autoId}` has the same shape.
+`cacheKey`, `targetLang` (must equal `lang`), `result` (`got_it` or `not_yet`), `mode` (`flashcard` or `practice`), `at`. Never updated or deleted by the client.
 
 ### `users/{uid}/langs/{lang}` (language settings)
 
@@ -84,11 +82,9 @@ Day keys use the `Pacific/Auckland` calendar day.
 
 `learnerName` (max 40 characters), `slowRate` (0.5 to 1.0, default 0.8), `activeLang` (optional, `ru` or `de`: the language the whole app is working in), `updatedAt`.
 
-**Legacy fields** `defaultTargetLang`, `defaultRegister` and `show { cyrillic, transliteration, respelling }` are still accepted by the rules so that a cached older copy of the app can keep saving its profile. The app no longer writes them. Their values are copied into the per-language settings by the migration script. They are removed in the cleanup release.
+## History: the move to per-language data
 
-## Migration (2026-12-15)
-
-`npm --prefix functions run migrate-langs` (run as `phrase-api`; `--dry-run` first, then `--apply`) copies each learner's legacy `saved` and `reviews` documents to `langs/{targetLang}/...`, creates `langs/{lang}` from the old profile, and sets `activeLang` from `defaultTargetLang`. It never deletes, skips anything that already exists at the new path, and checks per-learner, per-language counts. Run it again after the new app is live to catch anything a cached older copy wrote in the gap. A later release deletes the legacy documents and removes their rules.
+Until 2026-12-15 a learner's library and review history lived in flat `users/{uid}/saved` and `users/{uid}/reviews`, and the profile held `defaultTargetLang`, `defaultRegister` and `show`. The per-language release copied these into `users/{uid}/langs/{lang}/...` and kept the old paths and fields legal for one release. The cleanup release (2026-12-16 plan) backed the old documents up, deleted them, removed the old profile fields and removed their rules. Nothing reads or writes those paths or fields any more.
 
 ## Storage
 
@@ -104,7 +100,7 @@ Files are immutable: `Cache-Control: public, max-age=31536000, immutable`, `Cont
 - Anyone with a Google account can sign in. Only allow-listed users can make the function generate (checked in the function, not in the rules).
 - A signed-in user can read the shared phrases and shared audio, and nothing belonging to another user.
 - `phrases/**`, `users/{uid}/phrases/**`, both usage paths and all Storage writes are server-only.
-- A user writes only their own profile, `langs/{lang}` settings, `langs/{lang}/saved` and `langs/{lang}/reviews` documents (and, until the cleanup release, the legacy `saved` and `reviews`), with field lists, types and size limits enforced by the rules. A saved or review document's `targetLang` must match the language in its path.
+- A user writes only their own profile, `langs/{lang}` settings, `langs/{lang}/saved` and `langs/{lang}/reviews` documents, with field lists, types and size limits enforced by the rules. A saved or review document's `targetLang` must match the language in its path.
 
 ## Indexes
 

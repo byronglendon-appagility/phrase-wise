@@ -19,24 +19,13 @@ service cloud.firestore {
       return v in ['formal', 'informal'];
     }
 
-    // The profile accepts the legacy fields (defaultTargetLang, defaultRegister, show) for one release,
-    // so a cached older copy of the app can still save it. The current app writes only the first four.
-    function validLegacyShow(s) {
-      return s is map
-        && s.keys().hasOnly(['cyrillic', 'transliteration', 'respelling'])
-        && s.cyrillic is bool && s.transliteration is bool && s.respelling is bool;
-    }
-
     function validProfile(d) {
-      return d.keys().hasOnly(['learnerName', 'slowRate', 'activeLang', 'updatedAt', 'defaultTargetLang', 'defaultRegister', 'show'])
+      return d.keys().hasOnly(['learnerName', 'slowRate', 'activeLang', 'updatedAt'])
         && d.keys().hasAll(['learnerName', 'slowRate', 'updatedAt'])
         && d.learnerName is string && d.learnerName.size() <= 40
         && d.slowRate is number && d.slowRate >= 0.5 && d.slowRate <= 1.0
         && d.updatedAt is timestamp
-        && (!('activeLang' in d) || isLang(d.activeLang))
-        && (!('defaultTargetLang' in d) || isLang(d.defaultTargetLang))
-        && (!('defaultRegister' in d) || isRegister(d.defaultRegister))
-        && (!('show' in d) || validLegacyShow(d.show));
+        && (!('activeLang' in d) || isLang(d.activeLang));
     }
 
     // One learner's settings for one language. Its existence means the language has been added.
@@ -129,19 +118,6 @@ service cloud.firestore {
             && validReview(request.resource.data) && request.resource.data.targetLang == lang;
           allow update, delete: if false;
         }
-      }
-
-      // Legacy flat library and history (before 2026-12-15). Kept for one release so a cached older
-      // copy of the app keeps working while the migration script copies them. Removed in the cleanup release.
-      match /saved/{key} {
-        allow read, delete: if isOwner(uid);
-        allow create, update: if isOwner(uid) && validSaved(request.resource.data, key);
-      }
-
-      match /reviews/{id} {
-        allow read: if isOwner(uid);
-        allow create: if isOwner(uid) && validReview(request.resource.data);
-        allow update, delete: if false;
       }
     }
   }
