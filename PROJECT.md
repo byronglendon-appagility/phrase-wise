@@ -85,7 +85,6 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `src/lib/languages.ts` | The language registry: names, badge glyph, registers, which display options apply, first-run story line. The one client-side place a language is described |
 | `src/lib/langs.ts`, `src/lib/practiceQueue.ts` | Per-language settings and the active-language rules; the Practise queue builder |
 | `src/App.tsx`, `src/screens/`, `src/components/` | Three-tab shell (Say, Library, Practise) with a header (language chip and gear). Settings is a page opened from the gear. Sheets (`BottomSheet`) and the Settings page use the back-stack layers in `pushLayer`/`dropLayer` in `src/lib/backStack.ts` |
-| `functions/src/migrate/`, `functions/src/scripts/migrate-per-language.ts`, `functions/src/scripts/cleanup-legacy.ts` | One-off migration of the old flat `saved`/`reviews` into `users/{uid}/langs/{lang}/...`, and the cleanup that deletes the old copies after a local backup (see Running locally). Both are deleted once the production cleanup has finished |
 | `src/brands/<brand>/` | One folder per brand: `config.json` (name, tagline, wording, and `languages` / optional `defaultLanguage`), `tokens.css` (every colour), `wordmark.svg`, `favicon.svg`, three app icons, `apple-touch-icon.png`, `privacy.html`. `da-govorit` ships; `example` is a test fixture |
 | `src/brands/types.ts`, `src/lib/brand.ts` | The `BrandConfig` type, and the `brand` object the app reads its name, tagline and wording from |
 | `src/index.css` | Maps the brand's `--brand-*` roles to Tailwind colour names (`@theme`), plus the font faces. No hex values |
@@ -251,19 +250,5 @@ firebase emulators:start      # Auth, Functions, Firestore and Storage emulators
 ```
 
 Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm --prefix functions test`.
-
-**Per-language migration** (one-off, copies and never deletes; the default is a dry run):
-
-```bash
-cd functions && npm run migrate-langs            # dry run
-cd functions && npm run migrate-langs -- --apply # writes; needs the phrase-api identity unless the emulator is used
-```
-
-**Legacy cleanup** (one-off, run after the migration; the default is a dry run). It refuses to delete a document that has no copy at its new path, writes a backup file (default `~/da-govorit-backups`, never committed) and reads it back before the first delete:
-
-```bash
-cd functions && npm run cleanup-legacy            # dry run
-cd functions && npm run cleanup-legacy -- --apply # backup, delete, strip legacy profile fields, verify
-```
 
 The emulators do not emulate Vertex AI or Cloud TTS. Calls to them from the Functions emulator use whatever Google credentials are available, so use the isolated `phrase-api` credentials described in Stack rules, never the owner's main credentials.

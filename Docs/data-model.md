@@ -84,7 +84,7 @@ Day keys use the `Pacific/Auckland` calendar day.
 
 ## History: the move to per-language data
 
-Until 2026-12-15 a learner's library and review history lived in flat `users/{uid}/saved` and `users/{uid}/reviews`, and the profile held `defaultTargetLang`, `defaultRegister` and `show`. The per-language release copied these into `users/{uid}/langs/{lang}/...` and kept the old paths and fields legal for one release. The cleanup release (2026-12-16 plan) backed the old documents up, deleted them, removed the old profile fields and removed their rules. Nothing reads or writes those paths or fields any more.
+Until 2026-12-15 a learner's library and review history lived in flat `users/{uid}/saved` and `users/{uid}/reviews`, and the profile held `defaultTargetLang`, `defaultRegister` and `show`. The per-language release copied these into `users/{uid}/langs/{lang}/...` and kept the old paths and fields legal for one release. The cleanup release (2026-12-16 plan) backed the old documents up, deleted them, removed the old profile fields and removed their rules. Nothing reads or writes those paths or fields any more. The one-off scripts that did the copy and the delete were removed afterwards; they are in git history up to the cleanup release (PR #25).
 
 ## Storage
 
