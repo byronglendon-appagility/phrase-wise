@@ -18,7 +18,11 @@ let env: RulesTestEnvironment;
 
 const KEY = 'a'.repeat(64);
 
-const profile = () => ({
+// The only profile shape the rules accept.
+const newProfile = () => ({ learnerName: 'Test', slowRate: 0.8, activeLang: 'de', updatedAt: Timestamp.now() });
+
+// The fields the old app wrote, refused since the cleanup release.
+const legacyProfile = () => ({
   learnerName: 'Test',
   defaultTargetLang: 'ru',
   defaultRegister: 'formal',
@@ -26,9 +30,6 @@ const profile = () => ({
   show: { cyrillic: true, transliteration: true, respelling: true },
   updatedAt: Timestamp.now()
 });
-
-// The profile the current app writes. `profile()` above is the legacy shape a cached older copy still writes.
-const newProfile = () => ({ learnerName: 'Test', slowRate: 0.8, activeLang: 'de', updatedAt: Timestamp.now() });
 
 const langSettings = () => ({
   register: 'formal',
@@ -120,70 +121,70 @@ describe('firestore: shared phrases and server-only paths', () => {
 describe('firestore: profile', () => {
   it('lets the owner write a valid profile and read it back', async () => {
     const db = env.authenticatedContext('u1').firestore();
-    await assertSucceeds(setDoc(doc(db, 'users/u1'), profile()));
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), newProfile()));
     await assertSucceeds(getDoc(doc(db, 'users/u1')));
   });
   it('refuses writing or reading another user profile', async () => {
     const db = env.authenticatedContext('u2').firestore();
-    await assertFails(setDoc(doc(db, 'users/u1'), profile()));
+    await assertFails(setDoc(doc(db, 'users/u1'), newProfile()));
     await assertFails(getDoc(doc(db, 'users/u1')));
   });
   it('refuses an oversized name, an extra field and a bad slow rate', async () => {
     const db = env.authenticatedContext('u1').firestore();
-    await assertFails(setDoc(doc(db, 'users/u1'), { ...profile(), learnerName: 'x'.repeat(41) }));
-    await assertFails(setDoc(doc(db, 'users/u1'), { ...profile(), extra: 1 }));
-    await assertFails(setDoc(doc(db, 'users/u1'), { ...profile(), slowRate: 0.2 }));
-    await assertFails(setDoc(doc(db, 'users/u1'), { ...profile(), slowRate: 1.5 }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), learnerName: 'x'.repeat(41) }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), extra: 1 }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), slowRate: 0.2 }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), slowRate: 1.5 }));
   });
 });
 
 describe('firestore: saved phrases', () => {
   it('lets the owner save, update and delete a valid phrase', async () => {
     const db = env.authenticatedContext('u1').firestore();
-    const d = doc(db, `users/u1/saved/${KEY}`);
+    const d = doc(db, `users/u1/langs/ru/saved/${KEY}`);
     await assertSucceeds(setDoc(d, saved()));
     await assertSucceeds(setDoc(d, { ...saved(), status: 'learned', note: 'remember the stress' }));
     await assertSucceeds(deleteDoc(d));
   });
   it('refuses a note over 1000 characters, a bad status and a mismatched key', async () => {
     const db = env.authenticatedContext('u1').firestore();
-    const d = doc(db, `users/u1/saved/${KEY}`);
+    const d = doc(db, `users/u1/langs/ru/saved/${KEY}`);
     await assertFails(setDoc(d, { ...saved(), note: 'x'.repeat(1001) }));
     await assertFails(setDoc(d, { ...saved(), status: 'mastered' }));
     await assertFails(setDoc(d, { ...saved(), cacheKey: 'b'.repeat(64) }));
   });
   it('refuses another user reading or writing the library', async () => {
     await env.withSecurityRulesDisabled(async (ctx) => {
-      await setDoc(doc(ctx.firestore(), `users/u1/saved/${KEY}`), saved());
+      await setDoc(doc(ctx.firestore(), `users/u1/langs/ru/saved/${KEY}`), saved());
     });
     const db = env.authenticatedContext('u2').firestore();
-    await assertFails(getDoc(doc(db, `users/u1/saved/${KEY}`)));
-    await assertFails(setDoc(doc(db, `users/u1/saved/${KEY}`), saved()));
+    await assertFails(getDoc(doc(db, `users/u1/langs/ru/saved/${KEY}`)));
+    await assertFails(setDoc(doc(db, `users/u1/langs/ru/saved/${KEY}`), saved()));
   });
 });
 
 describe('firestore: reviews', () => {
   it('lets the owner append a review and read it', async () => {
     const db = env.authenticatedContext('u1').firestore();
-    const d = doc(db, 'users/u1/reviews/r1');
+    const d = doc(db, 'users/u1/langs/ru/reviews/r1');
     await assertSucceeds(setDoc(d, review()));
     await assertSucceeds(getDoc(d));
   });
   it('refuses updating or deleting a review', async () => {
     await env.withSecurityRulesDisabled(async (ctx) => {
-      await setDoc(doc(ctx.firestore(), 'users/u1/reviews/r1'), review());
+      await setDoc(doc(ctx.firestore(), 'users/u1/langs/ru/reviews/r1'), review());
     });
     const db = env.authenticatedContext('u1').firestore();
-    await assertFails(updateDoc(doc(db, 'users/u1/reviews/r1'), { result: 'not_yet' }));
-    await assertFails(deleteDoc(doc(db, 'users/u1/reviews/r1')));
+    await assertFails(updateDoc(doc(db, 'users/u1/langs/ru/reviews/r1'), { result: 'not_yet' }));
+    await assertFails(deleteDoc(doc(db, 'users/u1/langs/ru/reviews/r1')));
   });
   it('refuses a bad result and another user reading', async () => {
     const db = env.authenticatedContext('u1').firestore();
-    await assertFails(setDoc(doc(db, 'users/u1/reviews/r2'), { ...review(), result: 'maybe' }));
+    await assertFails(setDoc(doc(db, 'users/u1/langs/ru/reviews/r2'), { ...review(), result: 'maybe' }));
     await env.withSecurityRulesDisabled(async (ctx) => {
-      await setDoc(doc(ctx.firestore(), 'users/u1/reviews/r1'), review());
+      await setDoc(doc(ctx.firestore(), 'users/u1/langs/ru/reviews/r1'), review());
     });
-    await assertFails(getDoc(doc(env.authenticatedContext('u2').firestore(), 'users/u1/reviews/r1')));
+    await assertFails(getDoc(doc(env.authenticatedContext('u2').firestore(), 'users/u1/langs/ru/reviews/r1')));
   });
 });
 
@@ -204,7 +205,7 @@ describe('storage', () => {
   });
 });
 
-describe('firestore: profile (current shape and legacy shape)', () => {
+describe('firestore: profile (current shape only)', () => {
   it('lets the owner write the current profile, with or without an active language', async () => {
     const db = env.authenticatedContext('u1').firestore();
     await assertSucceeds(setDoc(doc(db, 'users/u1'), newProfile()));
@@ -219,12 +220,12 @@ describe('firestore: profile (current shape and legacy shape)', () => {
     void _unused;
     await assertFails(setDoc(doc(db, 'users/u1'), without));
   });
-  it('still accepts the legacy shape and refuses a bad legacy value', async () => {
+  it('refuses a profile that carries a field the old app wrote', async () => {
     const db = env.authenticatedContext('u1').firestore();
-    await assertSucceeds(setDoc(doc(db, 'users/u1'), profile()));
-    await assertSucceeds(setDoc(doc(db, 'users/u1'), { ...profile(), activeLang: 'ru' }));
-    await assertFails(setDoc(doc(db, 'users/u1'), { ...profile(), defaultTargetLang: 'xx' }));
-    await assertFails(setDoc(doc(db, 'users/u1'), { ...profile(), show: { cyrillic: true } }));
+    await assertFails(setDoc(doc(db, 'users/u1'), legacyProfile()));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), defaultTargetLang: 'ru' }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), defaultRegister: 'formal' }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), show: { cyrillic: true, transliteration: true, respelling: true } }));
   });
 });
 
@@ -283,9 +284,14 @@ describe('firestore: per-language saved phrases', () => {
     await assertFails(getDoc(doc(db, `users/u1/langs/ru/saved/${KEY}`)));
     await assertFails(setDoc(doc(db, `users/u1/langs/ru/saved/${KEY}`), saved()));
   });
-  it('still lets the owner use the legacy flat library for one release', async () => {
+  it('refuses the old flat library: create, read and delete', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), `users/u1/saved/${KEY}`), saved());
+    });
     const db = env.authenticatedContext('u1').firestore();
-    await assertSucceeds(setDoc(doc(db, `users/u1/saved/${KEY}`), saved()));
+    await assertFails(setDoc(doc(db, `users/u1/saved/${'b'.repeat(64)}`), { ...saved(), cacheKey: 'b'.repeat(64) }));
+    await assertFails(getDoc(doc(db, `users/u1/saved/${KEY}`)));
+    await assertFails(deleteDoc(doc(db, `users/u1/saved/${KEY}`)));
   });
 });
 
@@ -309,8 +315,12 @@ describe('firestore: per-language reviews', () => {
     await assertFails(deleteDoc(doc(db, 'users/u1/langs/ru/reviews/r1')));
     await assertFails(getDoc(doc(env.authenticatedContext('u2').firestore(), 'users/u1/langs/ru/reviews/r1')));
   });
-  it('still lets the owner append to the legacy flat history for one release', async () => {
+  it('refuses the old flat history: create and read', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users/u1/reviews/r1'), review());
+    });
     const db = env.authenticatedContext('u1').firestore();
-    await assertSucceeds(setDoc(doc(db, 'users/u1/reviews/r9'), review()));
+    await assertFails(setDoc(doc(db, 'users/u1/reviews/r9'), review()));
+    await assertFails(getDoc(doc(db, 'users/u1/reviews/r1')));
   });
 });

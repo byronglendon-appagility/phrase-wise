@@ -11,11 +11,7 @@ export const DEFAULT_PROFILE: ProfileValues = {
   activeLang: null
 };
 
-/**
- * Live profile. A person who has never saved settings gets the defaults. The legacy fields an older
- * copy of the app wrote (defaultTargetLang, defaultRegister, show) are ignored: the migration script
- * copies them into the per-language settings.
- */
+/** Live profile. A person who has never saved settings gets the defaults. */
 export function watchProfile(uid: string, cb: (p: Profile) => void): Unsubscribe {
   return onSnapshot(
     doc(db, 'users', uid),
