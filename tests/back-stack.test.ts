@@ -1,7 +1,7 @@
 // Unit tests for the back stack (src/lib/backStack.ts). Run with `npm run test:nav`.
 // A fake history stands in for window.history. Like the browser, go() only moves the cursor:
 // the test delivers the popstate itself, so it controls when the move "lands".
-import { beforeEach, describe, it } from 'node:test';
+import { afterEach, beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { createBackStack, type BackStack, type HistoryLike } from '../src/lib/backStack.ts';
 
@@ -145,3 +145,100 @@ describe('back stack', () => {
     assert.deepEqual(backs, []);
   });
 });
+
+describe('exit guard', () => {
+  let history: FakeHistory;
+  let stack: BackStack;
+  let warnings: number;
+  let leftApp: number;
+  let remove: () => void;
+
+  beforeEach(() => {
+    mock.timers.enable({ apis: ['setTimeout'] });
+    warnings = 0;
+    leftApp = 0;
+    stack = createBackStack({
+      get state() {
+        return history.state;
+      },
+      pushState: (s, u) => history.pushState(s, u),
+      replaceState: (s, u) => history.replaceState(s, u),
+      // A step back off the first entry is the app closing.
+      go: (d) => {
+        if (d === -1 && history.cursor === 0) leftApp += 1;
+        history.go(d);
+      }
+    });
+    history = fakeHistory((state) => stack.handlePop(state));
+    stack.init();
+    remove = stack.guardRoot(() => (warnings += 1), 3000);
+  });
+
+  afterEach(() => {
+    mock.timers.reset();
+  });
+
+  const pressBack = (): void => {
+    history.go(-1);
+    history.land();
+  };
+
+  it('puts one entry above the root', () => {
+    assert.equal(history.cursor, 1);
+    assert.deepEqual(history.entries[1], { depth: 1 });
+  });
+
+  it('the first Back warns and stays in the app', () => {
+    pressBack();
+    assert.equal(warnings, 1);
+    assert.equal(leftApp, 0);
+    mock.timers.tick(0); // the guard puts itself back
+    assert.equal(history.cursor, 1);
+  });
+
+  it('a second Back inside the window leaves', () => {
+    pressBack();
+    mock.timers.tick(0);
+    mock.timers.tick(1000);
+    pressBack();
+    assert.equal(warnings, 1);
+    assert.equal(leftApp, 1);
+  });
+
+  it('after the window the first Back warns again', () => {
+    pressBack();
+    mock.timers.tick(0);
+    mock.timers.tick(3000);
+    pressBack();
+    assert.equal(warnings, 2);
+    assert.equal(leftApp, 0);
+  });
+
+  it('layers above the guard unwind first, and the guard is only reached at the bottom', () => {
+    const backs: string[] = [];
+    stack.push(() => backs.push('tab'));
+    stack.push(() => backs.push('session'));
+    pressBack();
+    pressBack();
+    assert.deepEqual(backs, ['session', 'tab']);
+    assert.equal(warnings, 0);
+    pressBack();
+    assert.equal(warnings, 1);
+  });
+
+  it('removing the guard takes its entry and the layers above it away', () => {
+    remove();
+    history.land(); // the popstate the removal caused
+    assert.equal(history.cursor, 0);
+    pressBack();
+    assert.equal(warnings, 0);
+  });
+
+  it('removing the guard while its re-arm is pending stops the re-arm', () => {
+    pressBack();
+    remove();
+    mock.timers.tick(0);
+    assert.equal(history.entries.length, 2, 'no new entry was pushed');
+  });
+});
+

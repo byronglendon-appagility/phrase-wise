@@ -6,7 +6,7 @@ import LanguageSheet from './components/LanguageSheet';
 import TabBar, { type Tab } from './components/TabBar';
 import Toast, { type ToastData } from './components/Toast';
 import { cacheMissingClips } from './lib/audio';
-import { dropLayer, pushLayer } from './lib/backStack';
+import { armExitGuard, dropLayer, pushLayer } from './lib/backStack';
 import { brand } from './lib/brand';
 import { initAuth } from './lib/firebase';
 import { languageName } from './lib/languages';
@@ -64,6 +64,8 @@ function Signed({ uid }: { uid: string }): ReactNode {
   // The layer for the Settings page, which sits on top of whichever tab is open.
   const settingsLayer = useRef<number | null>(null);
   const autoStarted = useRef(false);
+  // Removes the "Press Back again to exit" guard. Null in a browser tab, where there is none.
+  const exitGuard = useRef<(() => void) | null>(null);
 
   useEffect(() => watchProfile(uid, setProfile), [uid]);
   useEffect(
@@ -135,6 +137,16 @@ function Signed({ uid }: { uid: string }): ReactNode {
       return { ...next, id: nextToastId++ };
     });
   }, []);
+
+  // In the installed app, the first Back from the bottom screen warns instead of closing the app. This is
+  // armed before any other layer is pushed, so it sits underneath all of them. Signing out removes it.
+  useEffect(() => {
+    exitGuard.current = armExitGuard(() => showToast({ message: 'Press Back again to exit', ms: 2500 }));
+    return () => {
+      exitGuard.current?.();
+      exitGuard.current = null;
+    };
+  }, [showToast]);
 
   function closeSettings(): void {
     if (settingsLayer.current !== null) {
@@ -232,7 +244,16 @@ function Signed({ uid }: { uid: string }): ReactNode {
         {/* The screens stay mounted under Settings, and the Say screen under the other tabs, so a result or a
             practice session is still there when you come back. A new key on a language switch discards all of it. */}
         <div hidden={settingsOpen || tab !== 'say'}>
-          <SayScreen key={activeLang} uid={uid} lang={activeLang} profile={profile} settings={settings} library={library} />
+          <SayScreen
+            key={activeLang}
+            uid={uid}
+            lang={activeLang}
+            profile={profile}
+            settings={settings}
+            library={library}
+            libraryReady={libState?.lang === activeLang}
+            showToast={showToast}
+          />
         </div>
         {tab === 'library' && (
           <div hidden={settingsOpen}>

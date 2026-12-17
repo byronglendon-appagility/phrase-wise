@@ -4,9 +4,9 @@ import { PlayIcon } from '../components/icons';
 import PhraseDetailSheet from '../components/PhraseDetailSheet';
 import StressText from '../components/StressText';
 import type { ToastData } from '../components/Toast';
-import { playClip, uncacheClip } from '../lib/audio';
+import { playClip } from '../lib/audio';
 import { languageName } from '../lib/languages';
-import { removeSaved, restoreSaved, updateSaved } from '../lib/library';
+import { removeWithUndo, updateSaved } from '../lib/library';
 import type { DisplaySettings, SavedPhrase, SavedStatus, SortOrder, TargetLang } from '../types';
 
 type Filter = 'all' | SavedStatus;
@@ -23,8 +23,6 @@ const SORTS: { value: SortOrder; label: string }[] = [
   { value: 'az', label: 'A to Z' },
   { value: 'needs_work', label: 'Needs work' }
 ];
-
-const UNDO_MS = 5000;
 
 interface Props {
   uid: string;
@@ -70,22 +68,8 @@ export default function LibraryScreen({ uid, lang, library, slowRate, display, s
   }
 
   async function remove(item: SavedPhrase): Promise<void> {
-    await removeSaved(uid, lang, item.cacheKey);
+    await removeWithUndo(uid, item, showToast, setError);
     setOpenKey(null);
-    showToast({
-      message: 'Removed from your library',
-      ms: UNDO_MS,
-      action: {
-        label: 'Undo',
-        run: () => {
-          restoreSaved(uid, item).catch(() => setError('Could not put that phrase back. Please try again.'));
-        }
-      },
-      // The offline copy of the clip is only dropped once Undo is no longer possible.
-      onExpire: () => {
-        void uncacheClip(item.audioPath).catch(() => undefined);
-      }
-    });
   }
 
   return (
