@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test:nav": "node --test tests/back-stack.test.ts",
+    "test:autosave": "node --test tests/auto-save.test.ts",
     "test:brand": "node --test tests/brand.test.ts",
     "test:lang": "node --test tests/languages.test.ts",
     "test:practice": "node --test tests/practice-queue.test.ts",

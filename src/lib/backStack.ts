@@ -20,6 +20,11 @@ export interface BackStack {
   handlePop(state: unknown): void;
   /** Mark the current entry as the root (depth 0). Call once at startup. */
   init(): void;
+  /**
+   * Put a guard under every other layer, so Back from the root warns before it leaves. The first Back
+   * calls `onWarn` and stays; a second Back within `windowMs` leaves. Returns a function that removes the guard.
+   */
+  guardRoot(onWarn: () => void, windowMs: number): () => void;
 }
 
 interface Layer {
@@ -51,7 +56,7 @@ export function createBackStack(history: HistoryLike): BackStack {
     history.pushState({ depth: layers.length }, '');
   }
 
-  return {
+  const api: BackStack = {
     init(): void {
       // No URL argument, so the address bar is unchanged.
       history.replaceState({ depth: 0 }, '');
@@ -101,8 +106,51 @@ export function createBackStack(history: HistoryLike): BackStack {
         ignoredPops += 1;
         history.go(layers.length - target);
       }
+    },
+
+    guardRoot(onWarn: () => void, windowMs: number): () => void {
+      let windowOpen = false;
+      let disposed = false;
+      let current: number | null = null;
+      let windowTimer: ReturnType<typeof setTimeout> | undefined;
+      let rearmTimer: ReturnType<typeof setTimeout> | undefined;
+
+      function arm(): void {
+        current = api.push(onGuardBack);
+      }
+
+      function onGuardBack(): void {
+        current = null;
+        if (disposed) return;
+        if (windowOpen) {
+          // The second Back: leave. We are on the app's first history entry, so one more step back exits.
+          clearTimeout(windowTimer);
+          windowOpen = false;
+          history.go(-1);
+          return;
+        }
+        windowOpen = true;
+        windowTimer = setTimeout(() => {
+          windowOpen = false;
+        }, windowMs);
+        onWarn();
+        // Not now: this runs inside the loop that unwinds the stack, which would pop the new guard straight away.
+        rearmTimer = setTimeout(() => {
+          if (!disposed) arm();
+        }, 0);
+      }
+
+      arm();
+      return () => {
+        disposed = true;
+        clearTimeout(windowTimer);
+        clearTimeout(rearmTimer);
+        if (current !== null) api.drop(current);
+        current = null;
+      };
     }
   };
+  return api;
 }
 
 let stack: BackStack | null = null;
@@ -115,6 +163,27 @@ function browserStack(): BackStack {
 
 function onPop(event: PopStateEvent): void {
   browserStack().handlePop(event.state);
+}
+
+/** True in the installed app (home-screen icon), where Back would close the app. False in a normal browser tab. */
+function isInstalledApp(): boolean {
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+/** How long after the warning a second Back still leaves. */
+const EXIT_WINDOW_MS = 3000;
+
+/**
+ * In the installed app, make the first Back from the bottom screen warn instead of closing the app.
+ * Does nothing in a browser tab, where Back should just go to the previous page. Returns a function
+ * that removes the guard, or null when none was installed.
+ */
+export function armExitGuard(onWarn: () => void): (() => void) | null {
+  if (!isInstalledApp()) return null;
+  return browserStack().guardRoot(onWarn, EXIT_WINDOW_MS);
 }
 
 /** Call once at startup, outside React (StrictMode runs effects twice). */

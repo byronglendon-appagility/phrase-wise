@@ -62,7 +62,7 @@ Day keys use the `Pacific/Auckland` calendar day.
 
 ### `users/{uid}/langs/{lang}/saved/{key}`
 
-`lang` is `ru` or `de`. `cacheKey`, `scope`, `targetLang` (must equal `lang`), `register`, `snapshot { sourceText, translation, transliteration, respelling }`, `audioPath`, `status` (`practising`, `learned`, `parked`), `note` (max 1000 characters), `savedAt`, `lastPractisedAt` (or null), and optionally `lastResult` (`got_it`, `not_yet` or null: the result of the latest review, kept here so Practise and the Library sort never need to read the history). A document without `lastResult` is treated as null.
+`lang` is `ru` or `de`. `cacheKey`, `scope`, `targetLang` (must equal `lang`), `register`, `snapshot { sourceText, translation, transliteration, respelling }`, `audioPath`, `status` (`practising`, `learned`, `parked`; a phrase looked up on the Say tab is saved automatically as `parked`, a starter phrase saved by hand starts as `practising`), `note` (max 1000 characters), `savedAt`, `lastPractisedAt` (or null), and optionally `lastResult` (`got_it`, `not_yet` or null: the result of the latest review, kept here so Practise and the Library sort never need to read the history). A document without `lastResult` is treated as null.
 
 ### `users/{uid}/langs/{lang}/reviews/{autoId}`
 
