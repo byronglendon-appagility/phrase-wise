@@ -1,0 +1,43 @@
+/* Steel-blue brand tokens: the original Da Govorit look (a muted steel blue on a warm off-white page,
+   burnt-orange stress marks). Colour values live only in a brand's tokens.css and its image files
+   (AGENTS.md Rule 5, PROJECT.md → Design system). The app reads the --brand-* roles below, which
+   src/index.css maps to Tailwind's --color-* names. Values marked "original" come from the first
+   theme; the rest were added later when the app grew new colour roles (see README.md). */
+:root {
+  /* Primitives */
+  --steel: #2F5D8A; /* original primary */
+  --steel-pressed: #234A70;
+  --steel-soft: #E6EDF4;
+  --orange: #C2410C; /* original stress colour; also the wordmark accent */
+  --warm-0: #FFFFFF;
+  --warm-50: #F7F6F2; /* original page */
+  --warm-100: #F1EFE9;
+  --warm-200: #E2E0D8; /* original line */
+  --warm-500: #85827A;
+  --slate-600: #5F6672; /* original #6B7280 darkened to reach 4.5 : 1 on the page */
+  --ink-900: #1F2328; /* original ink */
+  --green-700: #2E7D32; /* original success */
+  --amber-800: #8F3A00;
+  --amber-50: #FDF3E7;
+
+  /* Roles: the only names the app reads. */
+  --brand-page: var(--warm-50);
+  --brand-surface: var(--warm-0);
+  --brand-surface-sunk: var(--warm-100);
+  --brand-ink: var(--ink-900);
+  --brand-muted: var(--slate-600);
+  --brand-line: var(--warm-200); /* dividers and card borders (decorative) */
+  --brand-line-strong: var(--warm-500); /* input and control outlines (3 : 1) */
+  --brand-primary: var(--steel);
+  --brand-primary-pressed: var(--steel-pressed);
+  --brand-primary-soft: var(--steel-soft);
+  --brand-on-primary: var(--warm-0);
+  --brand-accent: var(--orange);
+  --brand-stress: var(--orange);
+  --brand-success: var(--green-700);
+  --brand-on-success: var(--warm-0);
+  --brand-error: var(--amber-800);
+  --brand-error-soft: var(--amber-50);
+  --brand-focus: var(--steel);
+  --brand-scrim: #1F232866;
+}

@@ -13,7 +13,7 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "paths": { "@brand/*": ["./src/brands/da-govorit/*"] },
+    "paths": { "@brand/*": ["./src/brands/steel-blue/*"] },
     "types": ["vite/client", "vite-plugin-pwa/react", "node"]
   },
   "include": ["src", "tests", "scripts", "vite.config.ts"]

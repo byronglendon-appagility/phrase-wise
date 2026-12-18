@@ -63,7 +63,7 @@ function brandHtml(brand: BrandConfig, themeColor: string): Plugin {
 // In dev, /api goes to the Functions emulator (region australia-southeast1).
 export default defineConfig(({ mode }) => {
   // Which folder under src/brands/ to build with. Set VITE_BRAND to re-skin the whole app.
-  const brandId = loadEnv(mode, process.cwd(), 'VITE_').VITE_BRAND || 'da-govorit';
+  const brandId = loadEnv(mode, process.cwd(), 'VITE_').VITE_BRAND || 'steel-blue';
   const dir = brandDir(brandId);
   const brand = readBrandConfig(brandId);
   const primary = brandColour(brandId, 'primary');

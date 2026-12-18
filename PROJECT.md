@@ -86,15 +86,15 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `src/lib/languages.ts` | The language registry: names, badge glyph, registers, which display options apply, whether the language is gendered, first-run story line. The one client-side place a language is described |
 | `src/lib/langs.ts`, `src/lib/practiceQueue.ts` | Per-language settings and the active-language rules; the Practise queue builder |
 | `src/App.tsx`, `src/screens/`, `src/components/` | Three-tab shell (Say, Library, Practise) with a header (language chip and gear). Settings is a page opened from the gear. Sheets (`BottomSheet`) and the Settings page use the back-stack layers in `pushLayer`/`dropLayer` in `src/lib/backStack.ts`. In the installed app only, `armExitGuard` puts a bottom layer under them so the first Back from the Say tab shows "Press Back again to exit" and a second within 3 seconds leaves. A phrase looked up on Say saves itself (`src/lib/autoSave.ts`) |
-| `src/brands/<brand>/` | One folder per brand: `config.json` (name, tagline, wording, and `languages` / optional `defaultLanguage`), `tokens.css` (every colour), `wordmark.svg`, `favicon.svg`, three app icons, `apple-touch-icon.png`, `privacy.html`. `da-govorit` ships; `example` is a test fixture |
+| `src/brands/<brand>/` | One folder per brand: `config.json` (name, tagline, wording, and `languages` / optional `defaultLanguage`), `tokens.css` (every colour), `wordmark.svg`, `favicon.svg`, three app icons, `apple-touch-icon.png`, `privacy.html`. `steel-blue` (default) and `russian-flag` ship; `example` is a test fixture |
 | `src/brands/types.ts`, `src/lib/brand.ts` | The `BrandConfig` type, and the `brand` object the app reads its name, tagline and wording from |
 | `src/index.css` | Maps the brand's `--brand-*` roles to Tailwind colour names (`@theme`), plus the font faces. No hex values |
 | `scripts/lib/brand-tokens.ts` | Node-only reader of a brand folder (text, roles, hex). Used by `vite.config.ts` and `tests/brand.test.ts` |
-| `scripts/brand/da-govorit-assets.py` | Rebuilds the Da Govorit wordmark, favicon and icons from `tokens.css` (see the brand's README) |
+| `scripts/brand/brand-assets.py` | Rebuilds a theme's wordmark, favicon and icons from its `tokens.css`: `python3 -I scripts/brand/brand-assets.py <font-dir> <brand>` (see the theme's README) |
 | `firestore.rules` / `storage.rules` | Security rules |
 | `storage-cors.json` | CORS setting for the Storage bucket. Applied by hand: `gcloud storage buckets update gs://phrase-wise.firebasestorage.app --cors-file=storage-cors.json --project=phrase-wise` |
 | `vite.config.ts` | Vite and PWA setup. Picks the brand from `VITE_BRAND`, serves and emits its icons and `privacy.html`, and writes the title, manifest and theme colours from it |
-| `src/brands/da-govorit/privacy.html` | The privacy policy page, served at `/privacy.html` and linked from the sign-in screen and Settings. Contact: support@appagility.ai |
+| `src/brands/steel-blue/privacy.html` (and the same page in `russian-flag`) | The privacy policy page, served at `/privacy.html` and linked from the sign-in screen and Settings. Contact: support@appagility.ai |
 | `redirect/index.html` | Fallback page for the old `phrase-wise` Hosting site, which redirects everything to `da-govorit.web.app` |
 | `src/lib/audio.ts` | Playback, plus the offline clip store (Cache Storage `phrasewise-audio-v1`, entries at `/__audio/<audioPath>`) |
 | `src/components/Banners.tsx` | Offline notice, and the "new version ready" prompt that also registers the service worker |
@@ -117,7 +117,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 
 ## Design system
 
-**The app is brand-neutral.** Everything that makes it Da Govorit lives in one folder, `src/brands/da-govorit/`, chosen at build time by `VITE_BRAND` (default `da-govorit`). To re-skin or rebrand, add a folder with the same nine files and build with `VITE_BRAND=<folder>`. `src/brands/example/` proves this and is built by `npm run test:brand`.
+**The app is brand-neutral.** Everything that makes it look like Da Govorit lives in one theme folder under `src/brands/`, chosen at build time by `VITE_BRAND`. Two themes ship: **`steel-blue`** (the default and the live theme, the original look: muted steel blue on a warm off-white page, orange stress marks) and **`russian-flag`** (the flag-blue look of 14 December 2026, kept but not built unless `VITE_BRAND=russian-flag`). Both carry the app name "Da Govorit". To add a theme, add a folder with the same nine files and build with `VITE_BRAND=<folder>`. `src/brands/example/` is a test fixture. `npm run test:brand` checks all three.
 
 **Rule 5 in practice:** a hex colour may appear only inside `src/brands/**`. Components use the role classes below. `tests/brand.test.ts` fails if a hex or the product name appears elsewhere in `src/`.
 
@@ -129,9 +129,9 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `text-ink`, `text-muted` | Body text, secondary text |
 | `border-line`, `border-line-strong` | Dividers and card borders, and control outlines (3 : 1 contrast) |
 | `bg-primary`, `bg-primary-pressed`, `bg-primary-soft`, `text-on-primary` | Main actions, their pressed and tinted states, and text on them |
-| `text-stress` | Stress marks in Russian only. **Red means stress and nothing else** |
+| `text-stress` | Stress marks in Russian only. **The stress colour (orange in steel-blue, red in russian-flag) means stress and nothing else** |
 | `bg-success`, `text-on-success` | Success actions and states |
-| `text-error`, `bg-error-soft` | Errors. Amber with a warning icon (`ErrorNote`), never red |
+| `text-error`, `bg-error-soft` | Errors. Amber with a warning icon (`ErrorNote`), never the stress colour |
 | `--color-focus`, `--color-scrim`, `--color-accent` | Focus ring, overlay, brand accent (the wordmark) |
 
 **Contrast:** `npm run test:brand` checks every brand's pairs against WCAG AA (4.5 : 1 for text, 3 : 1 for control outlines).
@@ -202,7 +202,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 
 | Variable | Client or server | Purpose |
 |----------|-----------------|---------|
-| `VITE_BRAND` | Client-visible, build time | Folder under `src/brands/` to build. Default `da-govorit`. Not set on the hosting platform for production |
+| `VITE_BRAND` | Client-visible, build time | Folder under `src/brands/` to build. Default `steel-blue`. Not set on the hosting platform for production |
 | `ALLOWED_EMAILS` | Server (`defineString` param, `functions/.env.phrase-wise`, gitignored) | Comma-separated Google accounts allowed to generate phrases |
 | `ALLOWED_DOMAINS` | Server (same file) | Comma-separated domains allowed to generate phrases |
 
