@@ -3,12 +3,16 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   AUDIO_FORMAT,
+  DEFAULT_SPEAKER_GENDER,
   GLOBAL_DAILY_CAP,
+  LANGS,
   MAX_CHARS,
   TEXT_GEN_CONFIG,
   TEXT_MODEL,
   TTS_MODEL,
-  USER_DAILY_CAP
+  USER_DAILY_CAP,
+  isSpeakerGender,
+  isTargetLang
 } from '../config.js';
 import { cacheKey } from '../normalise.js';
 import { buildPrompt } from '../translate.js';
@@ -50,5 +54,32 @@ describe('prompt', () => {
     assert.doesNotMatch(buildPrompt('Hi', 'de', 'formal'), /U\+0301/);
     assert.match(buildPrompt('Hi', 'de', 'formal'), /Sie/);
     assert.match(buildPrompt('Hi', 'de', 'informal'), /du/);
+  });
+});
+
+describe('languages', () => {
+  it('knows Russian, German and Hindi, and nothing else', () => {
+    assert.deepEqual(Object.keys(LANGS).sort(), ['de', 'hi', 'ru']);
+    assert.equal(isTargetLang('hi'), true);
+    assert.equal(isTargetLang('xx'), false);
+  });
+  it('marks only Hindi as gendered', () => {
+    assert.deepEqual(
+      Object.entries(LANGS).filter(([, c]) => c.gendered).map(([code]) => code),
+      ['hi']
+    );
+  });
+  it('only Russian carries a stress mark, and Hindi is romanised', () => {
+    assert.equal(LANGS.ru.stress, true);
+    assert.equal(LANGS.de.stress, false);
+    assert.equal(LANGS.hi.stress, false);
+    assert.equal(LANGS.hi.romanised, true);
+    assert.equal(LANGS.de.romanised, false);
+  });
+  it('defaults the speaker to female and accepts only female or male', () => {
+    assert.equal(DEFAULT_SPEAKER_GENDER, 'female');
+    assert.equal(isSpeakerGender('male'), true);
+    assert.equal(isSpeakerGender('other'), false);
+    assert.equal(isSpeakerGender(undefined), false);
   });
 });

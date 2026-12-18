@@ -1,11 +1,13 @@
 import { useState, type ReactNode } from 'react';
 import ErrorNote from '../components/ErrorNote';
 import PhraseResult, { type PhraseResultData } from '../components/PhraseResult';
+import SpeakerCard from '../components/SpeakerCard';
 import StarterList from '../components/StarterList';
 import type { ToastData } from '../components/Toast';
 import { requestPhrase } from '../lib/api';
 import { languageName } from '../lib/languages';
 import { describeApiError } from '../lib/messages';
+import { speakerFor } from '../lib/speaker';
 import type { LangSettings, PhraseResponse, Profile, Register, SavedPhrase, TargetLang } from '../types';
 
 const MAX_CHARS = 200;
@@ -43,7 +45,12 @@ export default function SayScreen({ uid, lang, profile, settings, library, libra
     }
     setError('');
     try {
-      const res: PhraseResponse = await requestPhrase({ text: sourceText, targetLang: lang, register });
+      const res: PhraseResponse = await requestPhrase({
+        text: sourceText,
+        targetLang: lang,
+        register,
+        speakerGender: speakerFor(lang, profile)
+      });
       setResult({ cacheKey: res.cacheKey, scope: res.scope, phrase: res.phrase });
     } catch (err: unknown) {
       setError(describeApiError(err));
@@ -101,6 +108,8 @@ export default function SayScreen({ uid, lang, profile, settings, library, libra
           showToast={showToast}
         />
       )}
+
+      <SpeakerCard uid={uid} lang={lang} profile={profile} />
 
       {/* With nothing typed the starter list is the page; with a result it sits below it. */}
       <StarterList uid={uid} lang={lang} profile={profile} display={settings.display} library={library} />

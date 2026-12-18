@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { cacheKey, germanSounds, normaliseText, stripStress } from '../normalise.js';
+import { GOLDEN_KEYS } from './golden.js';
 
 describe('normaliseText', () => {
   it('trims, collapses spaces, lowercases and drops a trailing . or !', () => {
@@ -27,6 +28,35 @@ describe('cacheKey', () => {
   it('changes with language, text and register', () => {
     assert.notEqual(cacheKey(base), cacheKey({ ...base, targetLang: 'de' }));
     assert.notEqual(cacheKey(base), cacheKey({ ...base, normalisedText: 'thanks' }));
+    assert.notEqual(cacheKey(base), cacheKey({ ...base, register: 'informal' }));
+  });
+});
+
+describe('cacheKey, Russian and German (unchanged by Hindi)', () => {
+  for (const [name, expected] of Object.entries(GOLDEN_KEYS)) {
+    it(`${name} keeps its key`, () => {
+      const [lang, register, text] = name.split('|') as ['ru' | 'de', 'formal' | 'informal', string];
+      assert.equal(cacheKey({ targetLang: lang, normalisedText: normaliseText(text), register }), expected);
+    });
+  }
+  it('ignores a speaker gender', () => {
+    const base = { targetLang: 'ru', normalisedText: 'thank you', register: 'formal' } as const;
+    assert.equal(cacheKey({ ...base, speakerGender: 'male' }), cacheKey(base));
+    assert.equal(cacheKey({ ...base, targetLang: 'de', speakerGender: 'male' }), cacheKey({ ...base, targetLang: 'de' }));
+  });
+});
+
+describe('cacheKey, Hindi', () => {
+  const base = { targetLang: 'hi', normalisedText: 'thank you', register: 'formal' } as const;
+  it('differs for female and male', () => {
+    assert.notEqual(cacheKey({ ...base, speakerGender: 'female' }), cacheKey({ ...base, speakerGender: 'male' }));
+  });
+  it('treats a missing gender as female', () => {
+    assert.equal(cacheKey(base), cacheKey({ ...base, speakerGender: 'female' }));
+  });
+  it('differs from the same text in Russian and German, and by register', () => {
+    assert.notEqual(cacheKey(base), cacheKey({ ...base, targetLang: 'ru' }));
+    assert.notEqual(cacheKey(base), cacheKey({ ...base, targetLang: 'de' }));
     assert.notEqual(cacheKey(base), cacheKey({ ...base, register: 'informal' }));
   });
 });
