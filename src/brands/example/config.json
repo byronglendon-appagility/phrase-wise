@@ -6,7 +6,8 @@
   "signInBlurb": "This brand exists only for tests.",
   "languages": [
     "ru",
-    "de"
+    "de",
+    "hi"
   ],
   "defaultLanguage": "de"
 }

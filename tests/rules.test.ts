@@ -220,12 +220,47 @@ describe('firestore: profile (current shape only)', () => {
     void _unused;
     await assertFails(setDoc(doc(db, 'users/u1'), without));
   });
+  it('accepts a speaker gender of female or male, and a profile without one', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), { ...newProfile(), speakerGender: 'female' }));
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), { ...newProfile(), speakerGender: 'male' }));
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), newProfile()));
+  });
+  it('refuses any other speaker gender', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), speakerGender: 'other' }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), speakerGender: 1 }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), speakerGender: null }));
+  });
+  it('accepts Hindi as the active language', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), { ...newProfile(), activeLang: 'hi' }));
+  });
   it('refuses a profile that carries a field the old app wrote', async () => {
     const db = env.authenticatedContext('u1').firestore();
     await assertFails(setDoc(doc(db, 'users/u1'), legacyProfile()));
     await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), defaultTargetLang: 'ru' }));
     await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), defaultRegister: 'formal' }));
     await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), show: { cyrillic: true, transliteration: true, respelling: true } }));
+  });
+});
+
+describe('firestore: Hindi data', () => {
+  it('lets the owner keep Hindi settings, a saved phrase and a review under langs/hi', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertSucceeds(setDoc(doc(db, 'users/u1/langs/hi'), langSettings()));
+    await assertSucceeds(
+      setDoc(doc(db, `users/u1/langs/hi/saved/${KEY}`), {
+        ...saved(),
+        targetLang: 'hi',
+        snapshot: { sourceText: 'Thank you', translation: 'धन्यवाद', transliteration: 'dhanyavaad', respelling: 'dhun-yuh-VAAD' }
+      })
+    );
+    await assertSucceeds(setDoc(doc(db, 'users/u1/langs/hi/reviews/r1'), { ...review(), targetLang: 'hi' }));
+  });
+  it('still refuses a Hindi phrase saved under another language', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertFails(setDoc(doc(db, `users/u1/langs/ru/saved/${KEY}`), { ...saved(), targetLang: 'hi' }));
   });
 });
 

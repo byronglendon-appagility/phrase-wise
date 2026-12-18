@@ -6,10 +6,10 @@ One default Firestore database (`australia-southeast1`). One Storage bucket, `ph
 
 ## Cache key
 
-`cacheKey` is the lowercase hex SHA-256 of these nine parts joined with `|`, in this order:
+`cacheKey` is the lowercase hex SHA-256 of these nine parts joined with `|`, in this order, plus a tenth for gendered languages (below):
 
 1. source language (`en`)
-2. target language (`ru` or `de`)
+2. target language (`ru`, `de` or `hi`)
 3. normalised text
 4. register (`formal` or `informal`)
 5. prompt version
@@ -17,8 +17,9 @@ One default Firestore database (`australia-southeast1`). One Storage bucket, `ph
 7. text model
 8. TTS model
 9. audio format (`mp3`)
+10. speaker gender (`female` or `male`): **only for languages whose verbs or adjectives change with the speaker's gender** (today Hindi). It is appended after the other nine, and a request that names no gender counts as `female`. Russian and German never get this part, so their keys are exactly what they were before Hindi was added (a unit test pins sample keys).
 
-Normalising: Unicode NFC, trim, collapse runs of whitespace to one space, lowercase, then remove one trailing run of `.` or `!`. A trailing `?` is kept (in Russian a yes/no question can use the same words as the statement). Changing any of the nine parts makes new keys, so old and new clips never mix.
+Normalising: Unicode NFC, trim, collapse runs of whitespace to one space, lowercase, then remove one trailing run of `.` or `!`. A trailing `?` is kept (in Russian a yes/no question can use the same words as the statement). Changing any of the parts makes new keys, so old and new clips never mix.
 
 ## Firestore
 
@@ -42,11 +43,12 @@ Day keys use the `Pacific/Auckland` calendar day.
 | `sourceText` | string | As the user typed it (first spelling wins). |
 | `normalisedText` | string | |
 | `sourceLang` | `'en'` | |
-| `targetLang` | `'ru' \| 'de'` | |
+| `targetLang` | `'ru' \| 'de' \| 'hi'` | |
 | `register` | `'formal' \| 'informal'` | |
 | `translation` | string | Russian carries a combining acute accent (U+0301) on the stressed vowel. |
 | `translationPlain` | string | Same text without U+0301. This is what goes to TTS, copy and search. |
-| `transliteration` | string or null | Russian only. Latin letters, no diacritics. |
+| `transliteration` | string or null | Russian and Hindi. Latin letters, no diacritics. |
+| `speakerGender` | `'female' \| 'male' \| null`, optional | Who was speaking, for gendered languages (Hindi). Null for other languages. Missing on phrases made before 2026-12-18, read as null. |
 | `respelling` | string | English-ear respelling, stressed syllable in capitals. |
 | `registerMatters` | boolean | True when formal and informal differ. |
 | `germanSounds` | string[] | Subset of `ü`, `ö`, `ch` found in a German phrase. |
@@ -62,7 +64,7 @@ Day keys use the `Pacific/Auckland` calendar day.
 
 ### `users/{uid}/langs/{lang}/saved/{key}`
 
-`lang` is `ru` or `de`. `cacheKey`, `scope`, `targetLang` (must equal `lang`), `register`, `snapshot { sourceText, translation, transliteration, respelling }`, `audioPath`, `status` (`practising`, `learned`, `parked`), `note` (max 1000 characters), `savedAt`, `lastPractisedAt` (or null), and optionally `lastResult` (`got_it`, `not_yet` or null: the result of the latest review, kept here so Practise and the Library sort never need to read the history). A document without `lastResult` is treated as null.
+`lang` is `ru`, `de` or `hi`. `cacheKey`, `scope`, `targetLang` (must equal `lang`), `register`, `snapshot { sourceText, translation, transliteration, respelling }`, `audioPath`, `status` (`practising`, `learned`, `parked`; a phrase looked up on the Say tab is saved automatically as `parked`, a starter phrase saved by hand starts as `practising`), `note` (max 1000 characters), `savedAt`, `lastPractisedAt` (or null), and optionally `lastResult` (`got_it`, `not_yet` or null: the result of the latest review, kept here so Practise and the Library sort never need to read the history). A document without `lastResult` is treated as null.
 
 ### `users/{uid}/langs/{lang}/reviews/{autoId}`
 
@@ -80,11 +82,19 @@ Day keys use the `Pacific/Auckland` calendar day.
 
 ### `users/{uid}` (profile)
 
-`learnerName` (max 40 characters), `slowRate` (0.5 to 1.0, default 0.8), `activeLang` (optional, `ru` or `de`: the language the whole app is working in), `updatedAt`.
+`learnerName` (max 40 characters), `slowRate` (0.5 to 1.0, default 0.8), `activeLang` (optional, `ru`, `de` or `hi`: the language the whole app is working in), `speakerGender` (optional, `female` or `male`: who is speaking, used by languages whose verbs and adjectives change with gender; absent means the learner has not chosen yet, so the app uses `female` and asks once), `updatedAt`.
 
 ## History: the move to per-language data
 
-Until 2026-12-15 a learner's library and review history lived in flat `users/{uid}/saved` and `users/{uid}/reviews`, and the profile held `defaultTargetLang`, `defaultRegister` and `show`. The per-language release copied these into `users/{uid}/langs/{lang}/...` and kept the old paths and fields legal for one release. The cleanup release (2026-12-16 plan) backed the old documents up, deleted them, removed the old profile fields and removed their rules. Nothing reads or writes those paths or fields any more.
+Until 2026-12-15 a learner's library and review history lived in flat `users/{uid}/saved` and `users/{uid}/reviews`, and the profile held `defaultTargetLang`, `defaultRegister` and `show`. The per-language release copied these into `users/{uid}/langs/{lang}/...` and kept the old paths and fields legal for one release. The cleanup release (2026-12-16 plan) backed the old documents up, deleted them, removed the old profile fields and removed their rules. Nothing reads or writes those paths or fields any more. The one-off scripts that did the copy and the delete were removed afterwards; they are in git history up to the cleanup release (PR #25).
+
+### Starter list (`src/data/starter-phrases.json`, built by the pregen script)
+
+One row per starter phrase: `id`, `topic`, `level` (`A1`, `A2`, `B1` or `slang`), `hidden`, `isNamePhrase`, `langs` (the languages the row is offered in; a row can be left out of a language with the `exclude` column of `functions/starter/starter-phrases.csv`), `text` (per language), `keys` (per language, the shared phrase's cache key; for a gendered language this is the female form) and `maleKeys` (the male form's key, gendered languages only). Rows with a null key are not pre-made: the name phrase is made per learner.
+
+## History: Hindi
+
+2026-12-18: Hindi (`hi`) added. The cache key gains a speaker-gender part for gendered languages only. The profile gains an optional `speakerGender`. The starter list gains per-language rows and a B1 level.
 
 ## Storage
 

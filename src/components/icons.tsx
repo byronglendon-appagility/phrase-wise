@@ -48,11 +48,12 @@ export function PracticeIcon(): ReactNode {
   );
 }
 
+/** A toothed cog. It must not look like a sun (a circle with rays), which testers read as a light/dark toggle. */
 export function GearIcon(): ReactNode {
   return (
     <Svg>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
+      <path d="M9.17 5.16L10.84 4.69L11.06 2.04L12.94 2.04L13.16 4.69L14.83 5.16L16.35 6.01L18.37 4.29L19.71 5.63L17.99 7.65L18.84 9.17L19.31 10.84L21.96 11.06L21.96 12.94L19.31 13.16L18.84 14.83L17.99 16.35L19.71 18.37L18.37 19.71L16.35 17.99L14.83 18.84L13.16 19.31L12.94 21.96L11.06 21.96L10.84 19.31L9.17 18.84L7.65 17.99L5.63 19.71L4.29 18.37L6.01 16.35L5.16 14.83L4.69 13.16L2.04 12.94L2.04 11.06L4.69 10.84L5.16 9.17L6.01 7.65L4.29 5.63L5.63 4.29L7.65 6.01Z" />
+      <circle cx="12" cy="12" r="3.2" />
     </Svg>
   );
 }

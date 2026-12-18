@@ -1,8 +1,9 @@
 // Request and response shapes of the API. Mirrors src/types/index.ts on the client.
 // The data model is documented in Docs/data-model.md.
 
-export type TargetLang = 'ru' | 'de';
+export type TargetLang = 'ru' | 'de' | 'hi';
 export type Register = 'formal' | 'informal';
+export type SpeakerGender = 'female' | 'male';
 export type Scope = 'shared' | 'private';
 
 /** A generated phrase without the server timestamp. */
@@ -20,6 +21,8 @@ export interface PhraseData {
   germanSounds: string[];
   note: string | null;
   slang: boolean;
+  /** Set for gendered languages (Hindi), null otherwise. Missing on phrases made before 2026-12-18. */
+  speakerGender?: SpeakerGender | null;
   audioPath: string;
   audioFormat: 'mp3';
   textModel: string;
@@ -34,6 +37,7 @@ export interface PhraseRequest {
   text: string;
   targetLang: TargetLang;
   register: Register;
+  speakerGender?: SpeakerGender;
 }
 
 export interface PhraseResponse {

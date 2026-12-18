@@ -10,9 +10,10 @@ import {
   updateDoc,
   type Unsubscribe
 } from 'firebase/firestore';
-import { cacheClip } from './audio';
+import { cacheClip, uncacheClip } from './audio';
 import { db } from './firebase';
-import type { PhraseData, SavedPhrase, Scope, TargetLang } from '../types';
+import type { ToastData } from '../components/Toast';
+import type { PhraseData, SavedPhrase, SavedStatus, Scope, TargetLang } from '../types';
 
 // Each language has its own library path, so a screen can only ever read one language's phrases.
 function savedRef(uid: string, lang: TargetLang, key: string) {
@@ -20,7 +21,13 @@ function savedRef(uid: string, lang: TargetLang, key: string) {
 }
 
 /** Save a phrase to the library. A small snapshot is kept so the text still shows offline. */
-export function savePhrase(uid: string, key: string, scope: Scope, p: PhraseData): Promise<void> {
+export function savePhrase(
+  uid: string,
+  key: string,
+  scope: Scope,
+  p: PhraseData,
+  status: SavedStatus = 'practising'
+): Promise<void> {
   // The library is the phrase's own language, which is also the language of the path.
   // Keep the clip for offline play without making the save wait for it. If this fails, the
   // library screen tries again the next time it loads.
@@ -37,7 +44,7 @@ export function savePhrase(uid: string, key: string, scope: Scope, p: PhraseData
       respelling: p.respelling
     },
     audioPath: p.audioPath,
-    status: 'practising',
+    status,
     note: '',
     savedAt: serverTimestamp(),
     lastPractisedAt: null,
@@ -61,6 +68,35 @@ export function removeSaved(uid: string, lang: TargetLang, key: string): Promise
 /** Put a removed phrase back exactly as it was (the Undo after Remove), keeping its original save date. */
 export function restoreSaved(uid: string, item: SavedPhrase): Promise<void> {
   return setDoc(savedRef(uid, item.targetLang, item.cacheKey), item);
+}
+
+/** How long the Undo stays on screen after a phrase is removed. */
+const UNDO_MS = 5000;
+
+/**
+ * Remove a phrase and offer Undo. Shared by the Library and the Say result card so both behave the
+ * same. The offline copy of the clip is only dropped once Undo is no longer possible.
+ */
+export async function removeWithUndo(
+  uid: string,
+  item: SavedPhrase,
+  showToast: (toast: Omit<ToastData, 'id'>) => void,
+  onError: (message: string) => void
+): Promise<void> {
+  await removeSaved(uid, item.targetLang, item.cacheKey);
+  showToast({
+    message: 'Removed from your library',
+    ms: UNDO_MS,
+    action: {
+      label: 'Undo',
+      run: () => {
+        restoreSaved(uid, item).catch(() => onError('Could not put that phrase back. Please try again.'));
+      }
+    },
+    onExpire: () => {
+      void uncacheClip(item.audioPath).catch(() => undefined);
+    }
+  });
 }
 
 /** Live library, newest first. Renders from the local cache when offline. */

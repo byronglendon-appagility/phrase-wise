@@ -1,10 +1,13 @@
 import { useState, type ReactNode } from 'react';
 import ErrorNote from '../components/ErrorNote';
 import PhraseResult, { type PhraseResultData } from '../components/PhraseResult';
+import SpeakerCard from '../components/SpeakerCard';
 import StarterList from '../components/StarterList';
+import type { ToastData } from '../components/Toast';
 import { requestPhrase } from '../lib/api';
 import { languageName } from '../lib/languages';
 import { describeApiError } from '../lib/messages';
+import { speakerFor } from '../lib/speaker';
 import type { LangSettings, PhraseResponse, Profile, Register, SavedPhrase, TargetLang } from '../types';
 
 const MAX_CHARS = 200;
@@ -16,10 +19,13 @@ interface Props {
   profile: Profile;
   settings: LangSettings;
   library: SavedPhrase[];
+  /** The library has been read for this language. Auto-save waits for it. */
+  libraryReady: boolean;
+  showToast: (toast: Omit<ToastData, 'id'>) => void;
 }
 
-/** Say: type an English phrase and get it in the active language, with the starter phrases underneath. */
-export default function SayScreen({ uid, lang, profile, settings, library }: Props): ReactNode {
+/** Say: type an English phrase and get it in the active language, saved to the library as Parked, with the starter phrases underneath. */
+export default function SayScreen({ uid, lang, profile, settings, library, libraryReady, showToast }: Props): ReactNode {
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
   const [switching, setSwitching] = useState(false);
@@ -39,7 +45,12 @@ export default function SayScreen({ uid, lang, profile, settings, library }: Pro
     }
     setError('');
     try {
-      const res: PhraseResponse = await requestPhrase({ text: sourceText, targetLang: lang, register });
+      const res: PhraseResponse = await requestPhrase({
+        text: sourceText,
+        targetLang: lang,
+        register,
+        speakerGender: speakerFor(lang, profile)
+      });
       setResult({ cacheKey: res.cacheKey, scope: res.scope, phrase: res.phrase });
     } catch (err: unknown) {
       setError(describeApiError(err));
@@ -92,8 +103,13 @@ export default function SayScreen({ uid, lang, profile, settings, library }: Pro
           saved={library.find((s) => s.cacheKey === result.cacheKey)}
           switching={switching}
           onSwitchRegister={(r) => void generate(result.phrase.sourceText, r, true)}
+          autoSave
+          libraryReady={libraryReady}
+          showToast={showToast}
         />
       )}
+
+      <SpeakerCard uid={uid} lang={lang} profile={profile} />
 
       {/* With nothing typed the starter list is the page; with a result it sits below it. */}
       <StarterList uid={uid} lang={lang} profile={profile} display={settings.display} library={library} />

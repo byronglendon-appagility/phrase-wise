@@ -7,10 +7,28 @@ import { requestPhrase } from '../lib/api';
 import { describeApiError } from '../lib/messages';
 import { getPhrase } from '../lib/phrases';
 import { profileValues, updateProfile } from '../lib/profile';
-import type { DisplaySettings, PhraseResponse, Profile, Register, SavedPhrase, StarterPhrase, TargetLang } from '../types';
+import { speakerFor } from '../lib/speaker';
+import type {
+  DisplaySettings,
+  PhraseResponse,
+  Profile,
+  Register,
+  SavedPhrase,
+  SpeakerGender,
+  StarterPhrase,
+  TargetLang
+} from '../types';
 
 const STARTERS = starterData as StarterPhrase[];
-type LevelFilter = 'all' | 'A1' | 'A2';
+type LevelFilter = 'all' | 'A1' | 'A2' | 'B1';
+
+/** Until the starter list is rebuilt with a `langs` column, every row belongs to Russian and German. */
+const LEGACY_LANGS: readonly TargetLang[] = ['ru', 'de'];
+
+/** The shared phrase to open for this row: the male form for a gendered language when the learner is male. */
+function starterKey(row: StarterPhrase, lang: TargetLang, gender: SpeakerGender | undefined): string | null {
+  return gender === 'male' ? (row.maleKeys?.[lang] ?? null) : row.keys[lang];
+}
 
 /** The name phrase is stored with a {name} placeholder. Show the person's name, or "..." until they set one. */
 function labelFor(row: StarterPhrase, lang: TargetLang, learnerName: string): string {
@@ -36,19 +54,21 @@ export default function StarterList({ uid, lang, profile, display, library }: Pr
   const [switching, setSwitching] = useState(false);
   const [error, setError] = useState('');
   const [nameInput, setNameInput] = useState('');
+  const gender = speakerFor(lang, profile);
 
   // Hidden rows (slang) stay out of the list. Group the rest by topic, in file order.
   const groups = useMemo(() => {
     const byTopic = new Map<string, StarterPhrase[]>();
     for (const s of STARTERS) {
       if (s.hidden) continue;
+      if (!(s.langs ?? LEGACY_LANGS).includes(lang)) continue;
       if (level !== 'all' && s.level !== level) continue;
       const list = byTopic.get(s.topic) ?? [];
       list.push(s);
       byTopic.set(s.topic, list);
     }
     return [...byTopic.entries()];
-  }, [level]);
+  }, [level, lang]);
 
   function closeRow(): void {
     setOpenId(null);
@@ -64,7 +84,8 @@ export default function StarterList({ uid, lang, profile, display, library }: Pr
       const res: PhraseResponse = await requestPhrase({
         text: `My name is ${name}`,
         targetLang: lang,
-        register: 'formal'
+        register: 'formal',
+        speakerGender: gender
       });
       setResult({ cacheKey: res.cacheKey, scope: res.scope, phrase: res.phrase });
       setOpenId(row.id);
@@ -88,7 +109,7 @@ export default function StarterList({ uid, lang, profile, display, library }: Pr
       if (profile.learnerName) await openNamePhrase(row, profile.learnerName);
       return;
     }
-    const key = row.keys[lang];
+    const key = starterKey(row, lang, gender);
     if (!key) return;
     setLoadingId(row.id);
     try {
@@ -122,7 +143,12 @@ export default function StarterList({ uid, lang, profile, display, library }: Pr
     setSwitching(true);
     setError('');
     try {
-      const res = await requestPhrase({ text: result.phrase.sourceText, targetLang: lang, register: next });
+      const res = await requestPhrase({
+        text: result.phrase.sourceText,
+        targetLang: lang,
+        register: next,
+        speakerGender: gender
+      });
       setResult({ cacheKey: res.cacheKey, scope: res.scope, phrase: res.phrase });
       setPlayToken((t) => t + 1);
     } catch (err: unknown) {
@@ -134,7 +160,7 @@ export default function StarterList({ uid, lang, profile, display, library }: Pr
 
   /** A starter row is saved when its phrase is in the library. The name phrase is private, so it never matches. */
   function isSaved(row: StarterPhrase): boolean {
-    const key = row.keys[lang];
+    const key = starterKey(row, lang, gender);
     return key !== null && library.some((s) => s.cacheKey === key);
   }
 
@@ -142,7 +168,7 @@ export default function StarterList({ uid, lang, profile, display, library }: Pr
     <section className="space-y-4">
       <h2 className="text-xl font-semibold">Starter phrases</h2>
       <div role="radiogroup" aria-label="Level" className="flex gap-2 text-sm">
-        {(['all', 'A1', 'A2'] as const).map((l) => (
+        {(['all', 'A1', 'A2', 'B1'] as const).map((l) => (
           <button
             key={l}
             type="button"
