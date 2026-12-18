@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Builds the Da Govorit brand images (wordmark, favicon, app icons) as pure outlines.
+"""Builds a brand's images (wordmark, favicon, app icons) as pure outlines.
 
 Run from the repo root, with Python's isolated mode:
 
-    python3 -I scripts/brand/da-govorit-assets.py <font-dir> [<out-dir>]
+    python3 -I scripts/brand/brand-assets.py <font-dir> <brand> [<out-dir>]
 
 <font-dir> holds static instances GolosText-Bold.ttf (weight 700) and GolosText-SemiBold.ttf (600),
 made from Google's GolosText[wght].ttf (SIL OFL 1.1) with:
@@ -26,7 +26,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 REPO = Path(__file__).resolve().parents[2]
-BRAND = REPO / "src" / "brands" / "da-govorit"
+BRAND = REPO / "src" / "brands"  # set to the chosen brand folder in main()
 
 
 def role_colour(role: str) -> str:
@@ -90,14 +90,18 @@ class Face:
 
 def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
-    print("wrote", path.relative_to(REPO))
+    print("wrote", path)
 
 
 def main() -> None:
-    if len(sys.argv) < 2:
+    global BRAND
+    if len(sys.argv) < 3:
         raise SystemExit(__doc__)
     fonts = Path(sys.argv[1])
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else BRAND
+    BRAND = REPO / "src" / "brands" / sys.argv[2]
+    if not (BRAND / "tokens.css").exists():
+        raise SystemExit(f"{BRAND} has no tokens.css")
+    out = Path(sys.argv[3]) if len(sys.argv) > 3 else BRAND
     bold = Face(fonts / "GolosText-Bold.ttf")
     semi = Face(fonts / "GolosText-SemiBold.ttf")
     ink, muted, stress = role_colour("ink"), role_colour("muted"), role_colour("stress")
@@ -155,7 +159,7 @@ def main() -> None:
     icon.write_text(da_icon(512, rounded=False), encoding="utf-8")
     for name, px in (("icon-512.png", 512), ("icon-maskable-512.png", 512), ("icon-192.png", 192), ("apple-touch-icon.png", 180)):
         subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), "-o", str(out / name), str(icon)], check=True)
-        print("wrote", (out / name).relative_to(REPO))
+        print("wrote", out / name)
     icon.unlink()
 
 
