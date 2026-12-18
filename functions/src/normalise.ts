@@ -1,13 +1,15 @@
 import { createHash } from 'node:crypto';
 import {
   AUDIO_FORMAT,
+  DEFAULT_SPEAKER_GENDER,
+  LANGS,
   PROMPT_VERSION,
   SOURCE_LANG,
   TEXT_MODEL,
   TTS_MODEL,
   VOICE
 } from './config.js';
-import type { Register, TargetLang } from './types.js';
+import type { Register, SpeakerGender, TargetLang } from './types.js';
 
 /**
  * Normalise typed text so trivially different spellings share one cache entry:
@@ -21,13 +23,16 @@ export function normaliseText(input: string): string {
 }
 
 /**
- * Cache key: SHA-256 of nine parts. Any change to the models, voice, prompt version or
- * audio format makes new keys (Docs/data-model.md).
+ * Cache key: SHA-256 of nine parts, plus a tenth (the speaker's gender) for languages whose
+ * verbs or adjectives change with it. Russian and German never get the tenth part, so their
+ * keys are what they were before Hindi existed. Any change to the models, voice, prompt
+ * version or audio format makes new keys (Docs/data-model.md).
  */
 export function cacheKey(p: {
   targetLang: TargetLang;
   normalisedText: string;
   register: Register;
+  speakerGender?: SpeakerGender;
 }): string {
   const parts = [
     SOURCE_LANG,
@@ -40,6 +45,7 @@ export function cacheKey(p: {
     TTS_MODEL,
     AUDIO_FORMAT
   ];
+  if (LANGS[p.targetLang].gendered) parts.push(p.speakerGender ?? DEFAULT_SPEAKER_GENDER);
   return createHash('sha256').update(parts.join('|')).digest('hex');
 }
 

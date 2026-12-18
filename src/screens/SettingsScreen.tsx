@@ -7,7 +7,8 @@ import { signOutUser } from '../lib/firebase';
 import { LANGUAGES } from '../lib/languages';
 import { updateLangSettings } from '../lib/langs';
 import { profileValues, updateProfile, type ProfileValues } from '../lib/profile';
-import type { DisplaySettings, LangSettings, Profile, Register, TargetLang } from '../types';
+import { DEFAULT_SPEAKER } from '../lib/speaker';
+import type { DisplaySettings, LangSettings, Profile, Register, SpeakerGender, TargetLang } from '../types';
 
 interface Props {
   uid: string;
@@ -112,6 +113,37 @@ export default function SettingsScreen({ uid, profile, lang, settings, onBack }:
             ))}
           </div>
         </div>
+
+        {info.gendered && (
+          <div className="space-y-2">
+            <span className="block font-medium">Who is speaking</span>
+            <p className="text-sm text-muted">
+              {info.englishName} changes some verbs and adjectives to match the speaker. Phrases you have already saved keep
+              their form.
+            </p>
+            <div role="radiogroup" aria-label="Who is speaking" className="flex gap-2">
+              {(['female', 'male'] as const satisfies readonly SpeakerGender[]).map((g) => {
+                const chosen = (profile.speakerGender ?? DEFAULT_SPEAKER) === g;
+                return (
+                  <button
+                    key={g}
+                    type="button"
+                    role="radio"
+                    aria-checked={chosen}
+                    onClick={() => void saveProfile({ ...current, speakerGender: g })}
+                    className={
+                      chosen
+                        ? 'min-h-11 flex-1 rounded-lg border border-primary bg-primary-soft px-4 font-medium text-primary'
+                        : 'min-h-11 flex-1 rounded-lg border border-line-strong px-4'
+                    }
+                  >
+                    <span className="capitalize">{g}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="space-y-6 border-t border-line pt-6">

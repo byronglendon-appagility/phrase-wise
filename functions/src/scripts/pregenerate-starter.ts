@@ -5,18 +5,23 @@
 //   npm --prefix functions run pregen -- --dry-run     (no API calls, shows the plan)
 //   npm --prefix functions run pregen -- --limit 2     (first two phrases, then check metrics)
 //   npm --prefix functions run pregen                  (everything not already generated)
+//   npm --prefix functions run pregen -- --lang hi     (one language only)
+//   npm --prefix functions run pregen -- --lang hi --gender female   (one speaker gender only)
+//
+// A gendered language (Hindi) is made once per speaker gender, female first. A row can be left out
+// of a language with the "exclude" column of the CSV (language codes separated with |).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
-import { LANGS, PROJECT_ID } from '../config.js';
+import { LANGS, PROJECT_ID, SPEAKER_GENDERS, isSpeakerGender, isTargetLang } from '../config.js';
 import { generatePhrase } from '../generate.js';
 import { cacheKey, normaliseText } from '../normalise.js';
 import { sameWords, transcribe } from '../roundtrip.js';
 import { audioPathFor, readPhrase } from '../store.js';
-import type { Register, TargetLang } from '../types.js';
+import type { Register, SpeakerGender, TargetLang } from '../types.js';
 
 const REQUIRED_IDENTITY = 'phrase-api@phrase-wise.iam.gserviceaccount.com';
 const BUCKET = 'phrase-wise.firebasestorage.app';
@@ -31,9 +36,11 @@ interface Row {
   id: string;
   english: string;
   topic: string;
-  level: 'A1' | 'A2' | 'slang';
+  level: 'A1' | 'A2' | 'B1' | 'slang';
   hidden: boolean;
   isNamePhrase: boolean;
+  /** Languages this row is not offered in. */
+  exclude: TargetLang[];
 }
 
 function parseCsv(text: string): string[][] {
@@ -83,7 +90,8 @@ function loadRows(): Row[] {
       topic: r[2] ?? '',
       level: (r[3] ?? 'A1') as Row['level'],
       hidden: r[4] === 'true',
-      isNamePhrase: (r[1] ?? '').includes('{name}')
+      isNamePhrase: (r[1] ?? '').includes('{name}'),
+      exclude: (r[5] ?? '').split('|').map((c) => c.trim()).filter(isTargetLang)
     }));
 }
 
@@ -133,23 +141,52 @@ async function main(): Promise<void> {
   const limitIdx = args.indexOf('--limit');
   const limit = limitIdx >= 0 ? Number(args[limitIdx + 1]) : Infinity;
 
+  const langIdx = args.indexOf('--lang');
+  const onlyLang = langIdx >= 0 ? args[langIdx + 1] : undefined;
+  if (onlyLang !== undefined && !isTargetLang(onlyLang)) {
+    console.error(`Unknown --lang ${String(onlyLang)}.`);
+    process.exit(1);
+  }
+  const genderIdx = args.indexOf('--gender');
+  const onlyGender = genderIdx >= 0 ? args[genderIdx + 1] : undefined;
+  if (onlyGender !== undefined && !isSpeakerGender(onlyGender)) {
+    console.error(`Unknown --gender ${String(onlyGender)}. Use female or male.`);
+    process.exit(1);
+  }
+
   const rows = loadRows();
   const shared = rows.filter((r) => !r.isNamePhrase);
+  const allLangs = Object.keys(LANGS) as TargetLang[];
+  /** The speaker genders a language is made in: both for a gendered language, none otherwise. */
+  const gendersFor = (lang: TargetLang): (SpeakerGender | undefined)[] =>
+    LANGS[lang].gendered ? [...SPEAKER_GENDERS] : [undefined];
+  const keyFor = (row: Row, lang: TargetLang, gender: SpeakerGender | undefined): string =>
+    cacheKey({
+      targetLang: lang,
+      normalisedText: normaliseText(textFor(row, lang)),
+      register: REGISTER,
+      speakerGender: gender
+    });
+
   const jobs = shared.flatMap((row) =>
-    (Object.keys(LANGS) as TargetLang[]).map((lang) => {
-      const text = textFor(row, lang);
-      const key = cacheKey({
-        targetLang: lang,
-        normalisedText: normaliseText(text),
-        register: REGISTER
-      });
-      return { row, lang, text, key };
-    })
+    allLangs
+      .filter((lang) => !row.exclude.includes(lang) && (onlyLang === undefined || lang === onlyLang))
+      .flatMap((lang) =>
+        gendersFor(lang)
+          .filter((gender) => onlyGender === undefined || gender === undefined || gender === onlyGender)
+          .map((gender) => ({ row, lang, gender, text: textFor(row, lang), key: keyFor(row, lang, gender) }))
+      )
   );
   console.log(
     `${rows.length} rows: ${shared.length} shared + ${rows.length - shared.length} private name phrase. ` +
       `${jobs.length} generations (about NZ$${(jobs.length * 0.0026).toFixed(2)} plus round trip).`
   );
+  for (const lang of allLangs) {
+    for (const gender of gendersFor(lang)) {
+      const n = jobs.filter((j) => j.lang === lang && j.gender === gender).length;
+      if (n > 0) console.log(`  ${lang}${gender ? ` ${gender}` : ''}: ${n}`);
+    }
+  }
   if (dryRun) {
     console.log('Dry run: no API calls made.');
     return;
@@ -183,7 +220,8 @@ async function main(): Promise<void> {
         scope: 'shared',
         uid: null,
         key: job.key,
-        slang: job.row.level === 'slang'
+        slang: job.row.level === 'slang',
+        speakerGender: job.gender ?? null
       });
       const [mp3] = await getStorage().bucket().file(phrase.audioPath).download();
       heard = await transcribe(mp3, job.lang);
@@ -195,31 +233,35 @@ async function main(): Promise<void> {
       .update({ roundTrip: { passed, heard, attempts } });
     made++;
     console.log(
-      `${passed ? 'ok  ' : 'FAIL'} ${job.lang} ${job.row.id} "${job.text}" (attempts ${attempts})`
+      `${passed ? 'ok  ' : 'FAIL'} ${job.lang}${job.gender ? ` ${job.gender}` : ''} ${job.row.id} "${job.text}" (attempts ${attempts})`
     );
-    if (!passed) failures.push(`${job.lang} ${job.row.id} "${job.text}" heard "${heard}"`);
+    if (!passed) failures.push(`${job.lang}${job.gender ? ` ${job.gender}` : ''} ${job.row.id} "${job.text}" heard "${heard}"`);
   }
 
-  const out = rows.map((row) => ({
-    id: row.id,
-    topic: row.topic,
-    level: row.level,
-    hidden: row.hidden,
-    isNamePhrase: row.isNamePhrase,
-    text: { ru: textFor(row, 'ru'), de: textFor(row, 'de') },
-    keys: Object.fromEntries(
-      (Object.keys(LANGS) as TargetLang[]).map((lang) => [
-        lang,
-        row.isNamePhrase
-          ? null
-          : cacheKey({
-              targetLang: lang,
-              normalisedText: normaliseText(textFor(row, lang)),
-              register: REGISTER
-            })
-      ])
-    )
-  }));
+  // The keys are worked out from the text, so they are the same whatever was generated this run.
+  const out = rows.map((row) => {
+    const offered = allLangs.filter((lang) => !row.exclude.includes(lang));
+    const female = (lang: TargetLang): string | null =>
+      row.isNamePhrase || !offered.includes(lang)
+        ? null
+        : keyFor(row, lang, LANGS[lang].gendered ? 'female' : undefined);
+    const male = (lang: TargetLang): string | null =>
+      row.isNamePhrase || !offered.includes(lang) ? null : keyFor(row, lang, 'male');
+    const gendered = allLangs.filter((lang) => LANGS[lang].gendered);
+    return {
+      id: row.id,
+      topic: row.topic,
+      level: row.level,
+      hidden: row.hidden,
+      isNamePhrase: row.isNamePhrase,
+      langs: offered,
+      text: Object.fromEntries(allLangs.map((lang) => [lang, textFor(row, lang)])),
+      keys: Object.fromEntries(allLangs.map((lang) => [lang, female(lang)])),
+      ...(gendered.length > 0
+        ? { maleKeys: Object.fromEntries(gendered.map((lang) => [lang, male(lang)])) }
+        : {})
+    };
+  });
   writeFileSync(JSON_PATH, JSON.stringify(out, null, 2) + '\n');
   console.log(`Wrote ${JSON_PATH}`);
   if (failures.length > 0) {

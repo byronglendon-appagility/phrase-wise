@@ -96,11 +96,24 @@ export default defineConfig(({ mode }) => {
           ]
         },
         workbox: {
-          // The app shell is precached, including the two font files so Russian text keeps its
-          // accent offline. API calls are never cached by the service worker.
+          // The app shell is precached, including the Latin and Cyrillic font files so Russian
+          // text keeps its accent offline. The Devanagari font (~120 KB) is left out so only
+          // people who learn Hindi download it; it is cached the first time it is used instead.
+          // API calls are never cached by the service worker.
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api\//],
-          globPatterns: ['**/*.{js,css,html,png,svg,woff2}']
+          globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+          globIgnores: ['**/*devanagari*.woff2'],
+          runtimeCaching: [
+            {
+              urlPattern: /\/assets\/.*devanagari.*\.woff2$/,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'devanagari-font',
+                expiration: { maxEntries: 4 }
+              }
+            }
+          ]
         }
       })
     ],

@@ -13,19 +13,20 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
     function isLang(v) {
-      return v in ['ru', 'de'];
+      return v in ['ru', 'de', 'hi'];
     }
     function isRegister(v) {
       return v in ['formal', 'informal'];
     }
 
     function validProfile(d) {
-      return d.keys().hasOnly(['learnerName', 'slowRate', 'activeLang', 'updatedAt'])
+      return d.keys().hasOnly(['learnerName', 'slowRate', 'activeLang', 'speakerGender', 'updatedAt'])
         && d.keys().hasAll(['learnerName', 'slowRate', 'updatedAt'])
         && d.learnerName is string && d.learnerName.size() <= 40
         && d.slowRate is number && d.slowRate >= 0.5 && d.slowRate <= 1.0
         && d.updatedAt is timestamp
-        && (!('activeLang' in d) || isLang(d.activeLang));
+        && (!('activeLang' in d) || isLang(d.activeLang))
+        && (!('speakerGender' in d) || d.speakerGender in ['female', 'male']);
     }
 
     // One learner's settings for one language. Its existence means the language has been added.

@@ -3,8 +3,10 @@ import type { Timestamp } from 'firebase/firestore';
 // Mirrors functions/src/types.ts for the request and response shapes. Keep the two in step.
 // The data model is documented in Docs/data-model.md.
 
-export type TargetLang = 'ru' | 'de';
+export type TargetLang = 'ru' | 'de' | 'hi';
 export type Register = 'formal' | 'informal';
+/** Who is speaking. Only languages whose verbs or adjectives change with gender (Hindi) use it. */
+export type SpeakerGender = 'female' | 'male';
 export type Scope = 'shared' | 'private';
 export type SavedStatus = 'practising' | 'learned' | 'parked';
 export type ReviewResult = 'got_it' | 'not_yet';
@@ -25,6 +27,8 @@ export interface PhraseData {
   germanSounds: string[];
   note: string | null;
   slang: boolean;
+  /** Missing on phrases made before 2026-12-18. Null for languages that do not use it. */
+  speakerGender?: SpeakerGender | null;
   audioPath: string;
   audioFormat: 'mp3';
   textModel: string;
@@ -44,6 +48,8 @@ export interface PhraseRequest {
   text: string;
   targetLang: TargetLang;
   register: Register;
+  /** Left out for languages that do not use it. The server treats a missing value as female. */
+  speakerGender?: SpeakerGender;
 }
 
 export interface PhraseResponse {
@@ -117,16 +123,22 @@ export interface Profile {
   learnerName: string;
   slowRate: number;
   activeLang: TargetLang | null;
+  /** Null until the learner chooses. The app uses female and asks once (src/lib/speaker.ts). */
+  speakerGender: SpeakerGender | null;
   updatedAt: Timestamp;
 }
 
 export interface StarterPhrase {
   id: string;
   topic: string;
-  level: 'A1' | 'A2' | 'slang';
+  level: 'A1' | 'A2' | 'B1' | 'slang';
   hidden: boolean;
   isNamePhrase: boolean;
+  /** The languages the row is offered in. Optional until the starter list is rebuilt for Hindi; missing means Russian and German. */
+  langs?: TargetLang[];
   text: Record<TargetLang, string>;
-  /** Cache keys of the shared phrases. Null for the name phrase, which is private. */
+  /** Cache keys of the shared phrases. Null for the name phrase, which is private. For a gendered language this is the female form. */
   keys: Record<TargetLang, string | null>;
+  /** The male form's key, for gendered languages only. */
+  maleKeys?: Partial<Record<TargetLang, string | null>>;
 }

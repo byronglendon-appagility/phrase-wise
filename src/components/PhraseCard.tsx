@@ -13,6 +13,8 @@ export interface CardContent {
   register: Register;
   registerMatters?: boolean;
   germanSounds?: string[];
+  /** The model's own remark (idiom, slang, who the word changes for). Absent on saved snapshots. */
+  note?: string | null;
 }
 
 interface Props {
@@ -64,6 +66,8 @@ export default function PhraseCard({ content, display, note, disclaimer = false,
       {showRespelling && content.respelling && (
         <p className="text-lg text-muted">Say it: {withCapitals(content.respelling)}</p>
       )}
+
+      {content.note && <p className="text-sm text-muted">{content.note}</p>}
 
       <div className="flex flex-wrap gap-2 text-sm">
         {(content.registerMatters || content.register === 'informal') && (

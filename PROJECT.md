@@ -39,7 +39,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 
 | Layer | Technology | Notes |
 |-------|-----------|-------|
-| Frontend | React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 | Small app, so React + Vite rather than Angular. Installable PWA through `vite-plugin-pwa` (approved 2026-12-06). Text is set in Noto Sans Variable through `@fontsource-variable/noto-sans`, Latin and Cyrillic only (approved 2026-12-14). No router, no state library, no UI kit. |
+| Frontend | React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 | Small app, so React + Vite rather than Angular. Installable PWA through `vite-plugin-pwa` (approved 2026-12-06). Text is set in Noto Sans Variable through `@fontsource-variable/noto-sans`, Latin and Cyrillic only (approved 2026-12-14), plus `@fontsource-variable/noto-sans-devanagari` for Hindi, Devanagari only (approved 2026-12-18). No router, no state library, no UI kit. |
 | Backend | Firebase Cloud Functions (2nd gen, Node 22, TypeScript) | One Express app mounted at `/api/**`, running as the service account `phrase-api@phrase-wise.iam.gserviceaccount.com`. All AI calls live here. |
 | Database | Firebase Firestore (single database, Pattern A) | Shared starter phrases, each user's private phrases, library, reviews and settings. |
 | Auth | Firebase Auth, **Google sign-in** | Anyone with a Google account can sign in. Generating phrases is limited to an allow-list, checked in the function. |
@@ -80,9 +80,10 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `functions/src/config.ts` | Model names, voice, languages, limits |
 | `functions/src/normalise.ts` | Normalising, cache key, stress and German-sound helpers |
 | `functions/src/scripts/pregenerate-starter.ts` | Builds the shared starter phrases and runs the round-trip check |
-| `functions/starter/starter-phrases.csv` | The starter list source (English only) |
+| `functions/starter/starter-phrases.csv` | The starter list source (English only). The `exclude` column lists languages a row is not offered in |
 | `src/data/starter-phrases.json` | Generated from the CSV by the script |
-| `src/lib/languages.ts` | The language registry: names, badge glyph, registers, which display options apply, first-run story line. The one client-side place a language is described |
+| `src/lib/speaker.ts` | The speaker-gender helpers: which gender to send for a language, and whether to ask the learner |
+| `src/lib/languages.ts` | The language registry: names, badge glyph, registers, which display options apply, whether the language is gendered, first-run story line. The one client-side place a language is described |
 | `src/lib/langs.ts`, `src/lib/practiceQueue.ts` | Per-language settings and the active-language rules; the Practise queue builder |
 | `src/App.tsx`, `src/screens/`, `src/components/` | Three-tab shell (Say, Library, Practise) with a header (language chip and gear). Settings is a page opened from the gear. Sheets (`BottomSheet`) and the Settings page use the back-stack layers in `pushLayer`/`dropLayer` in `src/lib/backStack.ts`. In the installed app only, `armExitGuard` puts a bottom layer under them so the first Back from the Say tab shows "Press Back again to exit" and a second within 3 seconds leaves. A phrase looked up on Say saves itself (`src/lib/autoSave.ts`) |
 | `src/brands/<brand>/` | One folder per brand: `config.json` (name, tagline, wording, and `languages` / optional `defaultLanguage`), `tokens.css` (every colour), `wordmark.svg`, `favicon.svg`, three app icons, `apple-touch-icon.png`, `privacy.html`. `da-govorit` ships; `example` is a test fixture |
@@ -135,7 +136,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 
 **Contrast:** `npm run test:brand` checks every brand's pairs against WCAG AA (4.5 : 1 for text, 3 : 1 for control outlines).
 
-**Fonts:** Noto Sans Variable, Latin and Cyrillic faces declared in `src/index.css`. Do not import the package's `wght.css`: it declares eight subsets (about 440 KB) and its Vietnamese subset would split the Russian stress accent from its vowel. Wordmark and icons are outlined paths (Golos Text), so no brand font is shipped.
+**Fonts:** Noto Sans Variable, Latin and Cyrillic faces, and Noto Sans Devanagari Variable (Devanagari face only, for `[lang="hi"]`), declared in `src/index.css`. Do not import the package's `wght.css`: it declares eight subsets (about 440 KB) and its Vietnamese subset would split the Russian stress accent from its vowel. Wordmark and icons are outlined paths (Golos Text), so no brand font is shipped.
 
 ---
 
@@ -228,7 +229,8 @@ Not used in v1. Cost is watched through Cloud Billing, with a budget alert on th
 - **Never regenerate cached content silently.** A cached phrase is only regenerated if the prompt version, a model, the voice or the audio format changes, and that is a deliberate change to the cache key. v1 has no user-facing regenerate.
 - **Supported languages are an allow-list** in `functions/src/config.ts`. Only add a language after someone has listened to it. The Gemini TTS language list is shorter than Translate's.
 - **Learner data is per language.** Saved phrases, reviews, display options and register live under `users/{uid}/langs/{lang}`. The Library and Practise show the active language only. Switching language discards per-screen state. The brand's `languages` decides which languages are offered; `defaultLanguage` skips the picker for a new learner but never overrides a learner's own choice.
-- **Adding a language** (all of these, or `npm run test:lang` fails or the language misbehaves): the registry in `src/lib/languages.ts` (including the story line, which needs a native-speaker check); `LANGUAGE_CODES`; `isLang` in `firestore.rules`; `LANGS` and `isTargetLang` in `functions/src/config.ts`; both `TargetLang` types; the prompt branch and any cache-key change; a listening check of the TTS voice; starter content; and a font if the script needs one.
+- **Adding a language** (all of these, or `npm run test:lang` fails or the language misbehaves): the registry in `src/lib/languages.ts` (including the story line, which needs a native-speaker check); `LANGUAGE_CODES`; `isLang` in `firestore.rules`; `LANGS` and `isTargetLang` in `functions/src/config.ts`; both `TargetLang` types; the prompt branch and any cache-key change; a listening check of the TTS voice; starter content; and a font if the script needs one. Hindi added these: set `gendered`, `stress`, `romanised` and `scriptName` for the language in `LANGS` (`functions/src/config.ts`, which the prompt, the stored fields and the round-trip check read), `gendered` in the registry, and `exclude` in the starter CSV for rows a language should not get. A language is offered to learners only when the brand's `languages` names it (`src/brands/<brand>/config.json`), so it can be built, merged and released before it is switched on.
+- **Speaker gender.** Languages whose verbs or adjectives change with the speaker's gender (Hindi) set `gendered: true`. The learner's choice is `speakerGender` on the profile (female until they choose), it travels with every phrase request, and it is the tenth part of the cache key for those languages only, so Russian and German keys never change (`functions/src/__tests__/golden.ts` pins them). Starters for a gendered language are made in both forms (`keys` is female, `maleKeys` male).
 - **Machine translation is labelled as such**, with one short line on the phrase screen (not a banner on every card). Idioms and slang can come out stiff or wrong, so the prompt flags them in `note` rather than translating them literally.
 - **The pronunciation guide is for an English speaker**, using a simple sounds-like respelling, not IPA. For **Russian**, show the Cyrillic with an accent mark on the stressed vowel (for example Спаси́бо), a Latin transliteration, and a respelling with the stressed syllable in capitals (spuh-SEE-buh). Russian stress is unpredictable and not written, so it matters most. For **German**, show the respelling and flag a sound English lacks (ü, ö, ch) only when the phrase contains one.
 - **Formal by default:** вы and Sie. The informal version is generated only when the user taps for it. A "register matters" tag shows when the two differ.
@@ -249,6 +251,6 @@ npm run dev                   # Vite dev server for the PWA
 firebase emulators:start      # Auth, Functions, Firestore and Storage emulators
 ```
 
-Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm --prefix functions test`.
+Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm run test:speaker` (speaker-gender helpers), `npm --prefix functions test` (includes the golden cache-key and prompt tests).
 
 The emulators do not emulate Vertex AI or Cloud TTS. Calls to them from the Functions emulator use whatever Google credentials are available, so use the isolated `phrase-api` credentials described in Stack rules, never the owner's main credentials.

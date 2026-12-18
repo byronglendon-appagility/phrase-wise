@@ -1,5 +1,7 @@
 import {
   AUDIO_FORMAT,
+  DEFAULT_SPEAKER_GENDER,
+  LANGS,
   PROMPT_VERSION,
   TEXT_MODEL,
   TTS_MODEL,
@@ -9,7 +11,7 @@ import { germanSounds, normaliseText, stripStress } from './normalise.js';
 import { writePhrase } from './store.js';
 import { synthesize } from './tts.js';
 import { translatePhrase } from './translate.js';
-import type { PhraseData, Register, Scope, TargetLang } from './types.js';
+import type { PhraseData, Register, Scope, SpeakerGender, TargetLang } from './types.js';
 
 export interface GenerateInput {
   text: string;
@@ -19,6 +21,8 @@ export interface GenerateInput {
   uid: string | null;
   key: string;
   slang?: boolean;
+  /** Only used (and stored) for gendered languages. */
+  speakerGender?: SpeakerGender | null;
 }
 
 /**
@@ -26,8 +30,12 @@ export interface GenerateInput {
  * or failed result is never stored or counted.
  */
 export async function generatePhrase(input: GenerateInput): Promise<PhraseData> {
-  const t = await translatePhrase(input.text, input.lang, input.register);
-  const translationPlain = stripStress(t.translation);
+  const cfg = LANGS[input.lang];
+  const gender = cfg.gendered ? (input.speakerGender ?? undefined) : undefined;
+  const t = await translatePhrase(input.text, input.lang, input.register, gender);
+  // Only Russian carries a stress mark. Unicode normalisation is left off for other scripts so the
+  // text that is spoken is exactly the text that is shown.
+  const translationPlain = cfg.stress ? stripStress(t.translation) : t.translation.trim();
   const mp3 = await synthesize(translationPlain, input.lang);
   return writePhrase(
     input.scope,
@@ -41,12 +49,13 @@ export async function generatePhrase(input: GenerateInput): Promise<PhraseData> 
       register: input.register,
       translation: t.translation,
       translationPlain,
-      transliteration: input.lang === 'ru' ? t.transliteration : null,
+      transliteration: cfg.romanised ? t.transliteration : null,
       respelling: t.respelling,
       registerMatters: t.registerMatters,
       germanSounds: input.lang === 'de' ? germanSounds(translationPlain) : [],
       note: t.note,
       slang: input.slang === true,
+      speakerGender: cfg.gendered ? (gender ?? DEFAULT_SPEAKER_GENDER) : null,
       audioFormat: AUDIO_FORMAT,
       textModel: TEXT_MODEL,
       ttsModel: TTS_MODEL,

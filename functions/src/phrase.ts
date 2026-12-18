@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import { isAllowed, type AuthedRequest } from './auth.js';
 import { checkCaps, dayKey, recordGeneration } from './caps.js';
-import { MAX_CHARS, isRegister, isTargetLang } from './config.js';
+import { DEFAULT_SPEAKER_GENDER, LANGS, MAX_CHARS, isRegister, isSpeakerGender, isTargetLang } from './config.js';
 import { generatePhrase } from './generate.js';
 import { cacheKey, normaliseText } from './normalise.js';
 import { readPhrase } from './store.js';
@@ -30,9 +30,19 @@ export async function phraseHandler(req: Request, res: Response): Promise<void> 
   }
   const lang = b.targetLang;
   const register = b.register;
+  // A missing gender means the default, so an older copy of the app keeps working. A present but
+  // unknown value is a mistake, not a default.
+  if (b.speakerGender !== undefined && b.speakerGender !== null && !isSpeakerGender(b.speakerGender)) {
+    return fail(res, 400, { error: 'invalid', message: 'Unknown speaker.' });
+  }
+  const speakerGender = LANGS[lang].gendered
+    ? isSpeakerGender(b.speakerGender)
+      ? b.speakerGender
+      : DEFAULT_SPEAKER_GENDER
+    : undefined;
 
   const normalisedText = normaliseText(text);
-  const key = cacheKey({ targetLang: lang, normalisedText, register });
+  const key = cacheKey({ targetLang: lang, normalisedText, register, speakerGender });
 
   try {
     const own = await readPhrase('private', uid, key);
@@ -60,7 +70,15 @@ export async function phraseHandler(req: Request, res: Response): Promise<void> 
       });
     }
 
-    const phrase = await generatePhrase({ text, lang, register, scope: 'private', uid, key });
+    const phrase = await generatePhrase({
+      text,
+      lang,
+      register,
+      scope: 'private',
+      uid,
+      key,
+      speakerGender: speakerGender ?? null
+    });
     await recordGeneration(uid, day);
     res.json(response(key, 'private', false, phrase));
   } catch (err: unknown) {

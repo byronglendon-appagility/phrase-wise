@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Fonts. Only Latin and Cyrillic are declared, on purpose. The Cyrillic range includes U+0301 (the
+/* Fonts. Only Latin, Cyrillic and Devanagari are declared, on purpose. The Cyrillic range includes U+0301 (the
    combining accent that marks Russian stress), so the accent and its vowel come from one file and the
    accent sits over the vowel on every device. The package's own wght.css also declares a Vietnamese
    subset that claims U+0301 and comes later, which would split them. Ranges are copied from that file. */
@@ -20,6 +20,20 @@
   src: url('@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Hindi. Declared the same way, and only the Devanagari face: the browser fetches this file only when a
+   Devanagari character is on screen (unicode-range), and the service worker precaches js, css and html
+   only, so learners of other languages never download it. The range is copied from the package's wght.css,
+   which also declares Latin faces that Hindi cards get from Noto Sans Variable above. */
+@font-face {
+  font-family: 'Noto Sans Devanagari Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839,
+    U+A8E0-A8FF, U+11B00-11B0A;
 }
 
 /* Design tokens. Every colour in the app comes from the brand's tokens.css (src/brands/<brand>/),
@@ -50,6 +64,8 @@
   /* Russian text leads with the bundled font: system-ui on macOS places the combining acute
      accent beside the vowel instead of over it, which hides where the stress is. */
   --font-cyrillic: "Noto Sans Variable", Roboto, Arial, "Helvetica Neue", sans-serif;
+  /* Hindi text leads with the bundled Devanagari face so vowel signs and conjuncts draw the same everywhere. */
+  --font-devanagari: "Noto Sans Devanagari Variable", "Noto Sans Variable", system-ui, sans-serif;
 }
 
 body {
@@ -60,6 +76,10 @@ body {
 
 [lang="ru"] {
   font-family: var(--font-cyrillic);
+}
+
+[lang="hi"] {
+  font-family: var(--font-devanagari);
 }
 
 @layer base {

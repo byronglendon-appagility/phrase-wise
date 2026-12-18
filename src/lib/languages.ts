@@ -17,6 +17,8 @@ export interface LanguageInfo {
   /** False when there is no separate romanised form to show. */
   hasRomanisation: boolean;
   romanisationLabel: string;
+  /** Verbs or adjectives change with the speaker's gender, so the learner is asked who is speaking (src/lib/speaker.ts). */
+  gendered: boolean;
   /** First-run line in the language itself, with the English underneath. Awaiting a native-speaker check. */
   story: { native: string; english: string };
 }
@@ -33,6 +35,7 @@ export const LANGUAGES: Record<TargetLang, LanguageInfo> = {
     nativeScriptLabel: 'Russian letters',
     hasRomanisation: true,
     romanisationLabel: 'Latin letters for Russian',
+    gendered: false,
     story: { native: 'Говоришь по-русски?', english: 'Do you speak Russian?' }
   },
   de: {
@@ -46,12 +49,28 @@ export const LANGUAGES: Record<TargetLang, LanguageInfo> = {
     nativeScriptLabel: 'German',
     hasRomanisation: false,
     romanisationLabel: '',
+    gendered: false,
     story: { native: 'Sprichst du Deutsch?', english: 'Do you speak German?' }
+  },
+  hi: {
+    code: 'hi',
+    englishName: 'Hindi',
+    nativeName: 'हिन्दी',
+    glyph: 'हि',
+    bcp47: 'hi',
+    registers: { formal: 'आप', informal: 'तुम' },
+    hasNativeScript: true,
+    nativeScriptLabel: 'Devanagari (Hindi script)',
+    hasRomanisation: true,
+    romanisationLabel: 'Latin letters for Hindi',
+    gendered: true,
+    // Written by a machine, like the Russian line. Awaiting the Hindi speaker's check before Hindi goes live.
+    story: { native: 'क्या आप हिंदी बोलते हैं?', english: 'Do you speak Hindi?' }
   }
 };
 
 /** In the order the app lists them when nothing else decides. tests/languages.test.ts keeps this in step with the rules and the server. */
-export const LANGUAGE_CODES: readonly TargetLang[] = ['ru', 'de'];
+export const LANGUAGE_CODES: readonly TargetLang[] = ['ru', 'de', 'hi'];
 
 export function languageName(code: TargetLang): string {
   return LANGUAGES[code].englishName;

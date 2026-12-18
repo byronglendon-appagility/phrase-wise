@@ -1,4 +1,4 @@
-import type { Register, TargetLang } from './types.js';
+import type { Register, SpeakerGender, TargetLang } from './types.js';
 
 // Everything that can change the output of a generation lives here, and every part that
 // does is included in the cache key (see normalise.ts). Change a value here and new keys
@@ -6,9 +6,27 @@ import type { Register, TargetLang } from './types.js';
 export const PROJECT_ID = 'phrase-wise';
 export const SOURCE_LANG = 'en';
 
-export const LANGS: Record<TargetLang, { ttsCode: string; name: string }> = {
-  ru: { ttsCode: 'ru-RU', name: 'Russian' },
-  de: { ttsCode: 'de-DE', name: 'German' }
+/** What the server needs to know about one language. Add a language here and in the places listed in PROJECT.md. */
+export interface LangConfig {
+  ttsCode: string;
+  name: string;
+  /** The pronoun the prompt names for each register: вы and ты, Sie and du, आप and तुम. */
+  formal: string;
+  informal: string;
+  /** Russian only: an accent mark on the stressed vowel. */
+  stress: boolean;
+  /** Asks the model for a Latin-letter form of the translation. */
+  romanised: boolean;
+  /** Verbs or adjectives change with the speaker's gender, so the gender is part of the cache key. */
+  gendered: boolean;
+  /** Named in the round-trip transcription prompt so the transcript comes back in the right script. */
+  scriptName: string | null;
+}
+
+export const LANGS: Record<TargetLang, LangConfig> = {
+  ru: { ttsCode: 'ru-RU', name: 'Russian', formal: 'вы', informal: 'ты', stress: true, romanised: true, gendered: false, scriptName: 'Cyrillic' },
+  de: { ttsCode: 'de-DE', name: 'German', formal: 'Sie', informal: 'du', stress: false, romanised: false, gendered: false, scriptName: null },
+  hi: { ttsCode: 'hi-IN', name: 'Hindi', formal: 'आप', informal: 'तुम', stress: false, romanised: true, gendered: true, scriptName: 'Devanagari' }
 };
 
 export const TEXT_MODEL = 'gemini-3.8-flash';
@@ -33,11 +51,18 @@ export const TEXT_GEN_CONFIG = {
 } as const;
 
 export const REGISTERS: readonly Register[] = ['formal', 'informal'];
+export const SPEAKER_GENDERS: readonly SpeakerGender[] = ['female', 'male'];
+/** Used when a request names no gender. It is also what the starter list is made in. */
+export const DEFAULT_SPEAKER_GENDER: SpeakerGender = 'female';
 
 export function isTargetLang(v: unknown): v is TargetLang {
-  return v === 'ru' || v === 'de';
+  return v === 'ru' || v === 'de' || v === 'hi';
 }
 
 export function isRegister(v: unknown): v is Register {
   return v === 'formal' || v === 'informal';
+}
+
+export function isSpeakerGender(v: unknown): v is SpeakerGender {
+  return v === 'female' || v === 'male';
 }
