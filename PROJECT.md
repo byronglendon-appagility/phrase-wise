@@ -83,6 +83,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `functions/starter/starter-phrases.csv` | The starter list source (English only). The `exclude` column lists languages a row is not offered in |
 | `src/data/starter-phrases.json` | Generated from the CSV by the script |
 | `src/lib/speaker.ts` | The speaker-gender helpers: which gender to send for a language, and whether to ask the learner |
+| `src/lib/install.ts`, `src/lib/installPrompt.ts`, `src/components/InstallPopup.tsx`, `InstallSheet.tsx` | Install-the-app help. `install.ts` is pure (browser detection, per-browser steps, the show-once rule). `installPrompt.ts` catches the browser's `beforeinstallprompt` event at start-up. The Say screen shows a popup once per device (remembered in localStorage); Settings always has an install row until the app is installed. Browsers with no one-tap install get a steps sheet |
 | `src/lib/languages.ts` | The language registry: names, badge glyph, registers, which display options apply, whether the language is gendered, first-run story line. The one client-side place a language is described |
 | `src/lib/langs.ts`, `src/lib/practiceQueue.ts` | Per-language settings and the active-language rules; the Practise queue builder |
 | `src/App.tsx`, `src/screens/`, `src/components/` | Three-tab shell (Say, Library, Practise) with a header (language chip and gear). Settings is a page opened from the gear. Sheets (`BottomSheet`) and the Settings page use the back-stack layers in `pushLayer`/`dropLayer` in `src/lib/backStack.ts`. In the installed app only, `armExitGuard` puts a bottom layer under them so the first Back from the Say tab shows "Press Back again to exit" and a second within 3 seconds leaves. A phrase looked up on Say saves itself (`src/lib/autoSave.ts`) |
@@ -251,6 +252,6 @@ npm run dev                   # Vite dev server for the PWA
 firebase emulators:start      # Auth, Functions, Firestore and Storage emulators
 ```
 
-Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm run test:speaker` (speaker-gender helpers), `npm --prefix functions test` (includes the golden cache-key and prompt tests).
+Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm run test:speaker` (speaker-gender helpers), `npm run test:install` (install help), `npm --prefix functions test` (includes the golden cache-key and prompt tests).
 
 The emulators do not emulate Vertex AI or Cloud TTS. Calls to them from the Functions emulator use whatever Google credentials are available, so use the isolated `phrase-api` credentials described in Stack rules, never the owner's main credentials.

@@ -2,8 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import BrandWordmark from '../components/BrandWordmark';
 import ErrorNote from '../components/ErrorNote';
 import { BackIcon } from '../components/icons';
+import InstallSheet from '../components/InstallSheet';
 import { brand } from '../lib/brand';
 import { signOutUser } from '../lib/firebase';
+import { useInstall } from '../lib/installPrompt';
 import { LANGUAGES } from '../lib/languages';
 import { updateLangSettings } from '../lib/langs';
 import { profileValues, updateProfile, type ProfileValues } from '../lib/profile';
@@ -34,6 +36,8 @@ export default function SettingsScreen({ uid, profile, lang, settings, onBack }:
   const [rate, setRate] = useState(profile.slowRate);
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState(false);
+  const { installed, canPrompt, browser, install } = useInstall();
+  const [stepsOpen, setStepsOpen] = useState(false);
   const savedTimer = useRef<number | undefined>(undefined);
   const current = profileValues(profile);
   const info = LANGUAGES[lang];
@@ -185,6 +189,21 @@ export default function SettingsScreen({ uid, profile, lang, settings, onBack }:
             className="w-full accent-primary"
           />
         </div>
+
+        {!installed && (
+          <div className="space-y-2">
+            <p className="font-medium">Install the app</p>
+            <p className="text-sm text-muted">Add {brand.appName} to your home screen. It opens like an app.</p>
+            <button
+              type="button"
+              onClick={() => (canPrompt ? void install() : setStepsOpen(true))}
+              className="min-h-11 rounded-lg border border-line-strong px-4 font-medium"
+            >
+              Install
+            </button>
+            <InstallSheet open={stepsOpen} onClose={() => setStepsOpen(false)} browser={browser} />
+          </div>
+        )}
 
         <button type="button" onClick={() => void signOutUser()} className="min-h-11 text-primary underline">
           Sign out
