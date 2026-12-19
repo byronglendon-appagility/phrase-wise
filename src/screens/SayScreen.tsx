@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import ErrorNote from '../components/ErrorNote';
 import PhraseResult, { type PhraseResultData } from '../components/PhraseResult';
+import InstallPopup from '../components/InstallPopup';
 import SpeakerCard from '../components/SpeakerCard';
 import StarterList from '../components/StarterList';
 import type { ToastData } from '../components/Toast';
@@ -108,6 +109,8 @@ export default function SayScreen({ uid, lang, profile, settings, library, libra
           showToast={showToast}
         />
       )}
+
+      <InstallPopup />
 
       <SpeakerCard uid={uid} lang={lang} profile={profile} />
 
