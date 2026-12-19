@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { playClip, stopClip } from '../lib/audio';
+import type { PlaybackRates } from '../lib/rates';
 import { WarningIcon } from './icons';
 
 interface Props {
   audioPath: string;
-  slowRate: number;
+  rates: PlaybackRates;
   /** Increment to start normal-speed playback from outside (for example on first tap in a list). */
   autoPlayToken?: number;
 }
 
 type Playing = 'normal' | 'slow' | null;
 
-export default function AudioControls({ audioPath, slowRate, autoPlayToken }: Props): ReactNode {
+export default function AudioControls({ audioPath, rates, autoPlayToken }: Props): ReactNode {
   const [playing, setPlaying] = useState<Playing>(null);
   const [failed, setFailed] = useState(false);
   // So a failed clip can be retried at the speed that was asked for.
@@ -34,7 +35,7 @@ export default function AudioControls({ audioPath, slowRate, autoPlayToken }: Pr
     setLastKind(kind);
     setPlaying(kind);
     try {
-      await playClip(audioPath, kind === 'slow' ? slowRate : 1);
+      await playClip(audioPath, kind === 'slow' ? rates.slow : rates.normal);
     } catch {
       if (mounted.current && mine === latest.current) setFailed(true);
     } finally {
@@ -65,7 +66,7 @@ export default function AudioControls({ audioPath, slowRate, autoPlayToken }: Pr
           onClick={() => void play('slow')}
           className="min-h-11 flex-1 rounded-lg border border-primary px-4 font-medium text-primary"
         >
-          {playing === 'slow' ? 'Playing...' : `Slow (${slowRate.toFixed(2)}x)`}
+          {playing === 'slow' ? 'Playing...' : `Slow (${rates.slow.toFixed(2)}x)`}
         </button>
       </div>
       {failed && (

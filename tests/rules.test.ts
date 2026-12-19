@@ -139,6 +139,21 @@ describe('firestore: profile', () => {
     await assertFails(setDoc(doc(db, 'users/u1'), newProfile()));
     await assertFails(getDoc(doc(db, 'users/u1')));
   });
+  it('accepts a normal speed from 0.7 to 1.0, on create and on update, and a profile without one', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), newProfile()));
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), { ...newProfile(), normalRate: 0.9 }));
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), { ...newProfile(), normalRate: 0.7 }));
+    await assertSucceeds(setDoc(doc(db, 'users/u1'), { ...newProfile(), normalRate: 1.0 }));
+    await assertSucceeds(updateDoc(doc(db, 'users/u1'), { normalRate: 0.85, updatedAt: Timestamp.now() }));
+  });
+  it('refuses a normal speed that is too slow, too fast or not a number', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), normalRate: 0.6 }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), normalRate: 1.1 }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), normalRate: '0.9' }));
+    await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), normalRate: null }));
+  });
   it('refuses an oversized name, an extra field and a bad slow rate', async () => {
     const db = env.authenticatedContext('u1').firestore();
     await assertFails(setDoc(doc(db, 'users/u1'), { ...newProfile(), learnerName: 'x'.repeat(41) }));

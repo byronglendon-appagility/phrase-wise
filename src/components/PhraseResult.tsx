@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { shouldAutoSave } from '../lib/autoSave';
 import { removeWithUndo, savePhrase, updateSaved } from '../lib/library';
+import type { PlaybackRates } from '../lib/rates';
 import type { DisplaySettings, PhraseData, Register, SavedPhrase, SavedStatus, Scope } from '../types';
 import AudioControls from './AudioControls';
 import ErrorNote from './ErrorNote';
@@ -17,7 +18,7 @@ export interface PhraseResultData {
 interface Props {
   uid: string;
   result: PhraseResultData;
-  slowRate: number;
+  rates: PlaybackRates;
   display: DisplaySettings;
   saved: SavedPhrase | undefined;
   switching: boolean;
@@ -41,7 +42,7 @@ const STATUS_WORDS: Record<SavedStatus, string> = {
 export default function PhraseResult({
   uid,
   result,
-  slowRate,
+  rates,
   display,
   saved,
   switching,
@@ -104,10 +105,11 @@ export default function PhraseResult({
       note={saved?.note}
       disclaimer
       lookupContext={{ cacheKey: result.cacheKey, scope: result.scope }}
+      playbackRate={rates.normal}
     >
       <AudioControls
         audioPath={result.phrase.audioPath}
-        slowRate={slowRate}
+        rates={rates}
         autoPlayToken={autoPlayToken}
       />
       <div className="flex flex-wrap gap-3">

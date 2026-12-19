@@ -7,6 +7,7 @@ import type { ToastData } from '../components/Toast';
 import { playClip } from '../lib/audio';
 import { languageName } from '../lib/languages';
 import { removeWithUndo, updateSaved } from '../lib/library';
+import type { PlaybackRates } from '../lib/rates';
 import type { DisplaySettings, SavedPhrase, SavedStatus, SortOrder, TargetLang } from '../types';
 
 type Filter = 'all' | SavedStatus;
@@ -29,7 +30,7 @@ interface Props {
   /** The active language. The library passed in is already only this language's phrases. */
   lang: TargetLang;
   library: SavedPhrase[];
-  slowRate: number;
+  rates: PlaybackRates;
   display: DisplaySettings;
   showToast: (toast: Omit<ToastData, 'id'>) => void;
   onGoSay: () => void;
@@ -46,7 +47,7 @@ export function sortLibrary(items: readonly SavedPhrase[], order: SortOrder): Sa
 }
 
 /** Renders from the saved snapshot only, so the text still shows with no connection. */
-export default function LibraryScreen({ uid, lang, library, slowRate, display, showToast, onGoSay }: Props): ReactNode {
+export default function LibraryScreen({ uid, lang, library, rates, display, showToast, onGoSay }: Props): ReactNode {
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<SortOrder>('newest');
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -61,7 +62,7 @@ export default function LibraryScreen({ uid, lang, library, slowRate, display, s
   async function play(item: SavedPhrase): Promise<void> {
     setPlayFailed(null);
     try {
-      await playClip(item.audioPath, 1);
+      await playClip(item.audioPath, rates.normal);
     } catch {
       setPlayFailed(item.cacheKey);
     }
@@ -167,7 +168,7 @@ export default function LibraryScreen({ uid, lang, library, slowRate, display, s
 
       <PhraseDetailSheet
         item={open}
-        slowRate={slowRate}
+        rates={rates}
         display={display}
         onClose={() => setOpenKey(null)}
         onStatus={(item, status) => updateSaved(uid, lang, item.cacheKey, { status })}

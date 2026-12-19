@@ -10,6 +10,7 @@ import { WISPR_FLOW_URL } from '../lib/links';
 import { LANGUAGES } from '../lib/languages';
 import { updateLangSettings } from '../lib/langs';
 import { profileValues, updateProfile, type ProfileValues } from '../lib/profile';
+import { NORMAL_RATE_MAX, NORMAL_RATE_MIN } from '../lib/rates';
 import { DEFAULT_SPEAKER } from '../lib/speaker';
 import type { DisplaySettings, LangSettings, Profile, Register, SpeakerGender, TargetLang } from '../types';
 
@@ -34,6 +35,7 @@ function displayRows(lang: TargetLang): { field: keyof DisplaySettings; label: s
 
 export default function SettingsScreen({ uid, profile, lang, settings, onBack }: Props): ReactNode {
   const [name, setName] = useState(profile.learnerName);
+  const [normal, setNormal] = useState(profile.normalRate);
   const [rate, setRate] = useState(profile.slowRate);
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -170,6 +172,26 @@ export default function SettingsScreen({ uid, profile, lang, settings, onBack }:
             }}
             className="w-full rounded-lg border border-line-strong bg-surface p-3"
           />
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="normal-rate" className="block font-medium">
+            Normal speed: {normal.toFixed(2)}x
+          </label>
+          <input
+            id="normal-rate"
+            type="range"
+            min={NORMAL_RATE_MIN}
+            max={NORMAL_RATE_MAX}
+            step={0.05}
+            value={normal}
+            onChange={(e) => setNormal(Number(e.target.value))}
+            // Save when the slider is let go, not on every step of the drag.
+            onPointerUp={() => void saveProfile({ ...current, normalRate: normal })}
+            onKeyUp={() => void saveProfile({ ...current, normalRate: normal })}
+            className="w-full accent-primary"
+          />
+          <p className="text-sm text-muted">How fast Play sounds. Lower is slower.</p>
         </div>
 
         <div className="space-y-2">
