@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { dayKey } from '../caps.js';
+import { capVerdict, dayKey } from '../caps.js';
+import { GLOBAL_DAILY_CAP, GLOBAL_DAILY_WORD_CAP, USER_DAILY_CAP, USER_DAILY_WORD_CAP } from '../config.js';
 
 describe('dayKey (Pacific/Auckland calendar day)', () => {
   it('rolls over at Auckland midnight, not UTC midnight', () => {
@@ -15,5 +16,27 @@ describe('dayKey (Pacific/Auckland calendar day)', () => {
   });
   it('uses the YYYY-MM-DD shape', () => {
     assert.match(dayKey(new Date()), /^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+describe('capVerdict', () => {
+  it('lets a phrase through under both phrase limits', () => {
+    assert.deepEqual(capVerdict(USER_DAILY_CAP - 1, GLOBAL_DAILY_CAP - 1, 'phrase'), { ok: true });
+  });
+  it('uses the phrase limits for phrases and the word limits for words', () => {
+    // 100 phrase generations is over the phrase user cap but far under the word cap.
+    assert.deepEqual(capVerdict(USER_DAILY_CAP, 0, 'phrase'), { ok: false, capScope: 'user' });
+    assert.deepEqual(capVerdict(USER_DAILY_CAP, 0, 'word'), { ok: true });
+    assert.deepEqual(capVerdict(USER_DAILY_WORD_CAP, 0, 'word'), { ok: false, capScope: 'user' });
+    assert.deepEqual(capVerdict(USER_DAILY_WORD_CAP, 0, 'phrase'), { ok: false, capScope: 'user' });
+  });
+  it('checks the global limit first', () => {
+    assert.deepEqual(capVerdict(USER_DAILY_WORD_CAP, GLOBAL_DAILY_WORD_CAP, 'word'), { ok: false, capScope: 'global' });
+    assert.deepEqual(capVerdict(0, GLOBAL_DAILY_CAP, 'phrase'), { ok: false, capScope: 'global' });
+    assert.deepEqual(capVerdict(0, GLOBAL_DAILY_CAP, 'word'), { ok: true });
+  });
+  it('has the agreed word limits', () => {
+    assert.equal(USER_DAILY_WORD_CAP, 200);
+    assert.equal(GLOBAL_DAILY_WORD_CAP, 500);
   });
 });

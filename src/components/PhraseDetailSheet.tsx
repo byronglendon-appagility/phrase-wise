@@ -92,6 +92,7 @@ export default function PhraseDetailSheet({ item, slowRate, display, onClose, on
             }}
             display={display}
             note={undefined}
+            lookupContext={{ cacheKey: item.cacheKey, scope: item.scope }}
           >
             <AudioControls audioPath={item.audioPath} slowRate={slowRate} />
             <StatusPicker status={item.status} onChange={(status) => void guard(() => onStatus(item, status))} />

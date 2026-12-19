@@ -3,6 +3,7 @@ import { initializeApp } from 'firebase-admin/app';
 import { onRequest } from 'firebase-functions/v2/https';
 import { requireUser } from './auth.js';
 import { phraseHandler } from './phrase.js';
+import { wordAudioHandler, wordHandler } from './word.js';
 
 initializeApp();
 
@@ -14,6 +15,8 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
 });
 app.post('/api/phrase', requireUser, phraseHandler);
+app.post('/api/word', requireUser, wordHandler);
+app.post('/api/word/audio', requireUser, wordAudioHandler);
 
 // Malformed or oversized JSON gets a clean API error instead of an HTML page.
 app.use((_err: unknown, _req: Request, res: Response, _next: NextFunction) => {

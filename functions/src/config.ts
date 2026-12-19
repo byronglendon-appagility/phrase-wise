@@ -43,6 +43,12 @@ export const USER_DAILY_CAP = 40;
 export const GLOBAL_DAILY_CAP = 100;
 export const CAP_TIMEZONE = 'Pacific/Auckland';
 
+// Word lookups and word clips (see words.ts). A new clip counts as one lookup. Cache hits never count.
+export const WORD_PROMPT_VERSION = 1;
+export const WORD_MAX_CHARS = 60;
+export const USER_DAILY_WORD_CAP = 200;
+export const GLOBAL_DAILY_WORD_CAP = 500;
+
 // Thinking is off: it roughly triples the text cost and changed no translation in testing.
 // A unit test asserts this value.
 export const TEXT_GEN_CONFIG = {

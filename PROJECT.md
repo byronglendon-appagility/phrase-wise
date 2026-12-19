@@ -28,6 +28,7 @@ The original brief is kept in [Docs/project-brief.md](Docs/project-brief.md).
 | Starter list of 85 phrases (84 shared and pre-generated), library with a status (Practising, Learned, Parked), notes | Style/tone options ("polite and formal", "chatty") |
 | Flashcards and practice mode (play, pause for the learner to repeat, play again), "Got it / Not yet" history | Spaced repetition, record-yourself, Cyrillic reading drill, generated memory aids, a user-facing regenerate |
 | Installable PWA with offline playback of saved phrases | Opening sign-in beyond the allow-list; native apps |
+| Tap any word of a translation to look it up in a translate sheet: its meaning on its own, dictionary form, what it means in the phrase, an editable box, and a speaker button (target language to English, one word or a short chunk) | Saving words, a word list, selecting several words, pre-made lookups for the starter list |
 
 ### Voice spike (done 2026-12-06)
 
@@ -78,7 +79,9 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `Docs/data-model.md` | Data model documentation (see Data model below) |
 | `functions/src/phrase.ts` | AI gateway route: `POST /api/phrase` |
 | `functions/src/config.ts` | Model names, voice, languages, limits |
-| `functions/src/normalise.ts` | Normalising, cache key, stress and German-sound helpers |
+| `functions/src/normalise.ts` | Normalising, cache key, stress and German-sound helpers, and the word keys (`normaliseWord`, `wordKey`, `wordAudioKey`) |
+| `functions/src/word.ts`, `functions/src/words.ts` | The word-lookup gateway: `POST /api/word` and `POST /api/word/audio` (`word.ts`), and the dictionary prompt, parser and Gemini call (`words.ts`) |
+| `src/lib/words.ts`, `src/components/WordSheet.tsx`, `src/components/TappableText.tsx` | Splitting a translation into words (`splitWords`, which keeps the stress accent on its letter), the session cache and the one-time hint; the translate sheet; the tappable translation inside `PhraseCard` |
 | `functions/src/scripts/pregenerate-starter.ts` | Builds the shared starter phrases and runs the round-trip check |
 | `functions/starter/starter-phrases.csv` | The starter list source (English only). The `exclude` column lists languages a row is not offered in |
 | `src/data/starter-phrases.json` | Generated from the CSV by the script |
@@ -194,6 +197,13 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 4. One Vertex text call returns the translation, transliteration, respelling, register flag and note as JSON. Cloud TTS speaks the plain translation as MP3. The clip goes to Storage and the document to `users/{uid}/phrases/{key}`.
 5. Only after both writes succeed is the generation counted. Empty or failed results are never cached or counted.
 
+**Word lookup:** `POST /api/word` and `POST /api/word/audio`, with the same sign-in and the same rule that cached results go to any signed-in user.
+
+- `POST /api/word` takes `{ text: string (1 to 60 characters); targetLang; context?: { cacheKey, scope } }` and returns `{ key, cached, result }`. `result` has `word`, `wordPlain`, `transliteration`, `meaning`, `lemma`, `lemmaMeaning`, `grammar` and `inContext`. `context` names the phrase the word was tapped from. The server reads that phrase's sentence itself (a private phrase only under the caller's own uid) and ignores a phrase that is missing or in another language, so the client never sends free text as context.
+- `POST /api/word/audio` takes `{ text, targetLang }` and returns `{ audioPath, cached }`. The clip is made only when someone taps the speaker, at `audio/words/{audioKey}.mp3`, and every later tap by anyone is free.
+- A cache hit is free and never counted. A miss needs an allow-listed email and room under the **word caps**: 200 per user and 500 overall per Pacific/Auckland day, counted in the `words` field of the usage documents, separate from the phrase caps. A new lookup and a new clip each count as one. Errors are as for phrases, and a 429 carries `capKind: 'word'`.
+- The prompt is `buildWordPrompt` in `words.ts`, versioned by `WORD_PROMPT_VERSION` (part of the word key). Thinking is off, as for phrases.
+
 **Provider:** Vertex AI through `@google/genai` for text (`gemini-3.8-flash`, location `global`, `thinkingBudget: 0`), and Cloud Text-to-Speech over REST for speech (`gemini-2.5-flash-tts`, voice `Kore`). Both authenticate as the function's service account.
 
 **Rule:** Client code never calls Vertex, Cloud TTS or any Google AI SDK directly. All AI calls go through the endpoint above. The user's text is wrapped as data in the prompt, and instructions inside it are ignored.
@@ -240,6 +250,7 @@ Not used in v1. Cost is watched through Cloud Billing, with a budget alert on th
 - **Slang is generated but hidden** from the default lists.
 - **Typed phrases are private per user.** Only the starter list is shared. The "My name is {name}" phrase is generated privately per user from their name setting.
 - **Do not type personal details:** a short note under the input box says so, because phrases go to Google and are cached.
+- **Word lookups are machine output too.** The sheet carries a short "Machine-generated" line. Stress marks and dictionary forms for single inflected words come from the model, and no native speaker has checked German or Hindi, or the single-word clips (the listening check was skipped on 2026-12-20 because the owner cannot judge them). Looking up a word costs a text call; a word's clip costs a TTS call, made once and kept.
 - **Cost limits on `/api/phrase`:** input is capped at 200 characters (this is a phrasebook, not a document translator). Daily caps on new generations: 40 per user and 100 across everyone, resetting at midnight Pacific/Auckland. One generation is one phrase in one language in one register. Cache hits and failed or empty replies never count. The NZ$25 monthly budget alert is the backstop.
 
 ---
@@ -254,6 +265,6 @@ npm run dev                   # Vite dev server for the PWA
 firebase emulators:start      # Auth, Functions, Firestore and Storage emulators
 ```
 
-Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm run test:speaker` (speaker-gender helpers), `npm run test:install` (install help), `npm --prefix functions test` (includes the golden cache-key and prompt tests).
+Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm run test:speaker` (speaker-gender helpers), `npm run test:words` (word splitting and the hint), `npm run test:install` (install help), `npm --prefix functions test` (includes the golden cache-key and prompt tests).
 
 The emulators do not emulate Vertex AI or Cloud TTS. Calls to them from the Functions emulator use whatever Google credentials are available, so use the isolated `phrase-api` credentials described in Stack rules, never the owner's main credentials.

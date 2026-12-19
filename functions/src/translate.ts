@@ -13,7 +13,7 @@ export interface TranslationResult {
 export class GenerationError extends Error {}
 
 let client: GoogleGenAI | undefined;
-function getClient(): GoogleGenAI {
+export function getClient(): GoogleGenAI {
   client ??= new GoogleGenAI({ vertexai: true, project: PROJECT_ID, location: VERTEX_LOCATION });
   return client;
 }

@@ -66,6 +66,7 @@ export async function phraseHandler(req: Request, res: Response): Promise<void> 
             ? 'You have reached your daily limit for new phrases.'
             : 'The app has reached its daily limit for new phrases.',
         capScope: caps.capScope,
+        capKind: 'phrase',
         day
       });
     }
