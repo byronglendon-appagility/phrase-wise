@@ -83,6 +83,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `functions/starter/starter-phrases.csv` | The starter list source (English only). The `exclude` column lists languages a row is not offered in |
 | `src/data/starter-phrases.json` | Generated from the CSV by the script |
 | `src/lib/speaker.ts` | The speaker-gender helpers: which gender to send for a language, and whether to ask the learner |
+| `src/lib/links.ts` | External links the app offers (today the Wispr Flow dictation download page, shown on Say and in Settings; the app never detects or talks to it) |
 | `src/lib/install.ts`, `src/lib/installPrompt.ts`, `src/components/InstallPopup.tsx`, `InstallSheet.tsx` | Install-the-app help. `install.ts` is pure (browser detection, per-browser steps, the show-once rule). `installPrompt.ts` catches the browser's `beforeinstallprompt` event at start-up. The Say screen shows a popup once per device (remembered in localStorage); Settings always has an install row until the app is installed. Browsers with no one-tap install get a steps sheet |
 | `src/lib/languages.ts` | The language registry: names, badge glyph, registers, which display options apply, whether the language is gendered, first-run story line. The one client-side place a language is described |
 | `src/lib/langs.ts`, `src/lib/practiceQueue.ts` | Per-language settings and the active-language rules; the Practise queue builder |
