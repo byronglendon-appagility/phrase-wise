@@ -15,6 +15,7 @@
     "test:autosave": "node --test tests/auto-save.test.ts",
     "test:speaker": "node --test tests/speaker.test.ts",
     "test:install": "node --test tests/install.test.ts",
+    "test:words": "node --test tests/words.test.ts",
     "test:brand": "node --test tests/brand.test.ts",
     "test:lang": "node --test tests/languages.test.ts",
     "test:practice": "node --test tests/practice-queue.test.ts",

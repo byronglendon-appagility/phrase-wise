@@ -99,3 +99,46 @@ export function CheckIcon(): ReactNode {
     </Svg>
   );
 }
+
+export function SpeakerIcon(): ReactNode {
+  return (
+    <Svg className="size-5">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z" fill="currentColor" />
+      <path d="M15.5 9a4 4 0 0 1 0 6" />
+      <path d="M17.8 6.5a7.5 7.5 0 0 1 0 11" />
+    </Svg>
+  );
+}
+
+export function CopyIcon(): ReactNode {
+  return (
+    <Svg className="size-5">
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+      <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
+    </Svg>
+  );
+}
+
+export function ClearIcon(): ReactNode {
+  return (
+    <Svg className="size-5">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </Svg>
+  );
+}
+
+export function ChevronLeftIcon(): ReactNode {
+  return (
+    <Svg className="size-5">
+      <path d="m15 6-6 6 6 6" />
+    </Svg>
+  );
+}
+
+export function ChevronRightIcon(): ReactNode {
+  return (
+    <Svg className="size-5">
+      <path d="m9 6 6 6-6 6" />
+    </Svg>
+  );
+}

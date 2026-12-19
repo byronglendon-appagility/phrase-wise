@@ -39,7 +39,16 @@ export default function BottomSheet({ open, onClose, title, actions, children }:
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-40" onKeyDown={(e) => e.key === 'Escape' && onClose()}>
+    <div
+      className="fixed inset-0 z-40"
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape') return;
+        // React events bubble through portals, so without this an Escape in a sheet opened on top of
+        // another sheet (a word lookup over the phrase sheet) would close both.
+        e.stopPropagation();
+        onClose();
+      }}
+    >
       <div className="absolute inset-0 bg-scrim" onClick={onClose} aria-hidden="true" />
       <div
         ref={panel}

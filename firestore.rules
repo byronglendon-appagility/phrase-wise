@@ -85,6 +85,12 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Word lookups: server only, and not readable by clients either. The app reaches them through
+    // /api/word, which checks the allow-list and the word caps.
+    match /words/{key} {
+      allow read, write: if false;
+    }
+
     match /users/{uid} {
       allow read: if isOwner(uid);
       allow create, update: if isOwner(uid) && validProfile(request.resource.data);

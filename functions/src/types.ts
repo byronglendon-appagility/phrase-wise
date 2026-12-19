@@ -47,6 +47,50 @@ export interface PhraseResponse {
   phrase: PhraseData;
 }
 
+/** The phrase a word was tapped from. The server reads the sentence itself, so the client never sends free text as context. */
+export interface WordContext {
+  cacheKey: string;
+  scope: Scope;
+}
+
+export interface WordRequest {
+  text: string;
+  targetLang: TargetLang;
+  context?: WordContext;
+}
+
+export interface WordResult {
+  /** As looked up, with U+0301 on the stressed vowel for Russian. */
+  word: string;
+  wordPlain: string;
+  transliteration: string | null;
+  /** The word on its own: up to three short senses, separated by "; ". */
+  meaning: string;
+  /** Dictionary form when it differs from `word`, stress-marked for Russian. */
+  lemma: string | null;
+  lemmaMeaning: string | null;
+  /** One short line, for example "past tense, plural; polite with вы". */
+  grammar: string | null;
+  /** What it does in the context phrase. Null without context. */
+  inContext: string | null;
+}
+
+export interface WordResponse {
+  key: string;
+  cached: boolean;
+  result: WordResult;
+}
+
+export interface WordAudioRequest {
+  text: string;
+  targetLang: TargetLang;
+}
+
+export interface WordAudioResponse {
+  audioPath: string;
+  cached: boolean;
+}
+
 export type ApiErrorCode =
   | 'invalid'
   | 'unauthenticated'
@@ -59,5 +103,7 @@ export interface ApiError {
   error: ApiErrorCode;
   message: string;
   capScope?: 'user' | 'global';
+  /** Which cap was hit. Missing on errors from older servers, which only had the phrase cap. */
+  capKind?: 'phrase' | 'word';
   day?: string;
 }

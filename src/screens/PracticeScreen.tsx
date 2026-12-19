@@ -287,6 +287,7 @@ export default function PracticeScreen({ uid, lang, slowRate, display, library, 
             }}
             display={display}
             note={current.note || undefined}
+            lookupContext={{ cacheKey: current.cacheKey, scope: current.scope }}
           >
             <AudioControls
               audioPath={current.audioPath}

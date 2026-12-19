@@ -7,7 +7,8 @@ import {
   SOURCE_LANG,
   TEXT_MODEL,
   TTS_MODEL,
-  VOICE
+  VOICE,
+  WORD_PROMPT_VERSION
 } from './config.js';
 import type { Register, SpeakerGender, TargetLang } from './types.js';
 
@@ -62,4 +63,33 @@ export function germanSounds(s: string): string[] {
   if (lower.includes('ö')) found.push('ö');
   if (lower.includes('ch')) found.push('ch');
   return found;
+}
+
+/**
+ * Normalise a looked-up word: drop the stress accent (so a word with and without it is one entry),
+ * then the phrase steps, then punctuation and spaces from both ends. Inner hyphens and
+ * apostrophes stay.
+ */
+export function normaliseWord(input: string): string {
+  return stripStress(input)
+    .normalize('NFC')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+    .replace(/^[\p{P}\p{S}\s]+|[\p{P}\p{S}\s]+$/gu, '');
+}
+
+/**
+ * Key of one word lookup: the word, and the phrase it was tapped from when there was one. Kept
+ * apart from cacheKey on purpose, so phrase keys never change because of words.
+ */
+export function wordKey(p: { targetLang: TargetLang; normalisedText: string; contextKey: string | null }): string {
+  const parts = ['word', p.targetLang, 'en', p.normalisedText, p.contextKey ?? '', String(WORD_PROMPT_VERSION), TEXT_MODEL];
+  return createHash('sha256').update(parts.join('|')).digest('hex');
+}
+
+/** Key of one word's clip. No context part: one clip serves the word in every phrase. */
+export function wordAudioKey(p: { targetLang: TargetLang; normalisedPlain: string }): string {
+  const parts = ['word-audio', p.targetLang, p.normalisedPlain, VOICE, TTS_MODEL, AUDIO_FORMAT];
+  return createHash('sha256').update(parts.join('|')).digest('hex');
 }

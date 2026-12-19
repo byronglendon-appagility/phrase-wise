@@ -82,6 +82,8 @@ beforeEach(async () => {
     await setDoc(doc(db, `users/u1/phrases/${KEY}`), { translation: 'x' });
     await setDoc(doc(db, 'users/u1/usage/2026-12-06'), { count: 1 });
     await setDoc(doc(db, 'usage/2026-12-06'), { count: 1 });
+    await setDoc(doc(db, `words/${KEY}`), { meaning: 'x' });
+    await uploadString(ref(ctx.storage(), `audio/words/${KEY}.mp3`), 'audio');
     await uploadString(ref(ctx.storage(), `audio/shared/${KEY}.mp3`), 'audio');
     await uploadString(ref(ctx.storage(), `audio/u1/${KEY}.mp3`), 'audio');
   });
@@ -108,6 +110,14 @@ describe('firestore: shared phrases and server-only paths', () => {
   });
   it('refuses another user reading private phrases', async () => {
     await assertFails(getDoc(doc(env.authenticatedContext('u2').firestore(), `users/u1/phrases/${KEY}`)));
+  });
+  it('refuses all client access to word lookups (they go through /api/word)', async () => {
+    const db = env.authenticatedContext('u1').firestore();
+    await assertFails(getDoc(doc(db, `words/${KEY}`)));
+    await assertFails(setDoc(doc(db, 'words/new'), { meaning: 'y' }));
+    await assertFails(updateDoc(doc(db, `words/${KEY}`), { meaning: 'y' }));
+    await assertFails(deleteDoc(doc(db, `words/${KEY}`)));
+    await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), `words/${KEY}`)));
   });
   it('refuses all client access to usage counters', async () => {
     const db = env.authenticatedContext('u1').firestore();
@@ -189,6 +199,13 @@ describe('firestore: reviews', () => {
 });
 
 describe('storage', () => {
+  it('lets a signed-in user read word clips, and nobody else', async () => {
+    await assertSucceeds(getBytes(ref(env.authenticatedContext('u2').storage(), `audio/words/${KEY}.mp3`)));
+    await assertFails(getBytes(ref(env.unauthenticatedContext().storage(), `audio/words/${KEY}.mp3`)));
+  });
+  it('refuses a client write of a word clip', async () => {
+    await assertFails(uploadString(ref(env.authenticatedContext('u1').storage(), 'audio/words/new.mp3'), 'x'));
+  });
   it('lets a signed-in user read shared audio, and refuses a signed-out read', async () => {
     await assertSucceeds(getBytes(ref(env.authenticatedContext('u2').storage(), `audio/shared/${KEY}.mp3`)));
     await assertFails(getBytes(ref(env.unauthenticatedContext().storage(), `audio/shared/${KEY}.mp3`)));

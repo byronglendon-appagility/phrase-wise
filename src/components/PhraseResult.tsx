@@ -97,7 +97,14 @@ export default function PhraseResult({
   }
 
   return (
-    <PhraseCard key={result.cacheKey} content={result.phrase} display={display} note={saved?.note} disclaimer>
+    <PhraseCard
+      key={result.cacheKey}
+      content={result.phrase}
+      display={display}
+      note={saved?.note}
+      disclaimer
+      lookupContext={{ cacheKey: result.cacheKey, scope: result.scope }}
+    >
       <AudioControls
         audioPath={result.phrase.audioPath}
         slowRate={slowRate}
