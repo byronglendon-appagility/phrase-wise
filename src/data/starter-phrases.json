@@ -5,13 +5,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Today",
-      "de": "Today"
+      "de": "Today",
+      "hi": "Today"
     },
     "keys": {
       "ru": "647ea492442fc78e8a55a9e6a3a7eb670823e7877dfdcfcc686970f0e10b8016",
-      "de": "35cefe1eb8ac74f58620a1fa60801566296d8d3047428cd3145d6ff50d0d4663"
+      "de": "35cefe1eb8ac74f58620a1fa60801566296d8d3047428cd3145d6ff50d0d4663",
+      "hi": "2c4f609db9391aba13fcb735a313eaed031c6bb3df5fcae6df0496e0c50c5089"
+    },
+    "maleKeys": {
+      "hi": "f3bc26827ca392a1d2053f501fbf68fbc2d7c99c3914a017409d0afc60a7abe6"
     }
   },
   {
@@ -20,13 +30,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Tomorrow",
-      "de": "Tomorrow"
+      "de": "Tomorrow",
+      "hi": "Tomorrow"
     },
     "keys": {
       "ru": "936a8cf8f72f2dda5e8b85b4fc843afd4de48ebfc6d0b24278b77ec6a4c85f03",
-      "de": "181337224cbe6805c666f581346ea7e5f66d117f2b0e0f722ca336cb99f942a0"
+      "de": "181337224cbe6805c666f581346ea7e5f66d117f2b0e0f722ca336cb99f942a0",
+      "hi": "b975fd51c98942ac56ed1a77efcc971d807148f1ac7be53b224b13c17ae97864"
+    },
+    "maleKeys": {
+      "hi": "3b22e716657ab9208ac37197508ae55c0ec6b199ac3f3dfc298724bd8fa01780"
     }
   },
   {
@@ -35,13 +55,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Yesterday",
-      "de": "Yesterday"
+      "de": "Yesterday",
+      "hi": "Yesterday"
     },
     "keys": {
       "ru": "08973cc846a5e4ee3e72fd05c90aca922abeb5bf71361f0ebb699aee181b27e2",
-      "de": "633309632524cdfbc0d8afe9c0d454a48a805b9db81d7afce3955509e9634ab8"
+      "de": "633309632524cdfbc0d8afe9c0d454a48a805b9db81d7afce3955509e9634ab8",
+      "hi": "8e042b884ec225137b8bb29b44032617967a6ed1a5b03fb982766fad4f0914a9"
+    },
+    "maleKeys": {
+      "hi": "4841ea434189cb43e0a91c39f3585363c70336044355cabefc0c45fd662833e4"
     }
   },
   {
@@ -50,13 +80,22 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "Monday",
-      "de": "Monday"
+      "de": "Monday",
+      "hi": "Monday"
     },
     "keys": {
       "ru": "0647425a3e67928d08a8d55dfccdd2b855d9e52987b83508d3075e6c062d5179",
-      "de": "320dd1f22a1f8d7700920ad7ae372b403fa286329f5796301f544282660f6953"
+      "de": "320dd1f22a1f8d7700920ad7ae372b403fa286329f5796301f544282660f6953",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -65,13 +104,22 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "Tuesday",
-      "de": "Tuesday"
+      "de": "Tuesday",
+      "hi": "Tuesday"
     },
     "keys": {
       "ru": "9e81999b1f0bc06a12904edab68ae27e65d59f7c64024ec2e9e1930543677526",
-      "de": "7533aa0a0c16b81f372958e0ca59e36593948d6d4085de4db276b125a73305c8"
+      "de": "7533aa0a0c16b81f372958e0ca59e36593948d6d4085de4db276b125a73305c8",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -80,13 +128,22 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "Wednesday",
-      "de": "Wednesday"
+      "de": "Wednesday",
+      "hi": "Wednesday"
     },
     "keys": {
       "ru": "3466ba54d94451e33757239381db01d6c9155198b1e66243a34b7804d91acb12",
-      "de": "6a5e1688ee7ca036db062a54b4024c24db74bb128ba67f58c0bec17ba557253a"
+      "de": "6a5e1688ee7ca036db062a54b4024c24db74bb128ba67f58c0bec17ba557253a",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -95,13 +152,22 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "Thursday",
-      "de": "Thursday"
+      "de": "Thursday",
+      "hi": "Thursday"
     },
     "keys": {
       "ru": "9ebb6e4ffc9672c617a23744a710f441f556f56dd77fa8b206a5d91a216fff78",
-      "de": "b9e46aa6a5490f39b798a2882b5afbbf79f6d24730b550132a58ac682090cf22"
+      "de": "b9e46aa6a5490f39b798a2882b5afbbf79f6d24730b550132a58ac682090cf22",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -110,13 +176,22 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "Friday",
-      "de": "Friday"
+      "de": "Friday",
+      "hi": "Friday"
     },
     "keys": {
       "ru": "0819ee756503bd04f6ab34d45218f7af162acb92b298bec1c98af4b34ba0b7b4",
-      "de": "4005b054b100428576f1fbedb2e3e484edc4ffc59eb5e256b94ebbd7be7edab3"
+      "de": "4005b054b100428576f1fbedb2e3e484edc4ffc59eb5e256b94ebbd7be7edab3",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -125,13 +200,22 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "Saturday",
-      "de": "Saturday"
+      "de": "Saturday",
+      "hi": "Saturday"
     },
     "keys": {
       "ru": "873205348a1e59d1ac693a50918b02d1165bb1521e4dcb36e2ea138ac988d9a5",
-      "de": "1db81d528e71f91f2413f4c2d5edbbcd518cd87cad6bc7bbb0d6b29c716a4ad1"
+      "de": "1db81d528e71f91f2413f4c2d5edbbcd518cd87cad6bc7bbb0d6b29c716a4ad1",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -140,13 +224,22 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "Sunday",
-      "de": "Sunday"
+      "de": "Sunday",
+      "hi": "Sunday"
     },
     "keys": {
       "ru": "0f8c5febd7e1660dff3222ab0af3f2c64e88538038566fd78d5e2b86a8a60ce3",
-      "de": "84f83af575ded05cf6a3b350b50a5c4268408bd1b8b36da2678292c32dd578da"
+      "de": "84f83af575ded05cf6a3b350b50a5c4268408bd1b8b36da2678292c32dd578da",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -155,13 +248,22 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "Today is Monday",
-      "de": "Today is Monday"
+      "de": "Today is Monday",
+      "hi": "Today is Monday"
     },
     "keys": {
       "ru": "22229e9f235adca699fb050efe914d1f080dad8a28f8beb44a5506c56650699c",
-      "de": "c6eb275eef1ce74ba00aeac54b94a29911fbbe391b8d39fbcef10eb45ea9e324"
+      "de": "c6eb275eef1ce74ba00aeac54b94a29911fbbe391b8d39fbcef10eb45ea9e324",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -170,13 +272,22 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "Tomorrow is Tuesday",
-      "de": "Tomorrow is Tuesday"
+      "de": "Tomorrow is Tuesday",
+      "hi": "Tomorrow is Tuesday"
     },
     "keys": {
       "ru": "c381252a85ae09a2b2f861c6ee691c4b916ecf9e7ba587cabf2b382855261535",
-      "de": "173d8e2880c5b40d03372757f6359a93483ed9006a7ecc3cf26d9ef43181bb3c"
+      "de": "173d8e2880c5b40d03372757f6359a93483ed9006a7ecc3cf26d9ef43181bb3c",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -185,13 +296,22 @@
     "level": "A2",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de"
+    ],
     "text": {
       "ru": "And yesterday was Sunday",
-      "de": "And yesterday was Sunday"
+      "de": "And yesterday was Sunday",
+      "hi": "And yesterday was Sunday"
     },
     "keys": {
       "ru": "f2a80c575b5ae7545a2af42bdaa3162d8c4c11dfdc1fc5d59132036b06c5da67",
-      "de": "95faf1df44c7f79f04bc0b0c07936e3fc088aa389270a31e4301602e4815869b"
+      "de": "95faf1df44c7f79f04bc0b0c07936e3fc088aa389270a31e4301602e4815869b",
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -200,13 +320,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "What day is it today?",
-      "de": "What day is it today?"
+      "de": "What day is it today?",
+      "hi": "What day is it today?"
     },
     "keys": {
       "ru": "878baa75f4c673af033943b485dc82a325e7bd48bd4c337f5c01300dce807062",
-      "de": "bf9e46b3d136b28463c64358f266990e7ceb19b3726d7f8a4d530cc2c5f2d1d5"
+      "de": "bf9e46b3d136b28463c64358f266990e7ceb19b3726d7f8a4d530cc2c5f2d1d5",
+      "hi": "fbf04b0bf2c24729552a4164d9d040999057864b6409cbc3e6a56c4d308782db"
+    },
+    "maleKeys": {
+      "hi": "9048db3ba8fc8201c3a396b7126ca2b9ec455a5d864f4172dfa2689c16f2ef9d"
     }
   },
   {
@@ -215,13 +345,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "What time is it?",
-      "de": "What time is it?"
+      "de": "What time is it?",
+      "hi": "What time is it?"
     },
     "keys": {
       "ru": "6b5ba4a1a35de93d8b0c89c8dac92c88c971a055373cafd90adfd812a8e6bd19",
-      "de": "9bf8d1b4c9441a97c57fb2d362f3709100d1ec634dd2970ea3d85cba0019cc5c"
+      "de": "9bf8d1b4c9441a97c57fb2d362f3709100d1ec634dd2970ea3d85cba0019cc5c",
+      "hi": "4d02a1c4d4e530130b909af94ad97b26ef527dc1d9fc0c82a97299f04d692e2b"
+    },
+    "maleKeys": {
+      "hi": "77dd7dc99cfbe0ec4c224d2b5403f3af2ad7d99c20822cc12ded721c36290203"
     }
   },
   {
@@ -230,13 +370,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "See you tomorrow",
-      "de": "See you tomorrow"
+      "de": "See you tomorrow",
+      "hi": "See you tomorrow"
     },
     "keys": {
       "ru": "282e4c0990c7914351dfddbda71e42ab3ab549632e22bcc4f9fb98773856ec51",
-      "de": "b3fa46f4cdc53756fd1bebfb43a638205eff3a7edfaf8a13958636c3845a337d"
+      "de": "b3fa46f4cdc53756fd1bebfb43a638205eff3a7edfaf8a13958636c3845a337d",
+      "hi": "7ecc5d33fff5a34b899df84594dc4fbadae5e7a4750e78fc15c21c6e88750de5"
+    },
+    "maleKeys": {
+      "hi": "6dbe6e2e25c420b1bb54d673f250e00e8243f2ba4ab6d2f95eb2fe5811273372"
     }
   },
   {
@@ -245,13 +395,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Hi",
-      "de": "Hi"
+      "de": "Hi",
+      "hi": "Hi"
     },
     "keys": {
       "ru": "bc004e0eddec9c3fccbc7f7f2f6c852fa21fbbc8af3d438bfff23b312fde7675",
-      "de": "39ae759952fc1edcc76fce19e9c4a6a91176f80d82e007e985dbf86beee316e3"
+      "de": "39ae759952fc1edcc76fce19e9c4a6a91176f80d82e007e985dbf86beee316e3",
+      "hi": "641e21d32f649aa5dcd04052aa2908b53f195d0fca95a22ab7a72f3d817a5d77"
+    },
+    "maleKeys": {
+      "hi": "2daf025b0d1bf2490d7c9a7ded72b1b51148821a6854b1a5ca8e64ec8758a373"
     }
   },
   {
@@ -260,13 +420,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Hello",
-      "de": "Hello"
+      "de": "Hello",
+      "hi": "Hello"
     },
     "keys": {
       "ru": "85e236abd7d90af0bc2fb25c7b5fc3b498c75d59527e5e5dd624be2dd2fcbdde",
-      "de": "70143d13e59e55df17f150cef91b4a72697c9e9eae8601a5f52f5f39d9aa8520"
+      "de": "70143d13e59e55df17f150cef91b4a72697c9e9eae8601a5f52f5f39d9aa8520",
+      "hi": "e458cfaa299233085b34fa4535a5a912e1549e9dfdc491464acd3b2ef1fb0847"
+    },
+    "maleKeys": {
+      "hi": "288db93bed30ab97aefaafafcb6f762b6a7752d8968b5281c72906c4318a7dcc"
     }
   },
   {
@@ -275,13 +445,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Good morning",
-      "de": "Good morning"
+      "de": "Good morning",
+      "hi": "Good morning"
     },
     "keys": {
       "ru": "e5d7f5d1a9582fed92652167ddd2d67297f922c6a365d28f5799ec79d79ed2a7",
-      "de": "bc7c0d218feefef6003269eca9eae8e92705d61a71270523791bbbd16cb00df3"
+      "de": "bc7c0d218feefef6003269eca9eae8e92705d61a71270523791bbbd16cb00df3",
+      "hi": "25399211ffccba510330ef1c976289c511e769901e325de6cd204d048882e6b9"
+    },
+    "maleKeys": {
+      "hi": "bf77492e1447dd3ce9712e519fd63d6dca5edae638bbde8ed1d7c68de37f2525"
     }
   },
   {
@@ -290,13 +470,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Good afternoon",
-      "de": "Good afternoon"
+      "de": "Good afternoon",
+      "hi": "Good afternoon"
     },
     "keys": {
       "ru": "44bdf14c4b53804b36bd6beb800266f482470e63da0673b6f9372dd109b76415",
-      "de": "c1dbdec645df46d2cd1d2037aa5f8ec929eea196436d71e02f65b3fc88852df5"
+      "de": "c1dbdec645df46d2cd1d2037aa5f8ec929eea196436d71e02f65b3fc88852df5",
+      "hi": "731fc1fa5da194d9200ccb6bb430dfbf4285e46321fbaaab79fb0405ad2dc312"
+    },
+    "maleKeys": {
+      "hi": "f13390de4bac5c582019365fbaece5cf064e2efa08b8ac9cef1918b27a4aad70"
     }
   },
   {
@@ -305,13 +495,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Good evening",
-      "de": "Good evening"
+      "de": "Good evening",
+      "hi": "Good evening"
     },
     "keys": {
       "ru": "fa664414a219ab8655448626cebe78b223b5b6d187d6c96468f89c8b2dbfbbb9",
-      "de": "02d6fefef3d2c9754dec5fc886c9a486bc1c6925ddc039c891a66f366697f473"
+      "de": "02d6fefef3d2c9754dec5fc886c9a486bc1c6925ddc039c891a66f366697f473",
+      "hi": "37744545a0494cba6e8306680ebe7e6c2f2ae64454e3b90625efaccb1534b910"
+    },
+    "maleKeys": {
+      "hi": "4b89275de04a58aa59fcbee5684dbf05cc92a3ecca19a8c6bccd8c2247eba373"
     }
   },
   {
@@ -320,13 +520,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Good night",
-      "de": "Good night"
+      "de": "Good night",
+      "hi": "Good night"
     },
     "keys": {
       "ru": "56e4e92e4b8ed8907dcad2006ddd46b5f898db7d1b3869cd1c23a0f9952e4a7a",
-      "de": "79f7e4ce432b6a30a88bb01c793b2ec9134f0c0aaf029348a2bc2118272202d4"
+      "de": "79f7e4ce432b6a30a88bb01c793b2ec9134f0c0aaf029348a2bc2118272202d4",
+      "hi": "03aa9ab8e313d1db28f574585f1fa633c6fabbc1784dd375475517541200a487"
+    },
+    "maleKeys": {
+      "hi": "fe55b3b35b58892ca470160ecf191d73fd68b80d3cbd0cd2c8998182f56f29ad"
     }
   },
   {
@@ -335,13 +545,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Goodbye",
-      "de": "Goodbye"
+      "de": "Goodbye",
+      "hi": "Goodbye"
     },
     "keys": {
       "ru": "1ff3468ac8acecc560ee433a28086cd45a6e9839d66d0fdabf8c8fcae88312a2",
-      "de": "18a585e957d3b5451cd400f55ae2e38ee87c7655f8f93a7a4ba9469f3d5689c4"
+      "de": "18a585e957d3b5451cd400f55ae2e38ee87c7655f8f93a7a4ba9469f3d5689c4",
+      "hi": "3e6e882e08ac52ff935e57bf77be57ba637c43610263ed0c9bf75229092d00fe"
+    },
+    "maleKeys": {
+      "hi": "c044badb2c0f7d87a809308e94408f99edae412dc4163569badb51b07f3a3418"
     }
   },
   {
@@ -350,13 +570,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "See you later",
-      "de": "See you later"
+      "de": "See you later",
+      "hi": "See you later"
     },
     "keys": {
       "ru": "acd256c5e7f503881b0824f5bbe62bf53db25ad5ddd20a4505a2bc657a5c94b8",
-      "de": "e594e6099f1ad2a74b31c0eaa7015d93ddd2b8e1f2e62fa8fdf34d60a4b696e8"
+      "de": "e594e6099f1ad2a74b31c0eaa7015d93ddd2b8e1f2e62fa8fdf34d60a4b696e8",
+      "hi": "e207194c025878711ab27726289f7f6a46ddda0adbd8fc97f4c8375c9e1a07cb"
+    },
+    "maleKeys": {
+      "hi": "f962472f9448d80f5935edc019d04a9191323ed4f3653f5fcc9666199b0b83d3"
     }
   },
   {
@@ -365,13 +595,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Please",
-      "de": "Please"
+      "de": "Please",
+      "hi": "Please"
     },
     "keys": {
       "ru": "f93554e12603f3c9f65ebb4100cece23514df4b179ad4d2fccf1d3a35a0a1453",
-      "de": "f4ab23558aea3c3b545bd3b26587619a797017de7379e6faebba7c539fee3fe5"
+      "de": "f4ab23558aea3c3b545bd3b26587619a797017de7379e6faebba7c539fee3fe5",
+      "hi": "d0d73eee83bc34f5f86c6dc7f9c6582f84c6322c87a1429ea6f0581404c82dbf"
+    },
+    "maleKeys": {
+      "hi": "8291bb6e3176440036f76eb399d88e72a1c76c7773974463b5f39773a7e1dd94"
     }
   },
   {
@@ -380,13 +620,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Thank you",
-      "de": "Thank you"
+      "de": "Thank you",
+      "hi": "Thank you"
     },
     "keys": {
       "ru": "b8a14abfad3740edc27d2198be98677b8f441dd3b40ef140019726ae30144f1f",
-      "de": "d7d00c6930e861f3b9ea200827468f0d970e91a43db188f2bc17d35771d892e3"
+      "de": "d7d00c6930e861f3b9ea200827468f0d970e91a43db188f2bc17d35771d892e3",
+      "hi": "7d9248d6a544aa38fd0a9927734383dfecf9f302cebcfaed25aa64a4acba2c4a"
+    },
+    "maleKeys": {
+      "hi": "db1dd8d8f8378ce10340bf4b3c2dd04e52dced7a0e037fce6f410c1805f52562"
     }
   },
   {
@@ -395,13 +645,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "You're welcome",
-      "de": "You're welcome"
+      "de": "You're welcome",
+      "hi": "You're welcome"
     },
     "keys": {
       "ru": "64172aeeffa00608a0449d0ee60afb2819089d29cd5c54a646f779e84ca37235",
-      "de": "ce1ed21bfc6139797ce1ddcbc99f5de1041c8b5792d3f907d7131749d77f35b2"
+      "de": "ce1ed21bfc6139797ce1ddcbc99f5de1041c8b5792d3f907d7131749d77f35b2",
+      "hi": "c806240e34e7c7b53f6b13e7580415e7f03a04dd9462032331dc1002712cdaf6"
+    },
+    "maleKeys": {
+      "hi": "00a95602b04ccbcc70d7174ef223beb348995cf73a9fd888daf5afd06dde8ce6"
     }
   },
   {
@@ -410,13 +670,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Excuse me",
-      "de": "Excuse me"
+      "de": "Excuse me",
+      "hi": "Excuse me"
     },
     "keys": {
       "ru": "3d6905620d5051de0e8cbf59280906586fa64c41fadf62586390ff52e28668b8",
-      "de": "d100db45b1408a187ed3946c05639a4e533f7a77d5cfcc86aabf1d4b062efe0a"
+      "de": "d100db45b1408a187ed3946c05639a4e533f7a77d5cfcc86aabf1d4b062efe0a",
+      "hi": "7475d19cf4856aee955040da9a8a54a91f16e2ab5b065481fe29106a168fcde0"
+    },
+    "maleKeys": {
+      "hi": "c90c8ad1f2349e36d1a59a767a64d984a7b2ad8d22f94717870985d3cecdb074"
     }
   },
   {
@@ -425,13 +695,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I'm sorry",
-      "de": "I'm sorry"
+      "de": "I'm sorry",
+      "hi": "I'm sorry"
     },
     "keys": {
       "ru": "092cfda7caa5963f65f23b8e1ad48332693417af23d9c4e8420eb203754dae1c",
-      "de": "c88e61545aaa556de96b5b734ebf1d74c0ce6a6acc8a8251ea29bdc4aac8cb8d"
+      "de": "c88e61545aaa556de96b5b734ebf1d74c0ce6a6acc8a8251ea29bdc4aac8cb8d",
+      "hi": "3110c9bb4eb19c5a48d15898cfe260356ce1b07bb831c1f4d8d77ac4adeedc69"
+    },
+    "maleKeys": {
+      "hi": "7802c104ac6d6b62e91ec20837ce941d85a64fe62dafb93df680daa074ff46ab"
     }
   },
   {
@@ -440,13 +720,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Yes",
-      "de": "Yes"
+      "de": "Yes",
+      "hi": "Yes"
     },
     "keys": {
       "ru": "36979812c6ecbe54d99b458a24a52cfea0057ada891d4745fc5b4c9a4d99093e",
-      "de": "6bec92123005cefd7225975c98f7532b08f29fc2e8089a009c78546e17dc589d"
+      "de": "6bec92123005cefd7225975c98f7532b08f29fc2e8089a009c78546e17dc589d",
+      "hi": "7f7264fb634de3f9132def74a42be35ab7d69bf6b7057b58f3b100970fc4ebba"
+    },
+    "maleKeys": {
+      "hi": "b395756a5434aead6115db2ef5e3bc83f067bcb8f82c088abc779ff1b0163614"
     }
   },
   {
@@ -455,13 +745,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "No",
-      "de": "No"
+      "de": "No",
+      "hi": "No"
     },
     "keys": {
       "ru": "e0d795a6ccd132ba8521e067e311c1c5992a2bbe50f18bf8e7b92d0e50f08b68",
-      "de": "d1133a01e4c76f10308122d5616617bc55318b588ef92bd46a8755350bb69a21"
+      "de": "d1133a01e4c76f10308122d5616617bc55318b588ef92bd46a8755350bb69a21",
+      "hi": "b6b08bb566a311b4ab92060088ca70d15235b4ccae05d2280dec9580dc2e28fb"
+    },
+    "maleKeys": {
+      "hi": "4b5025a067b7905f493e0076ded09ae9668206842a05baddb9fad582ac361d42"
     }
   },
   {
@@ -470,13 +770,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "How are you?",
-      "de": "How are you?"
+      "de": "How are you?",
+      "hi": "How are you?"
     },
     "keys": {
       "ru": "5e44e9b8942a242fc74f9702b8c97b6d3a5323e568800ec5c42a85a5256dee8b",
-      "de": "8bd667a2213793d6a4f3c745dcffd9801f490bdd0ac4289cdc5821e72049d984"
+      "de": "8bd667a2213793d6a4f3c745dcffd9801f490bdd0ac4289cdc5821e72049d984",
+      "hi": "59eb4c6f423efe23505ab05af8d84080f2427761c3ddb58b4da37ff6634e1abb"
+    },
+    "maleKeys": {
+      "hi": "7da1e40fba307dc72eb30c851c2c23659b3f30c1ec5ce06801ff7ab9576cd44b"
     }
   },
   {
@@ -485,13 +795,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I'm fine thanks",
-      "de": "I'm fine thanks"
+      "de": "I'm fine thanks",
+      "hi": "I'm fine thanks"
     },
     "keys": {
       "ru": "929b87c42959415bd957364e1933a40a9917218dacb1d26c55450630c7a4932e",
-      "de": "c4d26eb1f3cfdbd380b820b04896c922f1d45a31ce5b0985ed5509021ecf6ed7"
+      "de": "c4d26eb1f3cfdbd380b820b04896c922f1d45a31ce5b0985ed5509021ecf6ed7",
+      "hi": "cc574eca4a490e970c61db2fc55cb2e12ddd621997fa2872209057e658330cfc"
+    },
+    "maleKeys": {
+      "hi": "286242627cad63049992964bf92671a31e0ce5c9fa714de1c37958c84d561e9a"
     }
   },
   {
@@ -500,13 +820,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "And you?",
-      "de": "And you?"
+      "de": "And you?",
+      "hi": "And you?"
     },
     "keys": {
       "ru": "6610faacac43b27e8ac7ea23e007dd99aff97e69129b42cea841cb320c73d57e",
-      "de": "de37090bcff7e1cfe283e0910c02beaf9d6fa85b352cb1a3efb81638feb2b257"
+      "de": "de37090bcff7e1cfe283e0910c02beaf9d6fa85b352cb1a3efb81638feb2b257",
+      "hi": "0130d7d414788a03edcf643c0665c8b232aec052b7238b6f09b4a02cce833a57"
+    },
+    "maleKeys": {
+      "hi": "5907983ea7954807a57b28cdf8d5f0550d6f777b853762934a7f161e52d9aeb7"
     }
   },
   {
@@ -515,13 +845,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Nice to meet you",
-      "de": "Nice to meet you"
+      "de": "Nice to meet you",
+      "hi": "Nice to meet you"
     },
     "keys": {
       "ru": "85a44237bc0d1ceb5d4f8dc71361395ae26fbc22d796db8f271009c5eb6596e2",
-      "de": "015a7ee65e47f7e39f3c2d2b3e662cf60c5e9a4d53c5920079b017b28f8bf755"
+      "de": "015a7ee65e47f7e39f3c2d2b3e662cf60c5e9a4d53c5920079b017b28f8bf755",
+      "hi": "c55016f4973f58dd5bad4a30ec69a0b79082eb1613d2b92435b4a9519b0319ef"
+    },
+    "maleKeys": {
+      "hi": "975e58a358e146cf11477096d5691f4c31276bd71e69b91c0e1ef2b0c4cc0654"
     }
   },
   {
@@ -530,13 +870,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "What is your name?",
-      "de": "What is your name?"
+      "de": "What is your name?",
+      "hi": "What is your name?"
     },
     "keys": {
       "ru": "f9d4c7e7a1109fd013d17dee15ff3351cc5cdd3114db23a9dced9c1b6bd10838",
-      "de": "549b610f6f1c2dfe7b9efac82f40bfb8e36ef4f5aebb413d97991c660c9e5429"
+      "de": "549b610f6f1c2dfe7b9efac82f40bfb8e36ef4f5aebb413d97991c660c9e5429",
+      "hi": "7254f9cfd75627020edb4b3b7f30fcc0db3d096e3e4829c29a2a870239815544"
+    },
+    "maleKeys": {
+      "hi": "32585436be1cbf0588ff70d14d6fc73795cf0521988ac10a57432accae7c5715"
     }
   },
   {
@@ -545,13 +895,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": true,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "My name is {name}",
-      "de": "My name is {name}"
+      "de": "My name is {name}",
+      "hi": "My name is {name}"
     },
     "keys": {
       "ru": null,
-      "de": null
+      "de": null,
+      "hi": null
+    },
+    "maleKeys": {
+      "hi": null
     }
   },
   {
@@ -560,13 +920,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Where are you from?",
-      "de": "Where are you from?"
+      "de": "Where are you from?",
+      "hi": "Where are you from?"
     },
     "keys": {
       "ru": "86410bd8df2ef25ad1e802738b5b84fc3bdf365beb08d34c7140fb00aae4c3a7",
-      "de": "cc0db5bb87e94fb918ec3dba86257c45ae2eda9b3b4dfe19a2d7f6fc6d60d285"
+      "de": "cc0db5bb87e94fb918ec3dba86257c45ae2eda9b3b4dfe19a2d7f6fc6d60d285",
+      "hi": "6c8ec72e44a90db9fbdd74bdcfe0e738da059f045c8ab47a58fc87562291fc7c"
+    },
+    "maleKeys": {
+      "hi": "05eabd21a9f68a45b82fad811ea8e2bed8bc9bca1a49808136f286a1f583470a"
     }
   },
   {
@@ -575,13 +945,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I am from New Zealand",
-      "de": "I am from New Zealand"
+      "de": "I am from New Zealand",
+      "hi": "I am from New Zealand"
     },
     "keys": {
       "ru": "a4206ea57811c6b153e9328d1198ee693d4b2d6befeb14f0e9fe82640183ab40",
-      "de": "50a554fabcecd6ab9e9d28c907323ab5deb1b1067352b804556c68121ab959ff"
+      "de": "50a554fabcecd6ab9e9d28c907323ab5deb1b1067352b804556c68121ab959ff",
+      "hi": "ba0d1512e20f2b615bf904532d18587694cdd1cab7adc99dc1c095ab419915b1"
+    },
+    "maleKeys": {
+      "hi": "7417011d983c66ecbe6e75ae0c1ece1e079dbca4d8651d5da2eaf1a0da9d2428"
     }
   },
   {
@@ -590,13 +970,23 @@
     "level": "A2",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "How are things there in New Zealand?",
-      "de": "How are things there in New Zealand?"
+      "de": "How are things there in New Zealand?",
+      "hi": "How are things there in New Zealand?"
     },
     "keys": {
       "ru": "3508f8cfc1ad89e722233a0dc8fd05d474c3bc9cf0fe39179740ee1ff581a37b",
-      "de": "3a041dce8f97ab94bdf5e39fea2326d615ba8e23975bd922fc5167a5ec88a112"
+      "de": "3a041dce8f97ab94bdf5e39fea2326d615ba8e23975bd922fc5167a5ec88a112",
+      "hi": "936a3271292d34ec334bf905bddbc3143be363222fc37b3fc75e714c11519a15"
+    },
+    "maleKeys": {
+      "hi": "b4a7f5737c768fa20102f15c911d3789e8cf1ef217c5ba0faa11631fd5190a08"
     }
   },
   {
@@ -605,13 +995,23 @@
     "level": "A2",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Good, but expensive",
-      "de": "Good, but expensive"
+      "de": "Good, but expensive",
+      "hi": "Good, but expensive"
     },
     "keys": {
       "ru": "c6e745a06cd3ae9ef40c081f74b5ce3dffb729d01cb5fe4a85372a5cbd68217c",
-      "de": "e8568ef3e2ff27785d59421adefd348944c612f3a235b84f206aa6fb0a57690a"
+      "de": "e8568ef3e2ff27785d59421adefd348944c612f3a235b84f206aa6fb0a57690a",
+      "hi": "92376e69c66c14ec51829b6acd0441c39a31b20821eabeeaa8a664b0d2062e05"
+    },
+    "maleKeys": {
+      "hi": "af2ce9874e85974253ca1afc2a63afce0ede7a6fd7cab94151cde0edfaa99b37"
     }
   },
   {
@@ -620,13 +1020,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Do you speak English?",
-      "de": "Do you speak English?"
+      "de": "Do you speak English?",
+      "hi": "Do you speak English?"
     },
     "keys": {
       "ru": "e384abf00d673b0693f622876716d0f9cd0ab7f8bbaea2d44e04652b64f9f27b",
-      "de": "f43761bf244c39b5c9e22929db3cafeeff8c19a698652d7f0f03a9506cabdd7d"
+      "de": "f43761bf244c39b5c9e22929db3cafeeff8c19a698652d7f0f03a9506cabdd7d",
+      "hi": "46d496fee7dc7b42a77fe4e66577192064953c1868b1381c37f05817d1844607"
+    },
+    "maleKeys": {
+      "hi": "ee07be601e3fea1996c720300a8ee5036b5c5373484156bd94c56655b2e2cc7e"
     }
   },
   {
@@ -635,13 +1045,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Do you speak Russian?",
-      "de": "Do you speak German?"
+      "de": "Do you speak German?",
+      "hi": "Do you speak Hindi?"
     },
     "keys": {
       "ru": "2478dbacfd07f8e2db3faabfb2f03f45c6664b95e479f557c9e5013bb9e9482b",
-      "de": "b7a6319d1e4c2d8aad19dca4b9bc90a12555dedd811a9c42d9b3778cee83fd14"
+      "de": "b7a6319d1e4c2d8aad19dca4b9bc90a12555dedd811a9c42d9b3778cee83fd14",
+      "hi": "807fcc814ab04ee11552530dda9a76a749d3f77e95e22ea99a948f491074c1f7"
+    },
+    "maleKeys": {
+      "hi": "91efb67621e6ae2f2565b91b241a7e6ae3c7e1adbf017890815e4cb5c5c350a6"
     }
   },
   {
@@ -650,13 +1070,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I don't speak Russian",
-      "de": "I don't speak German"
+      "de": "I don't speak German",
+      "hi": "I don't speak Hindi"
     },
     "keys": {
       "ru": "b01b06022322f04eda82eae59f91508cdda1267893d6e1bf485172a588e3b20f",
-      "de": "57ff639f5e6855c417c671d84df58b4c1b20ecd6de0b9353d5dc540201026537"
+      "de": "57ff639f5e6855c417c671d84df58b4c1b20ecd6de0b9353d5dc540201026537",
+      "hi": "cc397312390a86e1eb276f969131ae69b6ba084d2584eccecd5689dd9e42b19f"
+    },
+    "maleKeys": {
+      "hi": "db48eec07265656bb26e1637ca9d731dbab397e5733d0293289fdfc8fd43babc"
     }
   },
   {
@@ -665,13 +1095,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I am still learning",
-      "de": "I am still learning"
+      "de": "I am still learning",
+      "hi": "I am still learning"
     },
     "keys": {
       "ru": "9d442226f6cd9b7affc3a5cf2ef9212ad7aa0f2bd250c5e2dd950da6ed54bb64",
-      "de": "8c687ae5058ac8de1a545df7826b76f2c950b53086a25bdbfcdd35902172560f"
+      "de": "8c687ae5058ac8de1a545df7826b76f2c950b53086a25bdbfcdd35902172560f",
+      "hi": "81d50e304a4fb557c9aa8d7df0a4c771782547218296f4619be3be20dc4d15b1"
+    },
+    "maleKeys": {
+      "hi": "82ae9bcc653eafb52f76c469007a3affa0f85f52439740da38783bfe740c9fc3"
     }
   },
   {
@@ -680,13 +1120,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "How do I say this in Russian?",
-      "de": "How do I say this in German?"
+      "de": "How do I say this in German?",
+      "hi": "How do I say this in Hindi?"
     },
     "keys": {
       "ru": "3591d6b3ef894fa0e7c879dd8df1f9845b5741196aa1a477f21da98900420a6b",
-      "de": "63fe451089b178a816d0e6f384bc48773eeefb63cd89bda554070e9e511a2095"
+      "de": "63fe451089b178a816d0e6f384bc48773eeefb63cd89bda554070e9e511a2095",
+      "hi": "8b70b8fa665a16e49789c2baa83c0fe7267f7da374b496201a1af9531ee6dc96"
+    },
+    "maleKeys": {
+      "hi": "763247ac76e75f5a2654b51aee1d5932abad3fc4f98264d47f69e7a496316228"
     }
   },
   {
@@ -695,13 +1145,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I don't understand",
-      "de": "I don't understand"
+      "de": "I don't understand",
+      "hi": "I don't understand"
     },
     "keys": {
       "ru": "872dd5bb94a316646b0494248ac0e12426e07e55229cab7909d563b4e28fb1e6",
-      "de": "c40eca85414bab956f365faf3eed29fa066c7276688eaa85070dcc910c238cff"
+      "de": "c40eca85414bab956f365faf3eed29fa066c7276688eaa85070dcc910c238cff",
+      "hi": "061f3ac24e98be93515b33bfd3c08a86b15aefcdca3f000792f71c514174faa5"
+    },
+    "maleKeys": {
+      "hi": "d2d86546834765d425c7cded42a3e84640192a86ff8769fa1dfedb8cd2f790b2"
     }
   },
   {
@@ -710,13 +1170,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Please speak slowly",
-      "de": "Please speak slowly"
+      "de": "Please speak slowly",
+      "hi": "Please speak slowly"
     },
     "keys": {
       "ru": "a5081a0ccdac3a8391f252a9a8b96f2dca066070cf8931311a876a9959ff8145",
-      "de": "15095281ca4995e552f40eeaa2461aeb8fa8ce8653426aa3bc30cbcc7bd4b246"
+      "de": "15095281ca4995e552f40eeaa2461aeb8fa8ce8653426aa3bc30cbcc7bd4b246",
+      "hi": "4ba4f196b5974c1f2755d34f263817944c600e23eecee83f72e87fbc3ca1ba29"
+    },
+    "maleKeys": {
+      "hi": "db7d49219a753f7dcc7c76719cf282e5de3e32d32cb6c1800e1247a9bc7c6260"
     }
   },
   {
@@ -725,13 +1195,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Please say that again",
-      "de": "Please say that again"
+      "de": "Please say that again",
+      "hi": "Please say that again"
     },
     "keys": {
       "ru": "ee1c36d946264bcc9872aed11ef09c5629834af0373bee74cea277315656ad32",
-      "de": "1908cc0876b3e6812a06ce54be0d21525e56ba0bb6c7414df7cef2cb344df5e5"
+      "de": "1908cc0876b3e6812a06ce54be0d21525e56ba0bb6c7414df7cef2cb344df5e5",
+      "hi": "e6d04128a6b44801ec3dc7ac4215214f753e6b01cc4ee4762b14d1ca8675e33d"
+    },
+    "maleKeys": {
+      "hi": "7f9309149edebcbe83bd18cfd3c80ac3034ccf9a03fed836479bc17d07823e06"
     }
   },
   {
@@ -740,13 +1220,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "What does this mean?",
-      "de": "What does this mean?"
+      "de": "What does this mean?",
+      "hi": "What does this mean?"
     },
     "keys": {
       "ru": "1011ebff74bccdd087d8ab7eb450cfe7d49f74664dbd0a08b91f2a47df578427",
-      "de": "25f7066db118ec09aa32c23f1f4c03f53df2f64f40c6c03cee9cd7cc5fd214f3"
+      "de": "25f7066db118ec09aa32c23f1f4c03f53df2f64f40c6c03cee9cd7cc5fd214f3",
+      "hi": "123bbe335aa14b53f997ffd2446992beb703824294d9310060442e38b2989b7a"
+    },
+    "maleKeys": {
+      "hi": "5f76ccd0727632026a90e803895c7bf2fe740817398332cdfd4c7b371d7862ad"
     }
   },
   {
@@ -755,13 +1245,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I am going to the shop",
-      "de": "I am going to the shop"
+      "de": "I am going to the shop",
+      "hi": "I am going to the shop"
     },
     "keys": {
       "ru": "3a6d7804cd801395f2ba8e1346fd1575842873867b95264e4c65fc15cca54689",
-      "de": "201548909cc820f6638056cfc4ae62aaf70e67867a58bcd1f87501be7a84eccb"
+      "de": "201548909cc820f6638056cfc4ae62aaf70e67867a58bcd1f87501be7a84eccb",
+      "hi": "39dbab71959f1513d2674766b098679d709910b06f1da04988fab2bd415a7b58"
+    },
+    "maleKeys": {
+      "hi": "9f442959fced24dacef260b3153690650756a303171542b0ab2b5e6a0ae8b4de"
     }
   },
   {
@@ -770,13 +1270,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I am going to work",
-      "de": "I am going to work"
+      "de": "I am going to work",
+      "hi": "I am going to work"
     },
     "keys": {
       "ru": "cde470f81d0b9cd8264991e7ca353225cc424a560bc727ef1e88a079a4f0cad6",
-      "de": "2a3142e221b053c40bb3291c34ace92c69153229bc7945369043498814272006"
+      "de": "2a3142e221b053c40bb3291c34ace92c69153229bc7945369043498814272006",
+      "hi": "698af428197eee80bc144a252af9b1dc1b5cb3f2c9bd5052abaf8201bb130b4d"
+    },
+    "maleKeys": {
+      "hi": "38370260a8ff3972342194e63682a89b960b4a3a9c39532adc74427c5e7d8b2e"
     }
   },
   {
@@ -785,13 +1295,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I am going home",
-      "de": "I am going home"
+      "de": "I am going home",
+      "hi": "I am going home"
     },
     "keys": {
       "ru": "9d999dd0afb38fa68add1489060d58974503440c417825ea6e4d877f3be99934",
-      "de": "7fedbb3e1c1aed8ac7cb626c327440290d55dcc07299c32fef95655100976a14"
+      "de": "7fedbb3e1c1aed8ac7cb626c327440290d55dcc07299c32fef95655100976a14",
+      "hi": "709a92ae44b805671aeff768f2a957450e587470d582a023f46172ce9f847a16"
+    },
+    "maleKeys": {
+      "hi": "9619d008eb703624aa121458a2266d81cd793629da3e3a092c6768e4c8fa26f6"
     }
   },
   {
@@ -800,13 +1320,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I am at home",
-      "de": "I am at home"
+      "de": "I am at home",
+      "hi": "I am at home"
     },
     "keys": {
       "ru": "c1baca67dd9be4dd0cb4073234674505085912ada7fafdb8ce5ecc2d7b043918",
-      "de": "82a4ae2c5a3737a696cdbddbf2313a0f1b883be2e5db73253cb7cf0492c0fa2e"
+      "de": "82a4ae2c5a3737a696cdbddbf2313a0f1b883be2e5db73253cb7cf0492c0fa2e",
+      "hi": "5f392a87797a438066fa2729c4faa6ec26b2081536e135ef7664f15aa06ddbb6"
+    },
+    "maleKeys": {
+      "hi": "d6d835728d042d5657d437ce76bcfaa664588f001de58f2ed4c94ac43a6ba655"
     }
   },
   {
@@ -815,13 +1345,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I am hungry",
-      "de": "I am hungry"
+      "de": "I am hungry",
+      "hi": "I am hungry"
     },
     "keys": {
       "ru": "54e1d7b5c2d8bcf77045ab661b2524a1428906aea4e8f30ac404303de74d1d17",
-      "de": "422d773af3602b7727e66580e1c7566cf5fcf726991c2e1bb472cbc94f8ab7ab"
+      "de": "422d773af3602b7727e66580e1c7566cf5fcf726991c2e1bb472cbc94f8ab7ab",
+      "hi": "993277bba88810696b6c54e2a11877418014aca9d428ec465793889b4fe369d1"
+    },
+    "maleKeys": {
+      "hi": "f1a220bb5d7c636c07480f3a942de0fe332b3ee0f3fe8a1cdf665c89dab1b9ad"
     }
   },
   {
@@ -830,13 +1370,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I am tired",
-      "de": "I am tired"
+      "de": "I am tired",
+      "hi": "I am tired"
     },
     "keys": {
       "ru": "bd5e819e56ccf5ac776fbf5d6709a0004c7874ab2bf7d19f93f64616c6ad106b",
-      "de": "6feb6a73f4b83ffd828f58bcad72cf61f4ebd7d4685c2304752c2ae0ba1f74b1"
+      "de": "6feb6a73f4b83ffd828f58bcad72cf61f4ebd7d4685c2304752c2ae0ba1f74b1",
+      "hi": "811d7cbc56866d53bcb3df54e755e4efd0158966eeaf9135264bb43e5e70b9fd"
+    },
+    "maleKeys": {
+      "hi": "b55893f04d19f8a8141007fde6a5344304988969e2e5d0d2f60f62986a7f4692"
     }
   },
   {
@@ -845,13 +1395,23 @@
     "level": "A2",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I am late",
-      "de": "I am late"
+      "de": "I am late",
+      "hi": "I am late"
     },
     "keys": {
       "ru": "34bf7460ea138087a74d98a9e0760e8e47493f2342ecde04368d25a5a0fa94a9",
-      "de": "7bcf8a9ddf4fa186496ebe970375a86c9163a09a6cac775cfc145627f7a350ae"
+      "de": "7bcf8a9ddf4fa186496ebe970375a86c9163a09a6cac775cfc145627f7a350ae",
+      "hi": "79508eb5bb667735627cd96c282d5d7dda3d84e30138c12563d1ef2b9b63869a"
+    },
+    "maleKeys": {
+      "hi": "833ec3a881363003ae07dc62c7d703018deee7e3aa8ceca1b8b9363504554ba5"
     }
   },
   {
@@ -860,13 +1420,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Wait a moment",
-      "de": "Wait a moment"
+      "de": "Wait a moment",
+      "hi": "Wait a moment"
     },
     "keys": {
       "ru": "1ddbec67714bf41c1133e545af7b5849b1cd2aeba55d9b3ca8b4194f5e586dd1",
-      "de": "68d9bd427e4fc9a7168ab4d75cc1da0782d78f12fac1dccce75446210e115217"
+      "de": "68d9bd427e4fc9a7168ab4d75cc1da0782d78f12fac1dccce75446210e115217",
+      "hi": "7d63e804eea677966ce272468950ef1774641817c0d86878675b491e029f06df"
+    },
+    "maleKeys": {
+      "hi": "57f9de4aa1e842328dc1288bb21bd4c0ef0aee3650463e48e22a0e6215e3b734"
     }
   },
   {
@@ -875,13 +1445,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Let's go",
-      "de": "Let's go"
+      "de": "Let's go",
+      "hi": "Let's go"
     },
     "keys": {
       "ru": "7cc7f13fb6469194dff85e1d5437b90c8d99389eed5a7e5068cc4802621d3a48",
-      "de": "df3249b2d28a0c529ac911a74352e5280e3fcc1555bcde0e589e6c43dea9a4e2"
+      "de": "df3249b2d28a0c529ac911a74352e5280e3fcc1555bcde0e589e6c43dea9a4e2",
+      "hi": "a8450de0b6018aa19d32f0fcb618e5098821112f8650306b853f180640b395c8"
+    },
+    "maleKeys": {
+      "hi": "95cec94cc3fd7f2bd9ea573aca58eba86fa5883e5e83312f97d7e8374e1be737"
     }
   },
   {
@@ -890,13 +1470,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Water please",
-      "de": "Water please"
+      "de": "Water please",
+      "hi": "Water please"
     },
     "keys": {
       "ru": "365f2875b19eb31fe1bf5698bfa7e315adf761c83461b74a153235010e8aa0fb",
-      "de": "89d4c6c885bb928cb1c8f108cbe0bcc12d32d622f5e8ac07ed033a82aad7cbd4"
+      "de": "89d4c6c885bb928cb1c8f108cbe0bcc12d32d622f5e8ac07ed033a82aad7cbd4",
+      "hi": "8817b2fed14aa277059a93cdce2cacea3bae75f010fe18469947fcf4d9fa772f"
+    },
+    "maleKeys": {
+      "hi": "1f4e1b71cb362a270d77e8e1ef27df266bb7ec75fc457a1fc15e9cfff09a81bd"
     }
   },
   {
@@ -905,13 +1495,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Coffee please",
-      "de": "Coffee please"
+      "de": "Coffee please",
+      "hi": "Coffee please"
     },
     "keys": {
       "ru": "afa3db6c6b880ac4a0cecd4fe6e01c36f770ffdf26cadeba9281b4af5dfbdd02",
-      "de": "67e1ca7e0ea30ceb86dd7a8fc0d6a2ced947e376e28deb1015bbb8c618618b46"
+      "de": "67e1ca7e0ea30ceb86dd7a8fc0d6a2ced947e376e28deb1015bbb8c618618b46",
+      "hi": "39424b0ba607a7f0d76c9e34cc9c6d425f623355d6825fcdda8ecbdfae4f12d8"
+    },
+    "maleKeys": {
+      "hi": "4da45f6947c257f82ed54d6521d93429cb313736a1db6fd4650027b02bcf3545"
     }
   },
   {
@@ -920,13 +1520,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Tea with milk please",
-      "de": "Tea with milk please"
+      "de": "Tea with milk please",
+      "hi": "Tea with milk please"
     },
     "keys": {
       "ru": "85969aa210456b149a1475b261c70a1154da088edb9513f5d2ab57c7292be7d7",
-      "de": "57401dea22ee50de8cfdff75e7828095cfcbda24e178e10df59c4d1aa077dad0"
+      "de": "57401dea22ee50de8cfdff75e7828095cfcbda24e178e10df59c4d1aa077dad0",
+      "hi": "c9af5b3dec5ffcf973671b65d02537efdad22b1b6c3f3a6c7ffb0c20c967a928"
+    },
+    "maleKeys": {
+      "hi": "c2c8bd745f23ba74f7fc16f70b9fa0c91fd22278246531715dd10d1913fd1256"
     }
   },
   {
@@ -935,13 +1545,23 @@
     "level": "A2",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Can I see the menu?",
-      "de": "Can I see the menu?"
+      "de": "Can I see the menu?",
+      "hi": "Can I see the menu?"
     },
     "keys": {
       "ru": "83ca45cca92e8aefd3d7f5adf7b024dcc8c36e30344ead4dc662595757fbb023",
-      "de": "a48cc1e35dbdcc1ee732714e850a99090c5d2d66d2caa0539389175c18ac6c6b"
+      "de": "a48cc1e35dbdcc1ee732714e850a99090c5d2d66d2caa0539389175c18ac6c6b",
+      "hi": "5f8951a6d70ab2bc73377a0e6cdc5286d590b225ee74c77f945f9b7130de1529"
+    },
+    "maleKeys": {
+      "hi": "c6a7c6aaee432582bde5936f14de5ba6c5650b1ac4c07aeb1d30daa60352d819"
     }
   },
   {
@@ -950,13 +1570,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I would like this",
-      "de": "I would like this"
+      "de": "I would like this",
+      "hi": "I would like this"
     },
     "keys": {
       "ru": "fc822c378e40a087f87a991166753d095ffe7b0f7c6152e15ccfc97f0b5ec702",
-      "de": "0d5bc68eb327b49beda4b76b4f23b522c34b708a272830979db550f0337f4c87"
+      "de": "0d5bc68eb327b49beda4b76b4f23b522c34b708a272830979db550f0337f4c87",
+      "hi": "556e85af7d95c9f8e685a656d5f239eb6b32885ec342d757b9ab862001737e32"
+    },
+    "maleKeys": {
+      "hi": "32112eea3139f1e36fd439252d056f95884395d18817d5c9f803538db6f4c8e0"
     }
   },
   {
@@ -965,13 +1595,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "It's delicious",
-      "de": "It's delicious"
+      "de": "It's delicious",
+      "hi": "It's delicious"
     },
     "keys": {
       "ru": "67d8639f04f43050c0bc46387be96d1dc3eecfebd38d367fc1730088912e100e",
-      "de": "c06460f303c2a6a99d27adb1243f34b66b4310e13c2dd8f16d2136c10e61fb8e"
+      "de": "c06460f303c2a6a99d27adb1243f34b66b4310e13c2dd8f16d2136c10e61fb8e",
+      "hi": "a7857fc8a39e8f70604fb53c1ce164b65a660663195db4f2d865b1969c6ee393"
+    },
+    "maleKeys": {
+      "hi": "947f175b74f53c16bdf71dcd26b31dd8be53b18a269a3c06bdc92d5f1d6ef911"
     }
   },
   {
@@ -980,13 +1620,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "The bill please",
-      "de": "The bill please"
+      "de": "The bill please",
+      "hi": "The bill please"
     },
     "keys": {
       "ru": "2e866eaae8a6a88da3791ad746854d499f55db547f46f73c69355156c85ae1fb",
-      "de": "f0ecc24968814578d3139f79c378a97831f4e447c327a78965d106de64c8ca5c"
+      "de": "f0ecc24968814578d3139f79c378a97831f4e447c327a78965d106de64c8ca5c",
+      "hi": "0d0e62a7e361a1679cac9f7a9a385486650f0dd5410e234f39aaaa4eff0312cb"
+    },
+    "maleKeys": {
+      "hi": "93622da26efec2b44b5d82bc7eae12ab7fc95fb355689a51ca1b610d3f2b5a02"
     }
   },
   {
@@ -995,13 +1645,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "How much is this?",
-      "de": "How much is this?"
+      "de": "How much is this?",
+      "hi": "How much is this?"
     },
     "keys": {
       "ru": "e7f4f88363d53497111456085a3d3e8e5323f8a985ff66c420600fda5e4a6786",
-      "de": "36c5ead30e535eb87de1dff428078a7754e70cf905ff5393d2fe7cc9a2fde897"
+      "de": "36c5ead30e535eb87de1dff428078a7754e70cf905ff5393d2fe7cc9a2fde897",
+      "hi": "bdde53cba4a32d598c98999e9d6a996ec28a32c36f94d796a0118ec5963d4460"
+    },
+    "maleKeys": {
+      "hi": "2bd1a668a19f63a5d7d5c539417279629492a7be59cab00aa51f3c52e7a4076a"
     }
   },
   {
@@ -1010,13 +1670,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "It's too expensive",
-      "de": "It's too expensive"
+      "de": "It's too expensive",
+      "hi": "It's too expensive"
     },
     "keys": {
       "ru": "96a086671f49d5e52bc377e9be79b786dd5ec86355715fa7aef2a631a487fb7d",
-      "de": "17b7580ee7c01aa20107a8a8ac9583c331103da1b649c0f37c319a1dab35596c"
+      "de": "17b7580ee7c01aa20107a8a8ac9583c331103da1b649c0f37c319a1dab35596c",
+      "hi": "017de6bc385acc206e8a0584c340741f7e7232142742f28ddd4663143e9b4f58"
+    },
+    "maleKeys": {
+      "hi": "a83b4ab674bc1bbf7b9b6e1ed3dc91b22f469c596cae50f61160d4ecf61ea4d5"
     }
   },
   {
@@ -1025,13 +1695,23 @@
     "level": "A2",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Do you take cards?",
-      "de": "Do you take cards?"
+      "de": "Do you take cards?",
+      "hi": "Do you take cards?"
     },
     "keys": {
       "ru": "50ec0296a5c615018a505350fce79cb783ccb915c32d82e8da085deaad9003f7",
-      "de": "da0d8eb8623071097743365444a30f325bc948c9dac093c2ec2eaaebdd22b215"
+      "de": "da0d8eb8623071097743365444a30f325bc948c9dac093c2ec2eaaebdd22b215",
+      "hi": "5e218b2672f8379c8587dbe9d2b74f617ee655d3c27653e6ab5c5cddf685d094"
+    },
+    "maleKeys": {
+      "hi": "5a5a203001364a64423482b52ab381ec9ffddcab05c736104f5152306748fb82"
     }
   },
   {
@@ -1040,13 +1720,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I'll take it",
-      "de": "I'll take it"
+      "de": "I'll take it",
+      "hi": "I'll take it"
     },
     "keys": {
       "ru": "9f62d73a486f128235550f6165328a5102b766287426c9050fd25abbbbf51c07",
-      "de": "9b353428bffa7d1c6275c34b97d4b92b7bda56fc11b60e0050fadfaa700961a1"
+      "de": "9b353428bffa7d1c6275c34b97d4b92b7bda56fc11b60e0050fadfaa700961a1",
+      "hi": "b2d2176eebeff21a12e43ef2a8fa15718f7825ea7a7aafc985a208aa6cde73aa"
+    },
+    "maleKeys": {
+      "hi": "e8707a901d9427e7efecaaaa025ec8b8024634529676d920b3afc86f165853cd"
     }
   },
   {
@@ -1055,13 +1745,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Where is the toilet?",
-      "de": "Where is the toilet?"
+      "de": "Where is the toilet?",
+      "hi": "Where is the toilet?"
     },
     "keys": {
       "ru": "5164913671c4398cb067f2dde4b95860dc4447201dc34ac5231d2f7ba4ebba2d",
-      "de": "aa8debc9f5f73750386fd7bd29633a51aac244ba476d3749a58fb5851d0ca88e"
+      "de": "aa8debc9f5f73750386fd7bd29633a51aac244ba476d3749a58fb5851d0ca88e",
+      "hi": "98d38422dace2351307f5540f0fd2e0fc042fd13a0d91492829aeddf5cce0164"
+    },
+    "maleKeys": {
+      "hi": "e0161c7e498a7a027556530e374957def812e6b768ebfac9d6fca5dca5706c2e"
     }
   },
   {
@@ -1070,13 +1770,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Where is the station?",
-      "de": "Where is the station?"
+      "de": "Where is the station?",
+      "hi": "Where is the station?"
     },
     "keys": {
       "ru": "20b78c202ba60dd7eaef34b531ff2c0dff564c8ac061a60537fa6f83ee6a6b48",
-      "de": "2a3ac6f10216df025cfcf189d7dc5ccfbe4004471e1589102af12a78d2f84576"
+      "de": "2a3ac6f10216df025cfcf189d7dc5ccfbe4004471e1589102af12a78d2f84576",
+      "hi": "617b7888460ee493197685181bf26afc923d4c7a6585eef5a438e0cca3eb58fd"
+    },
+    "maleKeys": {
+      "hi": "76e176539d20f1385620f5e7ad0815837237b1b81a265887e90222de25a2fd0d"
     }
   },
   {
@@ -1085,13 +1795,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Is it far?",
-      "de": "Is it far?"
+      "de": "Is it far?",
+      "hi": "Is it far?"
     },
     "keys": {
       "ru": "992f5559ed666e0b1a0191e48b816ef8e9e3aeb82098ccf2ad78044fea623098",
-      "de": "467d23a8cb5ea9729d59bb5ab4a79fb79ea88c48ff4ebf6717389131e1573da0"
+      "de": "467d23a8cb5ea9729d59bb5ab4a79fb79ea88c48ff4ebf6717389131e1573da0",
+      "hi": "344424b7d8815f191a7749eae9023cbb8693b2b7a82020418191143dec9ea531"
+    },
+    "maleKeys": {
+      "hi": "e9258188bcbd0ff8427a54798da5bb1f187c64043606e9407d8665796c154be4"
     }
   },
   {
@@ -1100,13 +1820,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Turn left",
-      "de": "Turn left"
+      "de": "Turn left",
+      "hi": "Turn left"
     },
     "keys": {
       "ru": "55dd158152c1a1dc71d9a2a6adec181530dcd7c572bcca0e062a40b24fbcc6ef",
-      "de": "28cc5abed24eecae86aaa4fbab74434449556fa03dc3944712da44707d37e00c"
+      "de": "28cc5abed24eecae86aaa4fbab74434449556fa03dc3944712da44707d37e00c",
+      "hi": "c3e11980f69b2692ef27ab1bcdaf4cd081d200fa3c8fd0bad055714b7959efe3"
+    },
+    "maleKeys": {
+      "hi": "be9b4ab05cdb058303cb10e255f647da094f618cbc902ee9ecbc35eea8e3bbc1"
     }
   },
   {
@@ -1115,13 +1845,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Turn right",
-      "de": "Turn right"
+      "de": "Turn right",
+      "hi": "Turn right"
     },
     "keys": {
       "ru": "4b4b19fda20e303b18cc53b10e152302c363ca520f4285b2c55ed9666d1b85e1",
-      "de": "79783a76c3ad646f163aa57ebc0590dffa1831362d2dbe186574f4aea5f9a9d9"
+      "de": "79783a76c3ad646f163aa57ebc0590dffa1831362d2dbe186574f4aea5f9a9d9",
+      "hi": "8923a161ed00768b2817048a88a04fbe50963be657131811aec2f9bd7bc02ac9"
+    },
+    "maleKeys": {
+      "hi": "2fdb257481c0bf3ecbd6f9a9bec4de3ff0c09c7020e5650da4afeee23d38e6d7"
     }
   },
   {
@@ -1130,13 +1870,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Straight ahead",
-      "de": "Straight ahead"
+      "de": "Straight ahead",
+      "hi": "Straight ahead"
     },
     "keys": {
       "ru": "daf9f38fa433bbd65f8456ac9a0e7c05f18dc9bbc6c3a3f072cd1c0323a44a6f",
-      "de": "ce4185a46240466ff3c848a793929e141d2b09cb42cd27a7129396b9dc219d69"
+      "de": "ce4185a46240466ff3c848a793929e141d2b09cb42cd27a7129396b9dc219d69",
+      "hi": "ac52e948804b1260ba29c4c9bb9a5f4a38ffc8ddc61f61c1c26a402dc0520052"
+    },
+    "maleKeys": {
+      "hi": "f1d766c8e21faade6f246370c33e88dc890a99ad43dc23f9b7b8aca3cf4101f7"
     }
   },
   {
@@ -1145,13 +1895,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Very good!",
-      "de": "Very good!"
+      "de": "Very good!",
+      "hi": "Very good!"
     },
     "keys": {
       "ru": "8ddc5823eccab74a71ca4d0c7ef17f17a07a314b445d9d87377f12cd2c0f3e6b",
-      "de": "55c07a75e514c5a29035a8543ed055fa4c90dce3c349e685a527e6ebc9e473e4"
+      "de": "55c07a75e514c5a29035a8543ed055fa4c90dce3c349e685a527e6ebc9e473e4",
+      "hi": "616bb4ea4a3e692a3f65b6f6b09efeae43a931c0a195152627a27a442c384293"
+    },
+    "maleKeys": {
+      "hi": "d3fa7280b79ebe033a8133e3be8f237fdfb3253eee4374098026dbf529c2456d"
     }
   },
   {
@@ -1160,13 +1920,23 @@
     "level": "slang",
     "hidden": true,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Damn that's good!",
-      "de": "Damn that's good!"
+      "de": "Damn that's good!",
+      "hi": "Damn that's good!"
     },
     "keys": {
       "ru": "3940108d596d5754fac026251b893f9441fa39b772cb3b8ac38c7e2f0a5aa733",
-      "de": "cfa719f109647c1095b61f10e382231d4764fe441759f30e6e5a61b067804cfc"
+      "de": "cfa719f109647c1095b61f10e382231d4764fe441759f30e6e5a61b067804cfc",
+      "hi": "fe793b32e770b2f1e06467ca70c1a3be195caea746531c084ca11dca7fe5f529"
+    },
+    "maleKeys": {
+      "hi": "bf26214c2e3d8fb63b550f86b962ba45e933f847b610c8348e2c87b975cd604e"
     }
   },
   {
@@ -1175,13 +1945,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I like it",
-      "de": "I like it"
+      "de": "I like it",
+      "hi": "I like it"
     },
     "keys": {
       "ru": "0511de2cfe3eaef61b72cf04044d404982523922bdba607a7f540cd58e337f60",
-      "de": "b1166e2ec08225fe0003c5899b2677d6ddfc00c5ac17c7def2d11f0953827bd2"
+      "de": "b1166e2ec08225fe0003c5899b2677d6ddfc00c5ac17c7def2d11f0953827bd2",
+      "hi": "ad040df668180a8d01b9d77e4a65d3d1758a4a959b60d5eba7803ec9ebbd45e5"
+    },
+    "maleKeys": {
+      "hi": "4f18ab7321c26985f4e770876d207fc3343bbec80dce18aa45fe7c8a338207cb"
     }
   },
   {
@@ -1190,13 +1970,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I don't like it",
-      "de": "I don't like it"
+      "de": "I don't like it",
+      "hi": "I don't like it"
     },
     "keys": {
       "ru": "26ec9dbcd9141e524ca646a74db41d6cf05681826cd0bd06afaa331286405f18",
-      "de": "9cdb3b5b2ab6b867a523a4bcc2d5056b17e7b409edd822ca0c71d231f7b07b88"
+      "de": "9cdb3b5b2ab6b867a523a4bcc2d5056b17e7b409edd822ca0c71d231f7b07b88",
+      "hi": "de77d1a24aae1588604bc7e605ef15e6a3974d46e3fbc3a0ffd20aa3e026c3f9"
+    },
+    "maleKeys": {
+      "hi": "7d28b0698230125f8e2e9f77f77da9c7b13d0655e8ddebe035b1b4a8df16a16b"
     }
   },
   {
@@ -1205,13 +1995,23 @@
     "level": "A2",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "It's interesting",
-      "de": "It's interesting"
+      "de": "It's interesting",
+      "hi": "It's interesting"
     },
     "keys": {
       "ru": "10652867217ed49ee19e05cc9e03172a91f3e11b0073d29c0bd8687c65f39f15",
-      "de": "ad1ed4f7571946a62959bc3f9cdc86fc80ffd202de92ddcdef1478092961f4bb"
+      "de": "ad1ed4f7571946a62959bc3f9cdc86fc80ffd202de92ddcdef1478092961f4bb",
+      "hi": "46708fdf0a4c130c873177b437695f217440258d6c67fce7a25cc4cb36ee4f00"
+    },
+    "maleKeys": {
+      "hi": "c9d1fca0b31fbe74743f84d071041d9bba3cc5a346d39f36150dbf9dcf250400"
     }
   },
   {
@@ -1220,13 +2020,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Of course",
-      "de": "Of course"
+      "de": "Of course",
+      "hi": "Of course"
     },
     "keys": {
       "ru": "544c4bd70b4eae7a2d16b3321106e6d180d2e9c5fc0385dedaec299b8b1eebda",
-      "de": "e52696862154cc0124b964988fc586c3939e85eb498497fe9f991c3b84277f45"
+      "de": "e52696862154cc0124b964988fc586c3939e85eb498497fe9f991c3b84277f45",
+      "hi": "6ae9240022648139b1aa283154b7553951a2377228a8195a3f62242dab1689a6"
+    },
+    "maleKeys": {
+      "hi": "fae3298c76aa69486acf389bd1cd0fe1e25066950e9ea35c8967498cb2bbedf4"
     }
   },
   {
@@ -1235,13 +2045,23 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "I don't know",
-      "de": "I don't know"
+      "de": "I don't know",
+      "hi": "I don't know"
     },
     "keys": {
       "ru": "0dc7d521fcc01615a003d2920af9b36012e88335b701610c057e0cced01e571b",
-      "de": "a594373bbf31841e724832473d445337f7af4094430e908c06dcb9d3e86f060f"
+      "de": "a594373bbf31841e724832473d445337f7af4094430e908c06dcb9d3e86f060f",
+      "hi": "29cd5cea7e0e5349303631fe6cbea0b560db55b66dbc571a0fbb5a1c60b3a0af"
+    },
+    "maleKeys": {
+      "hi": "b063640f4706492ab10720c820a6523395637110c3da810c221c7cc0201627a3"
     }
   },
   {
@@ -1250,13 +2070,398 @@
     "level": "A1",
     "hidden": false,
     "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
     "text": {
       "ru": "Maybe",
-      "de": "Maybe"
+      "de": "Maybe",
+      "hi": "Maybe"
     },
     "keys": {
       "ru": "f03cd0f53453b97eab6398f01417cea13a4bda6e5865fb593fab633af8ebd8c3",
-      "de": "44a8b3f28af8f01bbb4cf84793cd7253bbb9732221c24dbea58b86e37777ae13"
+      "de": "44a8b3f28af8f01bbb4cf84793cd7253bbb9732221c24dbea58b86e37777ae13",
+      "hi": "61c4f0226f69424e603f736e001f00f30be460d628c07b239ccefb6a88434cdc"
+    },
+    "maleKeys": {
+      "hi": "679e6f28317e96ed65af1789374ea14f35882da7cac409ccf1edb0539a3d51c7"
+    }
+  },
+  {
+    "id": "s085",
+    "topic": "Language help",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "Could you help me, please?",
+      "de": "Could you help me, please?",
+      "hi": "Could you help me, please?"
+    },
+    "keys": {
+      "ru": "548a29b2434b8eff63b28b49fb41347ab4a0ad8ae7b3b27e4d58880af9edffce",
+      "de": "faa4c788eea5e512fe1a351f848aa7c8d738ab8c56c6f2d0c5ac112cd3d3559a",
+      "hi": "5ab9290385d745ca8ab8e4d1d21b615f50aa4dc4526d9b5fafc8f00f11b9b140"
+    },
+    "maleKeys": {
+      "hi": "72dda33c9fb80a284d4f49a8033fb9fab7e4e1ffc80c9ad2b9e21290f2c406de"
+    }
+  },
+  {
+    "id": "s086",
+    "topic": "Food and drink",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "Can you recommend something?",
+      "de": "Can you recommend something?",
+      "hi": "Can you recommend something?"
+    },
+    "keys": {
+      "ru": "89ce1968a2a91fd3d3b09518a81db7f46da504befe11884eb7daa9846549da68",
+      "de": "27b0412b174120dd11b2bef8ce271687b6bbdc6ac6771ee83e1003ddc8b20167",
+      "hi": "b8caa78d42b7a7c90015f4887e79d4783522a8bea95e126c0bc40501dded621a"
+    },
+    "maleKeys": {
+      "hi": "d06cb9cd02c7ef600d47a4ad2d69d1cb78a7ae132826bb87185c4552af38df89"
+    }
+  },
+  {
+    "id": "s087",
+    "topic": "Food and drink",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "I would like to book a table",
+      "de": "I would like to book a table",
+      "hi": "I would like to book a table"
+    },
+    "keys": {
+      "ru": "e3cd5d5d8f0d827a58adc01246649b2d6db17d0b8efbd77cbf2398f7a222f68c",
+      "de": "88f6daf7a4fa2c1cb4b3600bf75b223bd067757ff4506e600245cec17ad8a8f7",
+      "hi": "6dfeb5277919dc90aa2d70c4cb277a5f01e2446e899858aa5eb8d64b043ca298"
+    },
+    "maleKeys": {
+      "hi": "0ae482a6d8ffe234a29728b9c28147fdc8c3ed533f703881aee143a449781463"
+    }
+  },
+  {
+    "id": "s088",
+    "topic": "Shopping and money",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "What time does it open?",
+      "de": "What time does it open?",
+      "hi": "What time does it open?"
+    },
+    "keys": {
+      "ru": "f45c8e6647b3aaf3b96236e54247f405f015a769aca3a0c14bcf02680d7b0546",
+      "de": "c1768bdcea524dbdc5be030d597ae5754b86ab2dc8cf832a3eb9f45177536f7a",
+      "hi": "b9f015e01170a51b57226fdd6c5860088a18c0e08bf871d7b1f3b681cf0c62a1"
+    },
+    "maleKeys": {
+      "hi": "3f2c3507eefbcb17516403e773478e6b004aa65fb9b19c0a2ae5c6d81c076d90"
+    }
+  },
+  {
+    "id": "s089",
+    "topic": "Shopping and money",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "What time does it close?",
+      "de": "What time does it close?",
+      "hi": "What time does it close?"
+    },
+    "keys": {
+      "ru": "2461d5a43667ab7da1b59895d3410c051e68b038608d818e2f1a694eb42beab0",
+      "de": "b8d8ab7edeb16e731d93ef70e47e4bc979fa96a5b9447d0b555e51ceaec7928d",
+      "hi": "65bcd0d83654af51f8ffd6c2d5e62637042db4bbde92bd96315f0b12148031dd"
+    },
+    "maleKeys": {
+      "hi": "1ad2da56b87de1aa84b061b894c04201cde123fcb211351959a8ccd1be29fa22"
+    }
+  },
+  {
+    "id": "s090",
+    "topic": "Getting around",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "Where can I buy a ticket?",
+      "de": "Where can I buy a ticket?",
+      "hi": "Where can I buy a ticket?"
+    },
+    "keys": {
+      "ru": "49044faed15105bdb9965baf33304e45f405554f94fef99fbecff76fde3a2422",
+      "de": "8baebca62cba0d53fd7ef65a95d1c91a4fdad5451b136457370c45b0d9337af4",
+      "hi": "7206c4a4d549bb0f4b6c77ee6cac264a0a8f731dd4e011d5c1be806171cc2b88"
+    },
+    "maleKeys": {
+      "hi": "d1c934bed5f301ff0a2fff47671bfe3b8fa622b0118f2c7dee8e3e82cd1d975c"
+    }
+  },
+  {
+    "id": "s091",
+    "topic": "Getting around",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "How do I get to the airport?",
+      "de": "How do I get to the airport?",
+      "hi": "How do I get to the airport?"
+    },
+    "keys": {
+      "ru": "10a49baaf2b1ad5875a614078b77daa7b5fc04d6cda02940afede9d1337a911c",
+      "de": "39518761126bf5fd54cf3743c78b888d3c44fd811bf5d7247d72c4570321fe39",
+      "hi": "2cdb025a7ae1b4193df28af411fad9a26320297488bda68b5e46d1edc8decc52"
+    },
+    "maleKeys": {
+      "hi": "744aaf98192224bd4c7ff755fd3e74b0a301c7f5163aebffef1aeff753a37fa5"
+    }
+  },
+  {
+    "id": "s092",
+    "topic": "Help and health",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "I am allergic to nuts",
+      "de": "I am allergic to nuts",
+      "hi": "I am allergic to nuts"
+    },
+    "keys": {
+      "ru": "1b6520296fe2ab9a7086e8f42a6e3eed37dae1232cd273f802548e6f4f6bbf24",
+      "de": "01035b85c61a04999e69ea68c8d75c772d19d7c0cc4cf95442c7bd1b02a40a3e",
+      "hi": "519258ad2f226cedd22f19ce11621aef7afbc4278beb6f9b7b8781ff266226ad"
+    },
+    "maleKeys": {
+      "hi": "632dafaa8ccfab15cfd15e26f761e5cd7a670a655632261a418ccd907b12402e"
+    }
+  },
+  {
+    "id": "s093",
+    "topic": "Help and health",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "I need a doctor",
+      "de": "I need a doctor",
+      "hi": "I need a doctor"
+    },
+    "keys": {
+      "ru": "e9fca3055b579439f6f4c96277e47a185a20e1318096d4bab59432e5866ef480",
+      "de": "660adbef8480c9574ac716ec358656d37e3af0062a14975ddc1c02219a0dc459",
+      "hi": "f32f80b6ca5786d467f92b64ce1bbdb90b3071986752cefb01cd17c46675be56"
+    },
+    "maleKeys": {
+      "hi": "09cb1aa019c975d1edb4ada6798e002986ab97addc90720378b09f770e024a3d"
+    }
+  },
+  {
+    "id": "s094",
+    "topic": "Help and health",
+    "level": "A2",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "I have lost my phone",
+      "de": "I have lost my phone",
+      "hi": "I have lost my phone"
+    },
+    "keys": {
+      "ru": "ba7c85058003b6aa56cef25247bc721536cf60c028511c7e0e9b02911f1d3a2c",
+      "de": "a862e57391c7231c5ddf1d718b8eac530259a4278608e6098ba65cdac669b61a",
+      "hi": "bf75f571209664e5a2ec1af09dd2215973f83497f200a439c8954589b498786b"
+    },
+    "maleKeys": {
+      "hi": "4c2142b9e1a05decb2f042174aaa863c50de164e9aed72f40f77cb1625d649fc"
+    }
+  },
+  {
+    "id": "s095",
+    "topic": "About you",
+    "level": "B1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "I'm here on holiday for two weeks",
+      "de": "I'm here on holiday for two weeks",
+      "hi": "I'm here on holiday for two weeks"
+    },
+    "keys": {
+      "ru": "9588ea9a7fa887d120abb993cd9824d084b2b9df0e0ce1b6c74ea9867a996515",
+      "de": "e893e7965c250d378d0e1d17e4f97367218e67ab3b9689237828f06121f91bc9",
+      "hi": "76c6c93fea5326ff12893dcf3adfcf97287f298eb8aa2275e374671fedbda6c5"
+    },
+    "maleKeys": {
+      "hi": "93bafb166dfc7be6d92e47e24928d8723bea18cc9bddb94d983959a318741371"
+    }
+  },
+  {
+    "id": "s096",
+    "topic": "Language help",
+    "level": "B1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "I have been learning for a few months",
+      "de": "I have been learning for a few months",
+      "hi": "I have been learning for a few months"
+    },
+    "keys": {
+      "ru": "8bf913b9c277b4c2a72643a8a92f6d95a30b67981b5211337549242e7fb3fc82",
+      "de": "a1fcd6d1b9124485bbd54e2054bf443148c6f22134bc39eaed9c89abfb36982a",
+      "hi": "24a325bdda1bab0d1f569fda97b34b8dceb192d2c43999c8503e157887255b08"
+    },
+    "maleKeys": {
+      "hi": "b7601d6f2afb69349c293c84f972fcec89c5e8c2474d4d3dc9e7e15091a10ea4"
+    }
+  },
+  {
+    "id": "s097",
+    "topic": "Language help",
+    "level": "B1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "I'm sorry, I didn't catch that. Could you repeat it?",
+      "de": "I'm sorry, I didn't catch that. Could you repeat it?",
+      "hi": "I'm sorry, I didn't catch that. Could you repeat it?"
+    },
+    "keys": {
+      "ru": "95dc0995f67ad0cb80171df5a292c9aa657a818a698f834a14cd325606109f7a",
+      "de": "496015b130b4741b4b7066526181ed815f5b92619377b28d0923b1368959d107",
+      "hi": "c8994491e40a37c36326b666eb47d7e7e4ef33e7c544b8eb483ef75754e61766"
+    },
+    "maleKeys": {
+      "hi": "bc406ef18750221f6b7ad1be60a5f48ae4f6a71a09128d4e76cebe7727fc5ef8"
+    }
+  },
+  {
+    "id": "s098",
+    "topic": "Daily life",
+    "level": "B1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "What do people usually do here on weekends?",
+      "de": "What do people usually do here on weekends?",
+      "hi": "What do people usually do here on weekends?"
+    },
+    "keys": {
+      "ru": "195ede323dac466a4d64e0b1f3547fd6cb48167fb706d445a29a8f32231e33f5",
+      "de": "1ae6ca83839844063af76b971cbd99b8fbfb2c7f218324554113092a6fea35c0",
+      "hi": "ed68cc6ea3109c3471923efc83c70b6130415f6a5e7c074004c6898dd431ca42"
+    },
+    "maleKeys": {
+      "hi": "678498909889dabea5ad28c19ab925b4b9f1b3d029ccdc8247577220868a6bfa"
+    }
+  },
+  {
+    "id": "s099",
+    "topic": "Greetings and politeness",
+    "level": "B1",
+    "hidden": false,
+    "isNamePhrase": false,
+    "langs": [
+      "ru",
+      "de",
+      "hi"
+    ],
+    "text": {
+      "ru": "It was lovely to meet you",
+      "de": "It was lovely to meet you",
+      "hi": "It was lovely to meet you"
+    },
+    "keys": {
+      "ru": "18ebac48c9373cd93725e57cc121078d8b94b98c2d85fce095e983eb67252f92",
+      "de": "8d6441e785387aa893a16657dbdc889ebe02a354713352850e5d58f937196eb9",
+      "hi": "78550f56d4a8b4ad23f3ede11c4b2983ef863b80423e0eb7372f845ab3ee180e"
+    },
+    "maleKeys": {
+      "hi": "1648b02204b3581ab3ffa0701bf1ac4e75c592a15bfb4f47ba8709266c6b74d0"
     }
   }
 ]

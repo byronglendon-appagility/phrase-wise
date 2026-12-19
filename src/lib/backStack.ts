@@ -166,7 +166,7 @@ function onPop(event: PopStateEvent): void {
 }
 
 /** True in the installed app (home-screen icon), where Back would close the app. False in a normal browser tab. */
-function isInstalledApp(): boolean {
+export function isInstalledApp(): boolean {
   return (
     window.matchMedia('(display-mode: standalone)').matches ||
     (navigator as Navigator & { standalone?: boolean }).standalone === true

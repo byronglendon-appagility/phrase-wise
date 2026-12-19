@@ -2,8 +2,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import BrandWordmark from '../components/BrandWordmark';
 import ErrorNote from '../components/ErrorNote';
 import { BackIcon } from '../components/icons';
+import InstallSheet from '../components/InstallSheet';
 import { brand } from '../lib/brand';
 import { signOutUser } from '../lib/firebase';
+import { useInstall } from '../lib/installPrompt';
+import { WISPR_FLOW_URL } from '../lib/links';
 import { LANGUAGES } from '../lib/languages';
 import { updateLangSettings } from '../lib/langs';
 import { profileValues, updateProfile, type ProfileValues } from '../lib/profile';
@@ -34,6 +37,8 @@ export default function SettingsScreen({ uid, profile, lang, settings, onBack }:
   const [rate, setRate] = useState(profile.slowRate);
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState(false);
+  const { installed, canPrompt, browser, install } = useInstall();
+  const [stepsOpen, setStepsOpen] = useState(false);
   const savedTimer = useRef<number | undefined>(undefined);
   const current = profileValues(profile);
   const info = LANGUAGES[lang];
@@ -185,6 +190,32 @@ export default function SettingsScreen({ uid, profile, lang, settings, onBack }:
             className="w-full accent-primary"
           />
         </div>
+
+        <div className="space-y-2">
+          <p className="font-medium">Voice typing</p>
+          <p className="text-sm text-muted">
+            Dictate your English phrase instead of typing it. Wispr Flow is a separate app from another company, with its
+            own privacy terms.
+          </p>
+          <a href={WISPR_FLOW_URL} target="_blank" rel="noopener noreferrer" className="inline-block min-h-11 py-2 text-primary underline">
+            Get Wispr Flow
+          </a>
+        </div>
+
+        {!installed && (
+          <div className="space-y-2">
+            <p className="font-medium">Install the app</p>
+            <p className="text-sm text-muted">Add {brand.appName} to your home screen. It opens like an app.</p>
+            <button
+              type="button"
+              onClick={() => (canPrompt ? void install() : setStepsOpen(true))}
+              className="min-h-11 rounded-lg border border-line-strong px-4 font-medium"
+            >
+              Install
+            </button>
+            <InstallSheet open={stepsOpen} onClose={() => setStepsOpen(false)} browser={browser} />
+          </div>
+        )}
 
         <button type="button" onClick={() => void signOutUser()} className="min-h-11 text-primary underline">
           Sign out

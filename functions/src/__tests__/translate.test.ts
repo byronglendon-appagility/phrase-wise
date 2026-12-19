@@ -33,6 +33,9 @@ describe('buildPrompt, Hindi', () => {
     assert.ok(buildPrompt('I am tired', 'hi', 'formal', 'male').includes('The speaker is a man.'));
     assert.ok(buildPrompt('I am tired', 'hi', 'formal', 'male').includes('use the masculine form'));
   });
+  it('tells the model not to write notes saying that nothing changes', () => {
+    assert.match(buildPrompt('Hello', 'hi', 'formal'), /never write a note saying that something does not change/);
+  });
   it('asks for a Latin-letter romanisation and no stress marks', () => {
     const p = buildPrompt('Hello', 'hi', 'formal');
     assert.ok(p.includes('Latin-letter romanisation'));

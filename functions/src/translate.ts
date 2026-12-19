@@ -55,7 +55,7 @@ export function buildPrompt(
         speakerGender === 'female'
           ? "The speaker is a woman. Wherever the speaker's own verbs, adjectives or participles change with gender, use the feminine form."
           : "The speaker is a man. Wherever the speaker's own verbs, adjectives or participles change with gender, use the masculine form.",
-        'If the gender of the person being spoken to would also change a word, say so in "note".'
+        'If the gender of the person being spoken to would also change a word, say so in "note". If it would not, say nothing about it, and never write a note saying that something does not change.'
       ]
     : [];
   // Hindi has a third, intimate level of address. The app has two registers, so it is never used.

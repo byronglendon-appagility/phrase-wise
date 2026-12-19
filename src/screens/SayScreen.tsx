@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import ErrorNote from '../components/ErrorNote';
 import PhraseResult, { type PhraseResultData } from '../components/PhraseResult';
+import InstallPopup from '../components/InstallPopup';
 import SpeakerCard from '../components/SpeakerCard';
 import StarterList from '../components/StarterList';
 import type { ToastData } from '../components/Toast';
@@ -8,6 +9,7 @@ import { requestPhrase } from '../lib/api';
 import { languageName } from '../lib/languages';
 import { describeApiError } from '../lib/messages';
 import { speakerFor } from '../lib/speaker';
+import { WISPR_FLOW_URL } from '../lib/links';
 import type { LangSettings, PhraseResponse, Profile, Register, SavedPhrase, TargetLang } from '../types';
 
 const MAX_CHARS = 200;
@@ -82,6 +84,12 @@ export default function SayScreen({ uid, lang, profile, settings, library, libra
           </span>
         </div>
         {tooLong && <p className="text-sm text-error">Please keep it to {MAX_CHARS} characters or fewer.</p>}
+        <p className="text-sm text-muted">
+          Prefer to speak?{' '}
+          <a href={WISPR_FLOW_URL} target="_blank" rel="noopener noreferrer" className="inline-block min-h-11 py-2 text-primary underline">
+            Get Wispr Flow
+          </a>
+        </p>
       </div>
       <button
         type="button"
@@ -108,6 +116,8 @@ export default function SayScreen({ uid, lang, profile, settings, library, libra
           showToast={showToast}
         />
       )}
+
+      <InstallPopup />
 
       <SpeakerCard uid={uid} lang={lang} profile={profile} />
 
