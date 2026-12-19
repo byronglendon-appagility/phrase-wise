@@ -6,6 +6,7 @@ import InstallSheet from '../components/InstallSheet';
 import { brand } from '../lib/brand';
 import { signOutUser } from '../lib/firebase';
 import { useInstall } from '../lib/installPrompt';
+import { WISPR_FLOW_URL } from '../lib/links';
 import { LANGUAGES } from '../lib/languages';
 import { updateLangSettings } from '../lib/langs';
 import { profileValues, updateProfile, type ProfileValues } from '../lib/profile';
@@ -188,6 +189,17 @@ export default function SettingsScreen({ uid, profile, lang, settings, onBack }:
             onKeyUp={() => void saveProfile({ ...current, slowRate: rate })}
             className="w-full accent-primary"
           />
+        </div>
+
+        <div className="space-y-2">
+          <p className="font-medium">Voice typing</p>
+          <p className="text-sm text-muted">
+            Dictate your English phrase instead of typing it. Wispr Flow is a separate app from another company, with its
+            own privacy terms.
+          </p>
+          <a href={WISPR_FLOW_URL} target="_blank" rel="noopener noreferrer" className="inline-block min-h-11 py-2 text-primary underline">
+            Get Wispr Flow
+          </a>
         </div>
 
         {!installed && (
