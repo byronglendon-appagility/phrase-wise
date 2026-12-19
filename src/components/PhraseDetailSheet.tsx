@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import type { PlaybackRates } from '../lib/rates';
 import type { DisplaySettings, SavedPhrase, SavedStatus } from '../types';
 import AudioControls from './AudioControls';
 import BottomSheet from './BottomSheet';
@@ -11,7 +12,7 @@ import StatusPicker from './StatusPicker';
 interface Props {
   /** The phrase to show, or null when the sheet is closed. */
   item: SavedPhrase | null;
-  slowRate: number;
+  rates: PlaybackRates;
   display: DisplaySettings;
   onClose: () => void;
   onStatus: (item: SavedPhrase, status: SavedStatus) => Promise<void>;
@@ -20,7 +21,7 @@ interface Props {
 }
 
 /** The whole card for one saved phrase: audio, status, note and Remove (in the ⋯ menu). */
-export default function PhraseDetailSheet({ item, slowRate, display, onClose, onStatus, onNote, onRemove }: Props): ReactNode {
+export default function PhraseDetailSheet({ item, rates, display, onClose, onStatus, onNote, onRemove }: Props): ReactNode {
   const [menuOpen, setMenuOpen] = useState(false);
   const [error, setError] = useState('');
 
@@ -93,8 +94,9 @@ export default function PhraseDetailSheet({ item, slowRate, display, onClose, on
             display={display}
             note={undefined}
             lookupContext={{ cacheKey: item.cacheKey, scope: item.scope }}
+            playbackRate={rates.normal}
           >
-            <AudioControls audioPath={item.audioPath} slowRate={slowRate} />
+            <AudioControls audioPath={item.audioPath} rates={rates} />
             <StatusPicker status={item.status} onChange={(status) => void guard(() => onStatus(item, status))} />
             <NoteEditor key={item.cacheKey} note={item.note} onSave={(note) => onNote(item, note)} />
           </PhraseCard>

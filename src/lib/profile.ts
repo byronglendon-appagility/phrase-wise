@@ -1,6 +1,7 @@
 import { Timestamp, doc, onSnapshot, serverTimestamp, setDoc, type Unsubscribe } from 'firebase/firestore';
 import { db } from './firebase';
 import { isLanguageCode } from './languages';
+import { DEFAULT_NORMAL_RATE, readNormalRate } from './rates';
 import type { Profile, SpeakerGender } from '../types';
 
 export type ProfileValues = Omit<Profile, 'updatedAt'>;
@@ -8,6 +9,7 @@ export type ProfileValues = Omit<Profile, 'updatedAt'>;
 export const DEFAULT_PROFILE: ProfileValues = {
   learnerName: '',
   slowRate: 0.8,
+  normalRate: DEFAULT_NORMAL_RATE,
   activeLang: null,
   speakerGender: null
 };
@@ -25,6 +27,7 @@ export function watchProfile(uid: string, cb: (p: Profile) => void): Unsubscribe
       cb({
         learnerName: typeof stored.learnerName === 'string' ? stored.learnerName : DEFAULT_PROFILE.learnerName,
         slowRate: typeof stored.slowRate === 'number' ? stored.slowRate : DEFAULT_PROFILE.slowRate,
+        normalRate: readNormalRate(stored.normalRate),
         activeLang: isLanguageCode(stored.activeLang) ? stored.activeLang : null,
         speakerGender: isSpeakerGender(stored.speakerGender) ? stored.speakerGender : null,
         updatedAt: stored.updatedAt instanceof Timestamp ? stored.updatedAt : Timestamp.now()

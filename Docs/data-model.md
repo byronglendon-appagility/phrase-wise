@@ -122,7 +122,7 @@ Day keys use the `Pacific/Auckland` calendar day.
 
 ### `users/{uid}` (profile)
 
-`learnerName` (max 40 characters), `slowRate` (0.5 to 1.0, default 0.8), `activeLang` (optional, `ru`, `de` or `hi`: the language the whole app is working in), `speakerGender` (optional, `female` or `male`: who is speaking, used by languages whose verbs and adjectives change with gender; absent means the learner has not chosen yet, so the app uses `female` and asks once), `updatedAt`.
+`learnerName` (max 40 characters), `slowRate` (0.5 to 1.0, default 0.8), `normalRate` (optional, 0.7 to 1.0, step 0.05 in the app: the speed every Play button plays at; absent means 0.9, so existing profiles need no migration), `activeLang` (optional, `ru`, `de` or `hi`: the language the whole app is working in), `speakerGender` (optional, `female` or `male`: who is speaking, used by languages whose verbs and adjectives change with gender; absent means the learner has not chosen yet, so the app uses `female` and asks once), `updatedAt`.
 
 ## History: the move to per-language data
 
@@ -156,6 +156,10 @@ Files are immutable: `Cache-Control: public, max-age=31536000, immutable`, `Cont
 ## History: word lookup
 
 2026-12-20: tap-a-word lookup added. New server-only `words/{key}`, a `words` counter beside `count` on both usage documents, and Storage path `audio/words/`. A word clip is made only when someone taps the speaker, and a new clip counts as one word lookup. Word caps are 200 per user and 500 overall per day, separate from the phrase caps.
+
+## History: normal speed
+
+2026-12-20: the profile gains an optional `normalRate`. Playback speed only: no clip is regenerated and no cache key changes. The field is optional, so an older copy of the app that saves the whole profile without it simply resets the value to the default (0.9) until it updates.
 
 ## Indexes
 

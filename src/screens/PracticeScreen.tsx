@@ -8,6 +8,7 @@ import { dropLayer, pushLayer } from '../lib/backStack';
 import { languageName } from '../lib/languages';
 import { buildQueue, type SessionLength } from '../lib/practiceQueue';
 import { recordReview } from '../lib/reviews';
+import type { PlaybackRates } from '../lib/rates';
 import type { DisplaySettings, ReviewResult, SavedPhrase, TargetLang } from '../types';
 
 type Mode = 'flashcard' | 'practice';
@@ -17,7 +18,7 @@ interface Props {
   uid: string;
   /** The active language. The library passed in is already only this language's phrases. */
   lang: TargetLang;
-  slowRate: number;
+  rates: PlaybackRates;
   display: DisplaySettings;
   library: SavedPhrase[];
   /** Tells the shell whether a session is running, so switching language can ask first. */
@@ -37,7 +38,7 @@ const STEP_TEXT: Record<Step, string> = {
   again: 'Listen again...'
 };
 
-export default function PracticeScreen({ uid, lang, slowRate, display, library, onSessionChange }: Props): ReactNode {
+export default function PracticeScreen({ uid, lang, rates, display, library, onSessionChange }: Props): ReactNode {
   const [mode, setMode] = useState<Mode>('flashcard');
   const [length, setLength] = useState<SessionLength>(10);
   // The queue is fixed when a session starts, so saving or changing a phrase mid-session does not reshuffle it.
@@ -90,13 +91,13 @@ export default function PracticeScreen({ uid, lang, slowRate, display, library, 
       try {
         setAudioFailed(false);
         setStep('listen');
-        const length = await playClip(current.audioPath, 1);
+        const length = await playClip(current.audioPath, rates.normal);
         if (cancelled) return;
         setStep('say');
         await pause((Number.isFinite(length) ? length : 3) * 1.5 * 1000 + 1000);
         if (cancelled) return;
         setStep('again');
-        await playClip(current.audioPath, 1);
+        await playClip(current.audioPath, rates.normal);
       } catch {
         if (!cancelled) setAudioFailed(true);
       }
@@ -288,10 +289,11 @@ export default function PracticeScreen({ uid, lang, slowRate, display, library, 
             display={display}
             note={current.note || undefined}
             lookupContext={{ cacheKey: current.cacheKey, scope: current.scope }}
+            playbackRate={rates.normal}
           >
             <AudioControls
               audioPath={current.audioPath}
-              slowRate={slowRate}
+              rates={rates}
               autoPlayToken={mode === 'flashcard' ? index + 1 : undefined}
             />
             {audioFailed && <ErrorNote>The audio could not be played.</ErrorNote>}

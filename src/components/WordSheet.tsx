@@ -19,6 +19,8 @@ interface Props {
   index: number;
   /** The phrase the words came from, so the lookup can say what a word means there. */
   context: WordContext | undefined;
+  /** How fast the word's clip plays: the learner's Normal speed. */
+  rate: number;
 }
 
 type Lookup =
@@ -43,7 +45,7 @@ const clipPaths = new Map<string, string>();
  * A translate sheet for one word: an editable box on top, the meaning below, and arrows to step through the
  * phrase's words. It is only mounted while open, so every opening starts fresh.
  */
-export default function WordSheet({ onClose, lang, words, index: startIndex, context }: Props): ReactNode {
+export default function WordSheet({ onClose, lang, words, index: startIndex, context, rate }: Props): ReactNode {
   const info = LANGUAGES[lang];
   const [index, setIndex] = useState(startIndex);
   const phraseWord = plainWord(words[index] ?? '');
@@ -123,7 +125,7 @@ export default function WordSheet({ onClose, lang, words, index: startIndex, con
         path = (await requestWordAudio({ text: result.wordPlain, targetLang: lang })).audioPath;
         clipPaths.set(clipKey, path);
       }
-      await playClip(path, 1);
+      await playClip(path, rate);
     } catch (err: unknown) {
       if (mounted.current) {
         setSpeakError(

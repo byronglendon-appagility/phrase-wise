@@ -29,6 +29,8 @@ interface Props {
   disclaimer?: boolean;
   /** The phrase this card shows, so a tapped word can be looked up in its sentence. Without it the lookup is the word alone. */
   lookupContext?: WordContext;
+  /** The Normal speed a looked-up word's clip plays at. Defaults to the clip's own speed. */
+  playbackRate?: number;
   children?: ReactNode;
 }
 
@@ -54,6 +56,7 @@ export default function PhraseCard({
   note,
   disclaimer = false,
   lookupContext,
+  playbackRate = 1,
   children
 }: Props): ReactNode {
   const info = LANGUAGES[content.targetLang];
@@ -137,6 +140,7 @@ export default function PhraseCard({
           words={wordsOf(content.translation)}
           index={lookupIndex}
           context={lookupContext}
+          rate={playbackRate}
         />
       )}
     </article>

@@ -20,10 +20,11 @@ service cloud.firestore {
     }
 
     function validProfile(d) {
-      return d.keys().hasOnly(['learnerName', 'slowRate', 'activeLang', 'speakerGender', 'updatedAt'])
+      return d.keys().hasOnly(['learnerName', 'slowRate', 'normalRate', 'activeLang', 'speakerGender', 'updatedAt'])
         && d.keys().hasAll(['learnerName', 'slowRate', 'updatedAt'])
         && d.learnerName is string && d.learnerName.size() <= 40
         && d.slowRate is number && d.slowRate >= 0.5 && d.slowRate <= 1.0
+        && (!('normalRate' in d) || (d.normalRate is number && d.normalRate >= 0.7 && d.normalRate <= 1.0))
         && d.updatedAt is timestamp
         && (!('activeLang' in d) || isLang(d.activeLang))
         && (!('speakerGender' in d) || d.speakerGender in ['female', 'male']);
