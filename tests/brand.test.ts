@@ -56,8 +56,9 @@ function filesUnder(dir: string): string[] {
 }
 
 describe('brand contract', () => {
-  it('finds at least the two shipped brands', () => {
-    assert.ok(BRANDS.includes('da-govorit'));
+  it('finds the two shipped themes and the test brand', () => {
+    assert.ok(BRANDS.includes('steel-blue'));
+    assert.ok(BRANDS.includes('russian-flag'));
     assert.ok(BRANDS.includes('example'));
   });
 
