@@ -81,6 +81,7 @@ The spike is complete. Gemini TTS (`gemini-2.5-flash-tts`, voice Kore) is natura
 | `functions/src/config.ts` | Model names, voice, languages, limits |
 | `functions/src/normalise.ts` | Normalising, cache key, stress and German-sound helpers, and the word keys (`normaliseWord`, `wordKey`, `wordAudioKey`) |
 | `functions/src/word.ts`, `functions/src/words.ts` | The word-lookup gateway: `POST /api/word` and `POST /api/word/audio` (`word.ts`), and the dictionary prompt, parser and Gemini call (`words.ts`) |
+| `src/lib/rates.ts` | The Normal and Slow playback speeds (`playbackRates`): Normal is the profile's `normalRate` (0.7 to 1.0, default 0.9), Slow is `slowRate` but never faster than Normal. Playback speed only, so neither regenerates audio |
 | `src/lib/words.ts`, `src/components/WordSheet.tsx`, `src/components/TappableText.tsx` | Splitting a translation into words (`splitWords`, which keeps the stress accent on its letter), the session cache and the one-time hint; the translate sheet; the tappable translation inside `PhraseCard` |
 | `functions/src/scripts/pregenerate-starter.ts` | Builds the shared starter phrases and runs the round-trip check |
 | `functions/starter/starter-phrases.csv` | The starter list source (English only). The `exclude` column lists languages a row is not offered in |
@@ -250,6 +251,7 @@ Not used in v1. Cost is watched through Cloud Billing, with a budget alert on th
 - **Slang is generated but hidden** from the default lists.
 - **Typed phrases are private per user.** Only the starter list is shared. The "My name is {name}" phrase is generated privately per user from their name setting.
 - **Do not type personal details:** a short note under the input box says so, because phrases go to Google and are cached.
+- **Play speed is the learner's Normal speed, not the speed the voice made the clip at.** `normalRate` on the profile (default 0.9x, 0.7x to 1.0x) is applied to every Play button, and Slow is capped at it. Nothing is regenerated, so the cache key and the speech prompt are unchanged. If the voice itself ever needs to speak slower, that is a deliberate cache-key change (the style prompt is not part of the key today).
 - **Word lookups are machine output too.** The sheet carries a short "Machine-generated" line. Stress marks and dictionary forms for single inflected words come from the model, and no native speaker has checked German or Hindi, or the single-word clips (the listening check was skipped on 2026-12-20 because the owner cannot judge them). Looking up a word costs a text call; a word's clip costs a TTS call, made once and kept.
 - **Cost limits on `/api/phrase`:** input is capped at 200 characters (this is a phrasebook, not a document translator). Daily caps on new generations: 40 per user and 100 across everyone, resetting at midnight Pacific/Auckland. One generation is one phrase in one language in one register. Cache hits and failed or empty replies never count. The NZ$25 monthly budget alert is the backstop.
 
@@ -265,6 +267,6 @@ npm run dev                   # Vite dev server for the PWA
 firebase emulators:start      # Auth, Functions, Firestore and Storage emulators
 ```
 
-Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm run test:speaker` (speaker-gender helpers), `npm run test:words` (word splitting and the hint), `npm run test:install` (install help), `npm --prefix functions test` (includes the golden cache-key and prompt tests).
+Other checks: `npm run test:lang` (registry matches rules and functions), `npm run test:practice` (queue), `npm run test:rules`, `npm run test:nav`, `npm run test:brand`, `npm run test:speaker` (speaker-gender helpers), `npm run test:words` (word splitting and the hint), `npm run test:rates` (Normal and Slow speeds), `npm run test:install` (install help), `npm --prefix functions test` (includes the golden cache-key and prompt tests).
 
 The emulators do not emulate Vertex AI or Cloud TTS. Calls to them from the Functions emulator use whatever Google credentials are available, so use the isolated `phrase-api` credentials described in Stack rules, never the owner's main credentials.

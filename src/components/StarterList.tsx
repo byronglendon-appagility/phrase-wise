@@ -8,6 +8,7 @@ import { LANGUAGES } from '../lib/languages';
 import { describeApiError } from '../lib/messages';
 import { getPhrase } from '../lib/phrases';
 import { profileValues, updateProfile } from '../lib/profile';
+import { playbackRates } from '../lib/rates';
 import { speakerFor } from '../lib/speaker';
 import type {
   DisplaySettings,
@@ -251,7 +252,7 @@ export default function StarterList({ uid, lang, profile, display, library }: Pr
                       <PhraseResult
                         uid={uid}
                         result={result}
-                        slowRate={profile.slowRate}
+                        rates={playbackRates(profile)}
                         display={display}
                         saved={library.find((s) => s.cacheKey === result.cacheKey)}
                         switching={switching}

@@ -13,6 +13,7 @@ import { languageName } from './lib/languages';
 import { resolveActiveLang, setActiveLang, startLanguage, storeActiveLang, watchLangs } from './lib/langs';
 import { watchLibrary } from './lib/library';
 import { watchProfile } from './lib/profile';
+import { playbackRates } from './lib/rates';
 import LibraryScreen from './screens/LibraryScreen';
 import Onboarding from './screens/Onboarding';
 import PracticeScreen from './screens/PracticeScreen';
@@ -262,7 +263,7 @@ function Signed({ uid }: { uid: string }): ReactNode {
               uid={uid}
               lang={activeLang}
               library={library}
-              slowRate={profile.slowRate}
+              rates={playbackRates(profile)}
               display={settings.display}
               showToast={showToast}
               onGoSay={() => changeTab('say')}
@@ -275,7 +276,7 @@ function Signed({ uid }: { uid: string }): ReactNode {
               key={activeLang}
               uid={uid}
               lang={activeLang}
-              slowRate={profile.slowRate}
+              rates={playbackRates(profile)}
               display={settings.display}
               library={library}
               onSessionChange={setPracticeRunning}

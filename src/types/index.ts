@@ -168,6 +168,8 @@ export interface LangSettings {
 export interface Profile {
   learnerName: string;
   slowRate: number;
+  /** The speed every Play button uses. Absent in the database means 0.9 (src/lib/rates.ts). */
+  normalRate: number;
   activeLang: TargetLang | null;
   /** Null until the learner chooses. The app uses female and asks once (src/lib/speaker.ts). */
   speakerGender: SpeakerGender | null;

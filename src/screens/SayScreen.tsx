@@ -10,6 +10,7 @@ import { languageName } from '../lib/languages';
 import { describeApiError } from '../lib/messages';
 import { speakerFor } from '../lib/speaker';
 import { WISPR_FLOW_URL } from '../lib/links';
+import { playbackRates } from '../lib/rates';
 import type { LangSettings, PhraseResponse, Profile, Register, SavedPhrase, TargetLang } from '../types';
 
 const MAX_CHARS = 200;
@@ -106,7 +107,7 @@ export default function SayScreen({ uid, lang, profile, settings, library, libra
         <PhraseResult
           uid={uid}
           result={result}
-          slowRate={profile.slowRate}
+          rates={playbackRates(profile)}
           display={settings.display}
           saved={library.find((s) => s.cacheKey === result.cacheKey)}
           switching={switching}
