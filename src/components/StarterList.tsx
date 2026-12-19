@@ -4,6 +4,7 @@ import { CheckIcon } from '../components/icons';
 import PhraseResult, { type PhraseResultData } from '../components/PhraseResult';
 import starterData from '../data/starter-phrases.json';
 import { requestPhrase } from '../lib/api';
+import { LANGUAGES } from '../lib/languages';
 import { describeApiError } from '../lib/messages';
 import { getPhrase } from '../lib/phrases';
 import { profileValues, updateProfile } from '../lib/profile';
@@ -21,9 +22,6 @@ import type {
 
 const STARTERS = starterData as StarterPhrase[];
 type LevelFilter = 'all' | 'A1' | 'A2' | 'B1';
-
-/** Until the starter list is rebuilt with a `langs` column, every row belongs to Russian and German. */
-const LEGACY_LANGS: readonly TargetLang[] = ['ru', 'de'];
 
 /** The shared phrase to open for this row: the male form for a gendered language when the learner is male. */
 function starterKey(row: StarterPhrase, lang: TargetLang, gender: SpeakerGender | undefined): string | null {
@@ -61,7 +59,7 @@ export default function StarterList({ uid, lang, profile, display, library }: Pr
     const byTopic = new Map<string, StarterPhrase[]>();
     for (const s of STARTERS) {
       if (s.hidden) continue;
-      if (!(s.langs ?? LEGACY_LANGS).includes(lang)) continue;
+      if (!s.langs.includes(lang)) continue;
       if (level !== 'all' && s.level !== level) continue;
       const list = byTopic.get(s.topic) ?? [];
       list.push(s);
@@ -114,7 +112,17 @@ export default function StarterList({ uid, lang, profile, display, library }: Pr
     setLoadingId(row.id);
     try {
       const phrase = await getPhrase('shared', uid, key);
-      if (!phrase) {
+      if (!phrase && gender === 'male' && LANGUAGES[lang].gendered) {
+        // The male forms are not pre-made yet, so make this one now, as if it had been typed. It is then
+        // shared, so the next male learner gets it for free. It counts toward this learner's daily limit.
+        try {
+          const res = await requestPhrase({ text: row.text[lang], targetLang: lang, register: 'formal', speakerGender: 'male' });
+          setResult({ cacheKey: res.cacheKey, scope: res.scope, phrase: res.phrase });
+          setPlayToken((t) => t + 1);
+        } catch (err: unknown) {
+          setError(describeApiError(err));
+        }
+      } else if (!phrase) {
         setError('That phrase is not available yet.');
       } else {
         setResult({ cacheKey: key, scope: 'shared', phrase });

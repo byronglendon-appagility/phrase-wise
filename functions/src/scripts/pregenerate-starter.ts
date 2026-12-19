@@ -7,6 +7,7 @@
 //   npm --prefix functions run pregen                  (everything not already generated)
 //   npm --prefix functions run pregen -- --lang hi     (one language only)
 //   npm --prefix functions run pregen -- --lang hi --gender female   (one speaker gender only)
+//   npm --prefix functions run pregen -- --only s014,s056            (only these rows, by id)
 //
 // A gendered language (Hindi) is made once per speaker gender, female first. A row can be left out
 // of a language with the "exclude" column of the CSV (language codes separated with |).
@@ -154,8 +155,12 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
+  const onlyIdx = args.indexOf('--only');
+  const onlyIds = onlyIdx >= 0 ? (args[onlyIdx + 1] ?? '').split(',').filter((id) => id !== '') : undefined;
+
   const rows = loadRows();
-  const shared = rows.filter((r) => !r.isNamePhrase);
+  // The JSON written at the end always covers every row; --only just narrows what is generated.
+  const shared = rows.filter((r) => !r.isNamePhrase && (onlyIds === undefined || onlyIds.includes(r.id)));
   const allLangs = Object.keys(LANGS) as TargetLang[];
   /** The speaker genders a language is made in: both for a gendered language, none otherwise. */
   const gendersFor = (lang: TargetLang): (SpeakerGender | undefined)[] =>

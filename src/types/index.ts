@@ -134,8 +134,8 @@ export interface StarterPhrase {
   level: 'A1' | 'A2' | 'B1' | 'slang';
   hidden: boolean;
   isNamePhrase: boolean;
-  /** The languages the row is offered in. Optional until the starter list is rebuilt for Hindi; missing means Russian and German. */
-  langs?: TargetLang[];
+  /** The languages the row is offered in (a row can be left out of a language with `exclude` in the CSV). */
+  langs: TargetLang[];
   text: Record<TargetLang, string>;
   /** Cache keys of the shared phrases. Null for the name phrase, which is private. For a gendered language this is the female form. */
   keys: Record<TargetLang, string | null>;
