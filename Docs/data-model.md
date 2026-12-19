@@ -21,6 +21,24 @@ One default Firestore database (`australia-southeast1`). One Storage bucket, `ph
 
 Normalising: Unicode NFC, trim, collapse runs of whitespace to one space, lowercase, then remove one trailing run of `.` or `!`. A trailing `?` is kept (in Russian a yes/no question can use the same words as the statement). Changing any of the parts makes new keys, so old and new clips never mix.
 
+## Word key
+
+Word lookups (`POST /api/word`) and word clips (`POST /api/word/audio`) have their own keys. Neither touches `cacheKey`, so phrase keys never change because of them.
+
+`wordKey` is the lowercase hex SHA-256 of these seven parts joined with `|`, in this order:
+
+1. the literal `word`
+2. target language (`ru`, `de` or `hi`)
+3. `en` (the language of the meaning)
+4. normalised word
+5. context phrase key: the `cacheKey` of the phrase the word was tapped from, or the empty string when there is none
+6. word prompt version
+7. text model
+
+`wordAudioKey` is the lowercase hex SHA-256 of: the literal `word-audio`, target language, the normalised plain word, voice, TTS model and audio format, joined with `|`. It has no context part, so one clip serves a word in every phrase.
+
+Normalising a word: remove U+0301 (the Russian stress accent), then Unicode NFC, trim, lowercase, and remove punctuation and whitespace from both ends. The same word with or without the accent is one entry.
+
 ## Firestore
 
 | Path | Written by | Read by | Holds |
@@ -31,8 +49,9 @@ Normalising: Unicode NFC, trim, collapse runs of whitespace to one space, lowerc
 | `users/{uid}/langs/{lang}/saved/{key}` | that user | that user | Library entry for that language: pointer plus snapshot, status, note, dates, last result. |
 | `users/{uid}/langs/{lang}/reviews/{autoId}` | that user (create only) | that user | One "Got it / Not yet" event for that language. |
 | `users/{uid}` | that user | that user | Profile: name, slow speed, active language. |
-| `users/{uid}/usage/{YYYY-MM-DD}` | server only | nobody | `{ count, updatedAt }`, counts generations for the per-user cap. |
-| `usage/{YYYY-MM-DD}` | server only | nobody | `{ count, updatedAt }`, counts generations for the global cap. |
+| `words/{key}` | server only | nobody (the app reaches it only through `/api/word`) | One word lookup. See below. |
+| `users/{uid}/usage/{YYYY-MM-DD}` | server only | nobody | `{ count, words, updatedAt }`. `count` counts phrase generations for the per-user cap. `words` counts new word lookups and new word clips for the per-user word cap. |
+| `usage/{YYYY-MM-DD}` | server only | nobody | `{ count, words, updatedAt }`, the same two counters for the global caps. |
 
 Day keys use the `Pacific/Auckland` calendar day.
 
@@ -61,6 +80,27 @@ Day keys use the `Pacific/Auckland` calendar day.
 | `scope` | `'shared' \| 'private'` | |
 | `createdAt` | timestamp | |
 | `roundTrip` | `{ passed, heard, attempts }`, optional | Set by the starter-list script. |
+
+### `words/{key}`
+
+`key` is the `wordKey` above. Written once by the server and never changed. The context sentence itself is never stored, only its phrase key.
+
+| Field | Type | Notes |
+|---|---|---|
+| `word` | string | As looked up. Russian carries U+0301 on the stressed vowel. |
+| `wordPlain` | string | Same text without U+0301. This is what goes to TTS and copy. |
+| `transliteration` | string or null | Russian and Hindi. Latin letters, no diacritics. |
+| `meaning` | string | The word on its own: up to three short senses separated by `; `. |
+| `lemma` | string or null | Dictionary form, only when it differs from `word`. |
+| `lemmaMeaning` | string or null | |
+| `grammar` | string or null | One short line, for example "past tense, plural". |
+| `inContext` | string or null | What the word means in the context phrase. Null without context. |
+| `targetLang` | `'ru' \| 'de' \| 'hi'` | |
+| `normalisedText` | string | The normalised word. |
+| `contextKey` | string or null | The phrase `cacheKey` used as context. |
+| `textModel` | string | |
+| `promptVersion` | number | The word prompt version. |
+| `createdAt` | timestamp | |
 
 ### `users/{uid}/langs/{lang}/saved/{key}`
 
@@ -102,6 +142,7 @@ One row per starter phrase: `id`, `topic`, `level` (`A1`, `A2`, `B1` or `slang`)
 |---|---|---|
 | `audio/shared/{key}.mp3` | server only | any signed-in user |
 | `audio/{uid}/{key}.mp3` | server only | that user |
+| `audio/words/{audioKey}.mp3` | server only | any signed-in user |
 
 Files are immutable: `Cache-Control: public, max-age=31536000, immutable`, `Content-Type: audio/mpeg`. There are no client writes anywhere in Storage.
 
@@ -109,8 +150,12 @@ Files are immutable: `Cache-Control: public, max-age=31536000, immutable`, `Cont
 
 - Anyone with a Google account can sign in. Only allow-listed users can make the function generate (checked in the function, not in the rules).
 - A signed-in user can read the shared phrases and shared audio, and nothing belonging to another user.
-- `phrases/**`, `users/{uid}/phrases/**`, both usage paths and all Storage writes are server-only.
+- `phrases/**`, `users/{uid}/phrases/**`, `words/**`, both usage paths and all Storage writes are server-only. `words/**` cannot be read by a client at all; a lookup goes through the API, which checks the allow-list and the word caps.
 - A user writes only their own profile, `langs/{lang}` settings, `langs/{lang}/saved` and `langs/{lang}/reviews` documents, with field lists, types and size limits enforced by the rules. A saved or review document's `targetLang` must match the language in its path.
+
+## History: word lookup
+
+2026-12-20: tap-a-word lookup added. New server-only `words/{key}`, a `words` counter beside `count` on both usage documents, and Storage path `audio/words/`. A word clip is made only when someone taps the speaker, and a new clip counts as one word lookup. Word caps are 200 per user and 500 overall per day, separate from the phrase caps.
 
 ## Indexes
 
