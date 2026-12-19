@@ -2,10 +2,11 @@
   "appName": "Da Govorit",
   "shortName": "Da Govorit",
   "tagline": "Da. Ja. Yes.",
-  "description": "Learn to say phrases in Russian and German, with audio you can slow down.",
-  "signInBlurb": "Learn to say it in Russian and German, with natural audio.",
+  "description": "Learn to say phrases in Russian, German and Hindi, with audio you can slow down.",
+  "signInBlurb": "Learn to say it in Russian, German and Hindi, with natural audio.",
   "languages": [
     "ru",
-    "de"
+    "de",
+    "hi"
   ]
 }
